@@ -1,0 +1,230 @@
+:root {
+  --sy-preview-border: rgba(255, 255, 255, 0.08);
+  --sy-preview-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.sy-preview-section {
+  background: var(--dark-bg);
+  padding: 40px;
+  margin-top: 40px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sy-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sy-preview-tabs {
+  display: inline-flex;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px;
+}
+
+.sy-preview-tab {
+  font-family: var(--netflix-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  color: var(--grey-light);
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sy-preview-tab.is-active {
+  background: var(--green-accent);
+  color: var(--dark-bg);
+}
+
+.sy-preview-carousel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.sy-preview-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--sy-preview-border);
+  background: rgba(255, 255, 255, 0.02);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sy-preview-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--green-accent);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.sy-preview-thumbnail {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.sy-preview-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sy-preview-thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sy-preview-overlay);
+}
+
+.sy-preview-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--netflix-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.sy-preview-top10 {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sy-preview-top10 span {
+  font-family: var(--netflix-sans);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.sy-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 24px;
+  flex: 1;
+}
+
+.sy-preview-title {
+  font-family: var(--netflix-sans);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.sy-preview-description {
+  font-family: var(--netflix-sans);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--grey-light);
+}
+
+.sy-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--netflix-sans);
+  font-size: 13px;
+  color: var(--grey-medium);
+}
+
+.sy-preview-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.sy-preview-progress span {
+  display: block;
+  height: 100%;
+  background: var(--green-accent);
+  border-radius: inherit;
+}
+
+.sy-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sy-preview-actions .sy-btn {
+  min-width: 130px;
+}
+
+.sy-preview-audio {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--netflix-sans);
+  font-size: 12px;
+  color: var(--grey-light);
+}
+
+.sy-preview-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.sy-preview-note {
+  border-radius: 12px;
+  border: 1px solid var(--sy-preview-border);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 20px 24px;
+  font-family: var(--netflix-sans);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--grey-light);
+}
+
+@media (max-width: 1024px) {
+  .sy-preview-section {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sy-preview-section {
+    padding: 24px;
+    gap: 32px;
+  }
+
+  .sy-preview-card {
+    min-height: 280px;
+  }
+
+  .sy-preview-body {
+    padding: 20px;
+  }
+}

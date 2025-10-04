@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamYou Video Player - Integration Examples</title>
+    <link rel="stylesheet" href="./src/components/video-player.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #141414;
+            color: white;
+            font-family: 'Netflix Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .page-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #e50914 0%, #8b0000 100%);
+        }
+        
+        .page-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .page-header p {
+            margin: 1rem 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .examples-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .example-section {
+            margin-bottom: 4rem;
+        }
+        
+        .example-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #e50914;
+        }
+        
+        .example-section p {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        
+        .video-container {
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .code-example {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        
+        .code-example h3 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        
+        .code-example pre {
+            margin: 0;
+            color: #f8f8f2;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            line-height: 1.5;
+        }
+        
+        .code-example code {
+            color: inherit;
+        }
+        
+        .highlight {
+            background: rgba(229, 9, 20, 0.2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+        
+        .navigation {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            background: rgba(20, 20, 20, 0.9);
+            padding: 1rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        .navigation h4 {
+            margin: 0 0 1rem;
+            font-size: 0.9rem;
+            color: #e50914;
+        }
+        
+        .navigation ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navigation li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .navigation a:hover {
+            opacity: 1;
+            color: #e50914;
+        }
+        
+        @media (max-width: 768px) {
+            .navigation {
+                display: none;
+            }
+            
+            .examples-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>🎬 StreamYou Video Player</h1>
+        <p>Netflix-Style Video Player Integration Examples</p>
+    </header>
+    
+    <nav class="navigation">
+        <h4>Quick Navigation</h4>
+        <ul>
+            <li><a href="#basic-example">Basic Player</a></li>
+            <li><a href="#series-example">Series Player</a></li>
+            <li><a href="#custom-example">Custom Configuration</a></li>
+            <li><a href="#advanced-example">Advanced Features</a></li>
+        </ul>
+    </nav>
+    
+    <div class="examples-container">
+        <!-- Basic Video Player Example -->
+        <section id="basic-example" class="example-section">
+            <h2>📹 Basic Video Player</h2>
+            <p>Simple video player with standard controls and Netflix-style interface.</p>
+            
+            <div class="video-container">
+                <div id="basic-player"></div>
+            </div>
+            
+            <div class="code-example">
+                <h3>HTML Setup</h3>
+                <pre><code>&lt;!-- Basic HTML container --&gt;
+&lt;div id="basic-player"&gt;&lt;/div&gt;
+
+&lt;!-- Include CSS and JS --&gt;
+&lt;link rel="stylesheet" href="./src/components/video-player.css"&gt;
+&lt;script src="./src/components/video-player.js"&gt;&lt;/script&gt;</code></pre>
+            </div>
+            
+            <div class="code-example">
+                <h3>JavaScript Initialization</h3>
+                <pre><code><span class="highlight">// Create basic video player</span>
+const basicPlayer = new StreamYouVideoPlayer('#basic-player', {
+    source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+    poster: 'https://peach.blender.org/wp-content/uploads/bbb-splash.png',
+    title: 'Big Buck Bunny',
+    episode: 'Movie',
+    episodeName: 'A Short Film',
+    showTitle: 'Blender Foundation',
+    autoplay: false,
+    volume: 0.8
+});
+
+<span class="highlight">// Optional: Listen to events</span>
+basicPlayer.options.onPlay = (state) => {
+    console.log('Video started playing', state);
+};
+
+basicPlayer.options.onPause = (state) => {
+    console.log('Video paused', state);
+};</code></pre>
+            </div>
+        </section>
+
+        <!-- Series Video Player Example -->
+        <section id="series-example" class="example-section">
+            <h2>📺 Series Player with Episodes</h2>
+            <p>Video player configured for TV series with episode navigation and auto-play next episode.</p>
+            
+            <div class="video-container">
+                <div id="series-player"></div>
+            </div>
+            
+            <div class="code-example">
+                <h3>Series Configuration</h3>
+                <pre><code><span class="highlight">// Generate episode data</span>
+const episodes = VideoPlayerUtils.generateEpisodeData('Stranger Things', 8);
+
+// Or manually define episodes
+const customEpisodes = [
+    {
+        episode: 'S1E1',
+        title: 'Chapter One: The Vanishing of Will Byers',
+        showTitle: 'Stranger Things',
+        description: 'On his way home from a friend\'s house, young Will sees something terrifying.',
+        source: 'https://example.com/stranger-things/s1e1.mp4',
+        poster: 'https://example.com/posters/s1e1.jpg',
+        duration: 2894
+    },
+    {
+        episode: 'S1E2', 
+        title: 'Chapter Two: The Weirdo on Maple Street',
+        showTitle: 'Stranger Things',
+        description: 'Lucas, Mike and Dustin try to talk to the girl they found in the woods.',
+        source: 'https://example.com/stranger-things/s1e2.mp4',
+        poster: 'https://example.com/posters/s1e2.jpg',
+        duration: 3312
+    }
+];
+
+<span class="highlight">// Create series player</span>
+const seriesPlayer = new StreamYouVideoPlayer('#series-player', {
+    source: customEpisodes[0].source,
+    poster: customEpisodes[0].poster,
+    title: customEpisodes[0].title,
+    episode: customEpisodes[0].episode,
+    episodeName: customEpisodes[0].title,
+    showTitle: customEpisodes[0].showTitle,
+    episodes: customEpisodes,
+    showEpisodeList: true,
+    autoplay: false,
+    
+    <span class="highlight">// Episode change callback</span>
+    onEpisodeChange: (episodeIndex, episode) => {
+        console.log(`Now playing: ${episode.title}`);
+        // Update your app's state or analytics
+    }
+});</code></pre>
+            </div>
+        </section>
+
+        <!-- Custom Configuration Example -->
+        <section id="custom-example" class="example-section">
+            <h2>⚙️ Custom Configuration</h2>
+            <p>Video player with custom subtitles, playback speeds, and advanced options.</p>
+            
+            <div class="video-container">
+                <div id="custom-player"></div>
+            </div>
+            
+            <div class="code-example">
+                <h3>Advanced Configuration</h3>
+                <pre><code><span class="highlight">// Define subtitle tracks</span>
+const subtitles = [
+    {
+        label: 'English',
+        language: 'en',
+        src: 'https://example.com/subtitles/english.vtt',
+        default: true
+    },
+    {
+        label: 'Spanish',
+        language: 'es', 
+        src: 'https://example.com/subtitles/spanish.vtt'
+    },
+    {
+        label: 'French',
+        language: 'fr',
+        src: 'https://example.com/subtitles/french.vtt'
+    }
+];
+
+<span class="highlight">// Create custom configured player</span>
+const customPlayer = new StreamYouVideoPlayer('#custom-player', {
+    source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+    poster: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/Elephants_Dream_s5_both.jpg',
+    title: 'Elephants Dream',
+    episode: 'Short Film',
+    episodeName: 'Open Source Animation',
+    showTitle: 'Blender Foundation',
+    
+    <span class="highlight">// Custom options</span>
+    subtitles: subtitles,
+    playbackRate: 1.0,
+    volume: 0.7,
+    autoplay: false,
+    
+    <span class="highlight">// UI customization</span>
+    showProgressPreview: true,
+    showVolumeSlider: true,
+    showEpisodeList: false, // Single video
+    showSubtitles: true,
+    showPlaybackSpeed: true,
+    
+    <span class="highlight">// Event callbacks</span>
+    onPlay: (state) => {
+        console.log('▶️ Playing:', state.currentTime);
+    },
+    onPause: (state) => {
+        console.log('⏸️ Paused at:', state.currentTime);  
+    },
+    onVolumeChange: (state) => {
+        console.log('🔊 Volume:', state.volume, 'Muted:', state.isMuted);
+    },
+    onProgressChange: (state) => {
+        // Update progress in your app
+        const progress = (state.currentTime / state.duration) * 100;
+        console.log(`📊 Progress: ${progress.toFixed(1)}%`);
+    },
+    onSubtitleChange: (subtitle) => {
+        console.log('💬 Subtitle track:', subtitle?.label || 'None');
+    }
+});</code></pre>
+            </div>
+        </section>
+
+        <!-- Advanced Features Example -->
+        <section id="advanced-example" class="example-section">
+            <h2>🚀 Advanced Features & API</h2>
+            <p>Demonstrating programmatic control, custom event handling, and advanced player features.</p>
+            
+            <div class="video-container">
+                <div id="advanced-player"></div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin: 2rem 0; flex-wrap: wrap;">
+                <button id="play-btn" style="padding: 0.5rem 1rem; background: #e50914; color: white; border: none; border-radius: 4px; cursor: pointer;">▶️ Play</button>
+                <button id="pause-btn" style="padding: 0.5rem 1rem; background: #e50914; color: white; border: none; border-radius: 4px; cursor: pointer;">⏸️ Pause</button>
+                <button id="seek-btn" style="padding: 0.5rem 1rem; background: #e50914; color: white; border: none; border-radius: 4px; cursor: pointer;">⏭️ Seek to 30s</button>
+                <button id="volume-btn" style="padding: 0.5rem 1rem; background: #e50914; color: white; border: none; border-radius: 4px; cursor: pointer;">🔊 Volume 50%</button>
+                <button id="speed-btn" style="padding: 0.5rem 1rem; background: #e50914; color: white; border: none; border-radius: 4px; cursor: pointer;">⚡ Speed 1.5x</button>
+            </div>
+            
+            <div class="code-example">
+                <h3>Programmatic Control</h3>
+                <pre><code><span class="highlight">// Create advanced player with API control</span>
+const advancedPlayer = new StreamYouVideoPlayer('#advanced-player', {
+    source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    poster: 'https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerBlazes.jpg',
+    title: 'For Bigger Blazes',
+    episode: 'Demo',
+    episodeName: 'Sample Video',
+    showTitle: 'Google'
+});
+
+<span class="highlight">// Programmatic API methods</span>
+document.getElementById('play-btn').addEventListener('click', () => {
+    advancedPlayer.play();
+});
+
+document.getElementById('pause-btn').addEventListener('click', () => {
+    advancedPlayer.pause();
+});
+
+document.getElementById('seek-btn').addEventListener('click', () => {
+    advancedPlayer.seekTo(30); // Seek to 30 seconds
+});
+
+document.getElementById('volume-btn').addEventListener('click', () => {
+    advancedPlayer.setVolume(0.5); // Set volume to 50%
+});
+
+document.getElementById('speed-btn').addEventListener('click', () => {
+    advancedPlayer.setPlaybackRate(1.5); // 1.5x speed
+});
+
+<span class="highlight">// Advanced event handling</span>
+let watchTime = 0;
+const progressTimer = setInterval(() => {
+    if (advancedPlayer.isPlaying()) {
+        watchTime++;
+        console.log(`⏱️ Total watch time: ${watchTime} seconds`);
+    }
+}, 1000);
+
+<span class="highlight">// Keyboard shortcuts</span>
+document.addEventListener('keydown', (e) => {
+    // Only if player is focused
+    if (document.activeElement?.closest('#advanced-player')) {
+        switch(e.key) {
+            case 'k':
+                advancedPlayer.togglePlay();
+                break;
+            case 'j':
+                advancedPlayer.seekTo(advancedPlayer.getCurrentTime() - 10);
+                break;
+            case 'l':
+                advancedPlayer.seekTo(advancedPlayer.getCurrentTime() + 10);
+                break;
+            case 'm':
+                advancedPlayer.toggleMute();
+                break;
+        }
+    }
+});</code></pre>
+            </div>
+            
+            <div class="code-example">
+                <h3>Utility Functions</h3>
+                <pre><code><span class="highlight">// Using VideoPlayerUtils for common tasks</span>
+
+// Create Netflix-style player with default settings
+const netflixPlayer = VideoPlayerUtils.createNetflixPlayer('#my-container', {
+    source: 'video.mp4',
+    title: 'My Show'
+});
+
+// Create multiple players at once
+const containers = ['#player1', '#player2', '#player3'];
+const players = VideoPlayerUtils.createMultiplePlayers(containers, {
+    autoplay: false,
+    volume: 0.8
+});
+
+// Generate episode data for a series
+const episodeData = VideoPlayerUtils.generateEpisodeData('My Series', 10);
+
+// Format time for display
+const formattedTime = VideoPlayerUtils.formatTime(3661); // "1:01:01"
+
+<span class="highlight">// Cleanup when done</span>
+// Always clean up players when navigating away or unmounting
+window.addEventListener('beforeunload', () => {
+    players.forEach(player => player.destroy());
+});</code></pre>
+            </div>
+        </section>
+
+        <!-- Integration Guide -->
+        <section class="example-section">
+            <h2>📋 Quick Integration Checklist</h2>
+            
+            <div class="code-example">
+                <h3>Step-by-Step Integration</h3>
+                <pre><code><span class="highlight">1. Include CSS and JavaScript files</span>
+&lt;link rel="stylesheet" href="./src/components/video-player.css"&gt;
+&lt;script src="./src/components/video-player.js"&gt;&lt;/script&gt;
+
+<span class="highlight">2. Create HTML container</span>
+&lt;div id="my-video-player"&gt;&lt;/div&gt;
+
+<span class="highlight">3. Initialize player with configuration</span>
+const player = new StreamYouVideoPlayer('#my-video-player', {
+    source: 'path/to/video.mp4',
+    poster: 'path/to/poster.jpg',
+    title: 'Video Title',
+    // ... other options
+});
+
+<span class="highlight">4. Optional: Add event listeners</span>
+player.options.onPlay = () => console.log('Playing');
+player.options.onPause = () => console.log('Paused');
+
+<span class="highlight">5. Optional: Control programmatically</span>
+player.play();
+player.pause();
+player.seekTo(60);
+
+<span class="highlight">6. Cleanup when done</span>
+player.destroy();</code></pre>
+            </div>
+        </section>
+    </div>
+
+    <script src="./src/components/video-player.js"></script>
+    <script>
+        // Initialize all example players
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Basic Player
+            const basicPlayer = new StreamYouVideoPlayer('#basic-player', {
+                source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                poster: 'https://peach.blender.org/wp-content/uploads/bbb-splash.png',
+                title: 'Big Buck Bunny',
+                episode: 'Movie',
+                episodeName: 'A Short Film by Blender Foundation',
+                showTitle: 'Blender Foundation',
+                autoplay: false,
+                volume: 0.8,
+                onPlay: (state) => {
+                    console.log('Basic player started playing', state);
+                }
+            });
+
+            // Series Player with Episodes
+            const episodes = [
+                {
+                    episode: 'S1E1',
+                    title: 'Chapter One: The Vanishing of Will Byers',
+                    showTitle: 'Stranger Things',
+                    description: 'On his way home from a friend\'s house, young Will sees something terrifying.',
+                    source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
+                    poster: 'https://storage.googleapis.com/gtv-videos-bucket/sample/images/SubaruOutbackOnStreetAndDirt.jpg',
+                    duration: 1827
+                },
+                {
+                    episode: 'S1E2', 
+                    title: 'Chapter Two: The Weirdo on Maple Street',
+                    showTitle: 'Stranger Things',
+                    description: 'Lucas, Mike and Dustin try to talk to the girl they found in the woods.',
+                    source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+                    poster: 'https://storage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg',
+                    duration: 734
+                }
+            ];
+
+            const seriesPlayer = new StreamYouVideoPlayer('#series-player', {
+                source: episodes[0].source,
+                poster: episodes[0].poster,
+                title: episodes[0].title,
+                episode: episodes[0].episode,
+                episodeName: episodes[0].title,
+                showTitle: episodes[0].showTitle,
+                episodes: episodes,
+                showEpisodeList: true,
+                autoplay: false,
+                onEpisodeChange: (episodeIndex, episode) => {
+                    console.log(`Now playing: ${episode.title}`);
+                }
+            });
+
+            // Custom Player with Advanced Features
+            const subtitles = [
+                {
+                    label: 'English',
+                    language: 'en',
+                    default: true
+                },
+                {
+                    label: 'Spanish', 
+                    language: 'es'
+                },
+                {
+                    label: 'French',
+                    language: 'fr'
+                }
+            ];
+
+            const customPlayer = new StreamYouVideoPlayer('#custom-player', {
+                source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+                poster: 'https://storage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg',
+                title: 'Elephants Dream',
+                episode: 'Short Film',
+                episodeName: 'Open Source Animation',
+                showTitle: 'Blender Foundation',
+                subtitles: subtitles,
+                playbackRate: 1.0,
+                volume: 0.7,
+                autoplay: false,
+                showProgressPreview: true,
+                showVolumeSlider: true,
+                showEpisodeList: false,
+                showSubtitles: true,
+                showPlaybackSpeed: true,
+                onPlay: (state) => console.log('▶️ Custom player playing:', state.currentTime),
+                onPause: (state) => console.log('⏸️ Custom player paused at:', state.currentTime),
+                onVolumeChange: (state) => console.log('🔊 Volume:', state.volume, 'Muted:', state.isMuted),
+                onSubtitleChange: (subtitle) => console.log('💬 Subtitle track:', subtitle?.label || 'None')
+            });
+
+            // Advanced Player with API Control
+            const advancedPlayer = new StreamYouVideoPlayer('#advanced-player', {
+                source: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+                poster: 'https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerBlazes.jpg',
+                title: 'For Bigger Blazes',
+                episode: 'Demo',
+                episodeName: 'Sample Video',
+                showTitle: 'Google'
+            });
+
+            // API Control Buttons
+            document.getElementById('play-btn')?.addEventListener('click', () => {
+                advancedPlayer.play();
+            });
+
+            document.getElementById('pause-btn')?.addEventListener('click', () => {
+                advancedPlayer.pause();
+            });
+
+            document.getElementById('seek-btn')?.addEventListener('click', () => {
+                advancedPlayer.seekTo(30);
+            });
+
+            document.getElementById('volume-btn')?.addEventListener('click', () => {
+                advancedPlayer.setVolume(0.5);
+            });
+
+            document.getElementById('speed-btn')?.addEventListener('click', () => {
+                advancedPlayer.setPlaybackRate(1.5);
+            });
+
+            // Advanced event handling
+            let watchTime = 0;
+            setInterval(() => {
+                if (advancedPlayer.isPlaying()) {
+                    watchTime++;
+                    if (watchTime % 30 === 0) { // Log every 30 seconds
+                        console.log(`⏱️ Total watch time: ${watchTime} seconds`);
+                    }
+                }
+            }, 1000);
+
+            // Enhanced keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                const activePlayer = document.activeElement?.closest('.video-player');
+                if (activePlayer) {
+                    switch(e.key.toLowerCase()) {
+                        case 'k':
+                        case ' ':
+                            e.preventDefault();
+                            if (activePlayer.querySelector('#basic-player')) {
+                                basicPlayer.togglePlay();
+                            } else if (activePlayer.querySelector('#series-player')) {
+                                seriesPlayer.togglePlay();
+                            } else if (activePlayer.querySelector('#custom-player')) {
+                                customPlayer.togglePlay();
+                            } else if (activePlayer.querySelector('#advanced-player')) {
+                                advancedPlayer.togglePlay();
+                            }
+                            break;
+                        case 'j':
+                            e.preventDefault();
+                            advancedPlayer.rewind(10);
+                            break;
+                        case 'l':
+                            e.preventDefault();
+                            advancedPlayer.forward(10);
+                            break;
+                        case 'm':
+                            e.preventDefault();
+                            advancedPlayer.toggleMute();
+                            break;
+                        case 'f':
+                            e.preventDefault();
+                            advancedPlayer.toggleFullscreen();
+                            break;
+                    }
+                }
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('.navigation a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Store players globally for debugging
+            window.players = {
+                basic: basicPlayer,
+                series: seriesPlayer,
+                custom: customPlayer,
+                advanced: advancedPlayer
+            };
+            
+            console.log('🎬 All video players initialized successfully!');
+            console.log('Available players:', Object.keys(window.players));
+            console.log('Try: window.players.basic.play()');
+        });
+    </script>
+</body>
+</html>
