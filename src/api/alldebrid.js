@@ -75,12 +75,15 @@ export const allDebridClient = {
     return parseUnlockResponse(response);
   },
 
-  async instantAvailability(hashOrMagnet) {
-    ensureConfig(hashOrMagnet, 'A magnet hash is required');
+  async instantAvailability(hashesOrMagnets) {
+    ensureConfig(hashesOrMagnets, 'A magnet hash is required');
 
+    // Convert single value to array
+    const magnets = Array.isArray(hashesOrMagnets) ? hashesOrMagnets : [hashesOrMagnets];
+    
     const response = await alldebridRequest('/magnet/instant', {
       searchParams: {
-        magnet: hashOrMagnet,
+        'magnets[]': magnets,
       },
       timeout: DEFAULT_TIMEOUT,
     });
@@ -97,5 +100,42 @@ export const allDebridClient = {
       timeout: DEFAULT_TIMEOUT,
     });
     return response.data;
+  },
+
+  async uploadMagnet(magnetUrl) {
+    ensureConfig(magnetUrl, 'A magnet URL is required');
+
+    const response = await alldebridRequest('/magnet/upload', {
+      searchParams: {
+        magnets: magnetUrl,
+      },
+      timeout: DEFAULT_TIMEOUT,
+    });
+
+    if (response.status !== 'success') {
+      throw new IntegrationError(response.error?.message || 'Failed to upload magnet', {
+        code: ERROR_CODES.HTTP_ERROR,
+        details: response,
+      });
+    }
+
+    return response.data || null;
+  },
+
+  async getMagnetStatus(magnetId) {
+    ensureConfig(magnetId, 'A magnet ID is required');
+
+    const response = await alldebridRequest('/magnet/status', {
+      searchParams: {
+        id: magnetId,
+      },
+      timeout: DEFAULT_TIMEOUT,
+    });
+
+    if (response.status !== 'success') {
+      return null;
+    }
+
+    return response.data || null;
   },
 };

@@ -238,3 +238,68 @@
     height: 160px;
   }
 }
+
+/* Hero Carousel Styles */
+.hero-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.hero-carousel__track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 0;
+  max-width: 400px;
+  justify-content: flex-start;
+}
+
+.hero-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-carousel__item {
+  flex: 0 0 auto;
+  width: 60px;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.hero-carousel__item:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.hero-carousel__item.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.hero-carousel__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-carousel__track {
+    max-width: 300px;
+  }
+  
+  .hero-carousel__item {
+    width: 45px;
+    height: 28px;
+  }
+}

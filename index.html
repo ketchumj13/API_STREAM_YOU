@@ -14,9 +14,13 @@
     <link rel="stylesheet" href="./src/components/avatars.css" />
     <link rel="stylesheet" href="./src/components/hero-banners.css" />
     <link rel="stylesheet" href="./src/components/movie-previews.css" />
+    <link rel="stylesheet" href="./src/components/icons.css" />
+    <link rel="stylesheet" href="./src/components/settings.css" />
+    <link rel="stylesheet" href="./src/components/create-profile.css" />
   </head>
   <body>
-    <div class="icons-labels-container">
+    <!-- Component Documentation (Hidden by default for production app) -->
+    <div class="sy-docs-container" style="display: none;">
       <header class="header">
         <div class="header-title-group">
           <div class="icon-circle">
@@ -120,23 +124,23 @@
         <h2 class="section-heading">Logo</h2>
         <div class="logo-examples">
           <div class="logo-item">
-            <img src="https://api.builder.io/api/v1/image/assets/TEMP/fa0e022799ebb4e33ad967443e0969c7a5f0b95b?width=366" alt="StreamYou Logo Medium" class="logo-img" />
+            <img src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou Logo Medium" class="logo-img" />
             <span class="logo-label">Medium Word</span>
           </div>
           <div class="logo-item">
-            <img src="https://api.builder.io/api/v1/image/assets/TEMP/95280ebdb165863382645a1d90393a3e0c0601e0?width=224" alt="StreamYou Logo Small" class="logo-img small" />
+            <img src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou Logo Small" class="logo-img small" />
             <span class="logo-label">Small Word</span>
           </div>
           <div class="logo-item">
-            <img src="https://api.builder.io/api/v1/image/assets/TEMP/5bb0d0baf76ad7e76e2aa55bd75a96bb06eeef92?width=146" alt="StreamYou Icon Large" class="logo-img" />
+            <img src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou Icon Large" class="logo-img" />
             <span class="logo-label">Large Letter</span>
           </div>
           <div class="logo-item">
-            <img src="https://api.builder.io/api/v1/image/assets/TEMP/3ab1c4feade533c76abc424d1174ba2e5196ea4a?width=88" alt="StreamYou Icon Medium" class="logo-img" />
+            <img src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou Icon Medium" class="logo-img" />
             <span class="logo-label">Medium Letter</span>
           </div>
           <div class="logo-item">
-            <img src="https://api.builder.io/api/v1/image/assets/TEMP/2755f7e4f5833cebc2919925f437784b6973cce1?width=66" alt="StreamYou Icon Small" class="logo-img" />
+            <img src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou Icon Small" class="logo-img" />
             <span class="logo-label">Small Letter</span>
           </div>
         </div>
@@ -336,12 +340,12 @@
               </p>
               <div class="sy-hero-card__cta">
                 <button class="sy-btn sy-btn--primary-white sy-btn--xl" data-action="play-movie" data-bind="play-button" data-media-type="tv">
-                  <span class="sy-btn__icon">▶️</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                   <span class="sy-btn__text">Play</span>
                 </button>
                 <button class="sy-btn sy-btn--ghost sy-btn--xl" data-action="more-info" data-bind="info-button">
-                  <span class="sy-btn__icon">ℹ️</span>
-                  <span class="sy-btn__text">More Info</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
+                  <span class="sy-btn__text">Details</span>
                 </button>
               </div>
             </div>
@@ -391,11 +395,11 @@
             </p>
             <div class="sy-hero-card__cta">
               <button class="sy-btn sy-btn--primary-white sy-btn--medium" data-action="play-preview">
-                <span class="sy-btn__icon">▶️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                 <span class="sy-btn__text">Watch Trailer</span>
               </button>
               <button class="sy-btn sy-btn--secondary sy-btn--medium" data-action="add-to-list">
-                <span class="sy-btn__icon">＋</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--add"></span></span>
                 <span class="sy-btn__text">My List</span>
               </button>
             </div>
@@ -494,14 +498,14 @@
               </div>
               <div class="sy-preview-actions">
                 <button class="sy-btn sy-btn--primary-white sy-btn--medium" data-action="play-movie" data-bind="play-button">
-                  <span class="sy-btn__icon">▶️</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                   <span class="sy-btn__text">Play</span>
                 </button>
                 <button class="sy-btn sy-btn--icon" data-action="add-list" aria-label="Add Midnight Ledger to list">
-                  <span class="sy-btn__icon">＋</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--add"></span></span>
                 </button>
                 <div class="sy-preview-audio" aria-label="Preview audio muted">
-                  🔇
+                  <span class="sy-icon sy-icon--preview-mute"></span>
                   <span>Muted</span>
                 </div>
               </div>
@@ -528,11 +532,11 @@
               </div>
               <div class="sy-preview-actions">
                 <button class="sy-btn sy-btn--primary sy-btn--medium" data-action="play-movie" data-bind="play-button">
-                  <span class="sy-btn__icon">▶️</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                   <span class="sy-btn__text">Resume</span>
                 </button>
                 <button class="sy-btn sy-btn--secondary sy-btn--medium" data-action="more-info">
-                  <span class="sy-btn__icon">ℹ️</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
                   <span class="sy-btn__text">Details</span>
                 </button>
               </div>
@@ -558,14 +562,14 @@
               </div>
               <div class="sy-preview-actions">
                 <button class="sy-btn sy-btn--primary-white sy-btn--medium" data-action="play-movie" data-bind="play-button">
-                  <span class="sy-btn__icon">▶️</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                   <span class="sy-btn__text">Play</span>
                 </button>
                 <button class="sy-btn sy-btn--icon" data-action="rate" aria-label="Rate Signal Alley">
-                  <span class="sy-btn__icon">👍</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--thumb-up"></span></span>
                 </button>
                 <button class="sy-btn sy-btn--icon" data-action="remind" aria-label="Remind me about Signal Alley">
-                  <span class="sy-btn__icon">🔔</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--notification"></span></span>
                 </button>
               </div>
             </div>
@@ -604,7 +608,7 @@
             <div class="example-item">
               <h4>Play (Medium)</h4>
               <button class="sy-btn sy-btn--primary-white sy-btn--medium" data-action="play-movie" data-movie-id="123">
-                <span class="sy-btn__icon">▶️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                 <span class="sy-btn__text">Play</span>
               </button>
             </div>
@@ -613,7 +617,7 @@
             <div class="example-item">
               <h4>More Info (Medium)</h4>
               <button class="sy-btn sy-btn--secondary sy-btn--medium" data-action="more-info" data-movie-id="123">
-                <span class="sy-btn__icon">ℹ️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
                 <span class="sy-btn__text">More Info</span>
               </button>
             </div>
@@ -629,11 +633,11 @@
             <h4>Hero Image Actions</h4>
             <div class="sy-btn-group--actions">
               <button class="sy-btn sy-btn--primary-white sy-btn--xl" data-action="play-movie">
-                <span class="sy-btn__icon">▶️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
                 <span class="sy-btn__text">Play</span>
               </button>
               <button class="sy-btn sy-btn--ghost sy-btn--xl" data-action="more-info">
-                <span class="sy-btn__icon">ℹ️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
                 <span class="sy-btn__text">More Info</span>
               </button>
             </div>
@@ -644,13 +648,13 @@
             <h4>Video Player Controls</h4>
             <div class="sy-btn-group--video">
               <button class="sy-btn sy-btn--icon-video" data-action="play" aria-label="Play video">
-                <span class="sy-btn__icon">▶️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--play"></span></span>
               </button>
               <button class="sy-btn sy-btn--icon-video" data-action="volume" aria-label="Toggle volume">
-                <span class="sy-btn__icon">🔊</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--sound"></span></span>
               </button>
               <button class="sy-btn sy-btn--icon-video" data-action="fullscreen" aria-label="Toggle fullscreen">
-                <span class="sy-btn__icon">⛶</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--fullscreen"></span></span>
               </button>
             </div>
           </div>
@@ -660,17 +664,17 @@
             <h4>Movie Preview Actions</h4>
             <div class="sy-btn-group--preview">
               <button class="sy-btn sy-btn--play-circle" data-action="play-movie" aria-label="Play movie">
-                <span class="sy-btn__icon">▶️</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
               </button>
               <button class="sy-btn sy-btn--icon" data-action="add-to-list" aria-label="Add to my list">
-                <span class="sy-btn__icon">+</span>
+                <span class="sy-btn__icon"><span class="sy-icon sy-icon--add"></span></span>
               </button>
               <div class="sy-btn-group--rating" data-rating="none">
                 <button class="sy-btn sy-btn--icon" data-action="thumbs-up" aria-label="Like">
-                  <span class="sy-btn__icon">👍</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--thumb-up"></span></span>
                 </button>
                 <button class="sy-btn sy-btn--icon" data-action="thumbs-down" aria-label="Dislike">
-                  <span class="sy-btn__icon">👎</span>
+                  <span class="sy-btn__icon"><span class="sy-icon sy-icon--thumbs"></span></span>
                 </button>
               </div>
             </div>
@@ -843,7 +847,7 @@
             <div class="sy-header sy-header--landing">
               <div class="sy-header__navigation--landing">
                 <div class="sy-header__logo--medium">
-                  <img src="https://api.builder.io/api/v1/image/assets/TEMP/95280ebdb165863382645a1d90393a3e0c0601e0?width=224" alt="StreamYou" class="sy-header__logo-image">
+                  <img src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou" class="sy-header__logo-image">
                 </div>
                 <div class="sy-header__actions--landing">
                   <button class="sy-header__translate-btn">
@@ -870,7 +874,7 @@
             <div class="sy-header sy-header--home">
               <div class="sy-header__left-section">
                 <div class="sy-header__logo--small">
-                  <img src="https://api.builder.io/api/v1/image/assets/TEMP/3ab1c4feade533c76abc424d1174ba2e5196ea4a?width=88" alt="StreamYou" class="sy-header__logo-image--small">
+                  <img src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou" class="sy-header__logo-image--small">
                 </div>
                 <nav class="sy-header__nav-menu">
                   <a href="#" class="sy-header__nav-item sy-header__nav-item--active">Home</a>
@@ -973,7 +977,7 @@
           <div class="example-item">
             <h4>Search Functionality</h4>
             <button class="sy-btn sy-btn--secondary sy-btn--medium" id="demo-search">
-              <span class="sy-btn__icon">🔍</span>
+              <span class="sy-btn__icon"><span class="sy-icon sy-icon--search"></span></span>
               <span class="sy-btn__text">Demo Search</span>
             </button>
           </div>
@@ -991,7 +995,7 @@
           <div class="example-item">
             <h4>User Profile Dropdown</h4>
             <button class="sy-btn sy-btn--secondary sy-btn--medium" id="demo-profile">
-              <span class="sy-btn__icon">👤</span>
+              <span class="sy-btn__icon"><span class="sy-icon sy-icon--person"></span></span>
               <span class="sy-btn__text">Demo Profile Menu</span>
             </button>
           </div>
@@ -1000,7 +1004,7 @@
           <div class="example-item">
             <h4>Notifications</h4>
             <button class="sy-btn sy-btn--secondary sy-btn--medium" id="demo-notifications">
-              <span class="sy-btn__icon">🔔</span>
+              <span class="sy-btn__icon"><span class="sy-icon sy-icon--notification"></span></span>
               <span class="sy-btn__text">Demo Notifications</span>
             </button>
           </div>
@@ -1050,20 +1054,15 @@
           </div>
         </div>
       </section>
+    </div>
+    <!-- End Component Documentation -->
 
+    <!-- StreamYou Flow Application (Netflix-style member experience) -->
+    <div class="sy-flow-container">
       <!-- StreamYou Page Flow -->
       <section class="section sy-flow-section" id="page-flow-examples">
-        <div class="sy-flow-intro">
-          <h2 class="section-title">StreamYou Member Journey</h2>
-          <p class="sy-section-intro">
-            A three-step product flow that moves members from profile selection into the personalized account homepage
-            and into a series detail view. Each stage borrows from the provided templates while using the official
-            StreamYou logos.
-          </p>
-        </div>
-
         <ol class="sy-flow-pages">
-          <li class="sy-flow-page sy-flow-page--profiles">
+          <li class="sy-flow-page sy-flow-page--profiles" data-route="whos_watching">
             <div class="sy-flow-page__brand">
               <img class="sy-flow-logo-word" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
             </div>
@@ -1071,176 +1070,735 @@
               <h3 class="sy-flow-page__title">Who’s watching?</h3>
               <p class="sy-flow-page__subtitle">Choose a profile to personalize recommendations before landing on the homepage.</p>
               <div class="sy-flow-profile-grid">
-                <button class="sy-flow-profile" type="button">
-                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=288&h=288&fit=crop&crop=faces" alt="Jennifer profile avatar" />
-                  <span>Jennifer</span>
+                <button class="sy-flow-profile" type="button" data-action="choose-profile" data-profile-id="alex" data-profile-name="Alex" data-profile-avatar="/avatars/01.png">
+                  <img src="/avatars/01.png" alt="Alex profile avatar" loading="lazy" />
+                  <span>Alex</span>
                 </button>
-                <button class="sy-flow-profile" type="button">
-                  <img src="https://images.unsplash.com/photo-1523475472560-dfa815648363?w=288&h=288&fit=crop&crop=faces" alt="Bill profile avatar" />
+                <button class="sy-flow-profile" type="button" data-action="choose-profile" data-profile-id="bill" data-profile-name="Bill" data-profile-avatar="/avatars/02.png">
+                  <img src="/avatars/02.png" alt="Bill profile avatar" loading="lazy" />
                   <span>Bill</span>
                 </button>
-                <button class="sy-flow-profile" type="button">
-                  <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=288&h=288&fit=crop&crop=faces" alt="Alise profile avatar" />
-                  <span>Alise</span>
+                <button class="sy-flow-profile" type="button" data-action="choose-profile" data-profile-id="jennifer" data-profile-name="Jennifer" data-profile-avatar="/avatars/03.png">
+                  <img src="/avatars/03.png" alt="Jennifer profile avatar" loading="lazy" />
+                  <span>Jennifer</span>
                 </button>
-                <button class="sy-flow-profile" type="button">
-                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=288&h=288&fit=crop&crop=faces" alt="James profile avatar" />
-                  <span>James</span>
+                <button class="sy-flow-profile" type="button" data-action="choose-profile" data-profile-id="mia" data-profile-name="Mia" data-profile-avatar="/avatars/04.png">
+                  <img src="/avatars/04.png" alt="Mia profile avatar" loading="lazy" />
+                  <span>Mia</span>
                 </button>
-                <button class="sy-flow-profile sy-flow-profile--add" type="button">
-                  <span class="sy-flow-plus">+</span>
+                <button class="sy-flow-profile sy-flow-profile--add" type="button" data-action="add-profile">
+                  <span class="sy-flow-plus"><span class="sy-icon sy-icon--plus"></span></span>
                   <span>Add Profile</span>
                 </button>
               </div>
               <div class="sy-flow-actions">
-                <button class="sy-btn sy-btn--outline sy-btn--medium" type="button">Manage profiles</button>
+                <button class="sy-btn sy-btn--outline sy-btn--medium" type="button" data-action="manage-profiles">Manage profiles</button>
               </div>
             </div>
           </li>
 
-          <li class="sy-flow-page sy-flow-page--home">
+          <li class="sy-flow-page sy-flow-page--create-profile" data-route="create_profile" hidden>
+            <div class="sy-flow-page__brand">
+              <img class="sy-flow-logo-word" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
+            </div>
+            <div class="sy-flow-page__content">
+              <h3 class="sy-flow-page__title">Create Profile</h3>
+              <p class="sy-flow-page__subtitle">Add a new profile to personalize your StreamYou experience.</p>
+              
+              <form class="sy-create-profile-form" data-create-profile-form>
+                <div class="sy-form-group">
+                  <label for="profile-name" class="sy-form-label">Name</label>
+                  <input 
+                    type="text" 
+                    id="profile-name" 
+                    name="name"
+                    class="sy-form-input" 
+                    placeholder="Enter profile name"
+                    required
+                    maxlength="20"
+                  />
+                </div>
+
+                <div class="sy-form-group">
+                  <label class="sy-form-label">Avatar</label>
+                  <div class="sy-avatar-selector" data-avatar-selector>
+                    <button type="button" class="sy-avatar-option" data-avatar="/avatars/01.png">
+                      <img src="/avatars/01.png" alt="Avatar 1" />
+                    </button>
+                    <button type="button" class="sy-avatar-option" data-avatar="/avatars/02.png">
+                      <img src="/avatars/02.png" alt="Avatar 2" />
+                    </button>
+                    <button type="button" class="sy-avatar-option" data-avatar="/avatars/03.png">
+                      <img src="/avatars/03.png" alt="Avatar 3" />
+                    </button>
+                    <button type="button" class="sy-avatar-option" data-avatar="/avatars/04.png">
+                      <img src="/avatars/04.png" alt="Avatar 4" />
+                    </button>
+                  </div>
+                  <input type="hidden" id="profile-avatar" name="avatar" value="/avatars/01.png" required />
+                </div>
+
+                <div class="sy-form-group">
+                  <label for="profile-birthdate" class="sy-form-label">Birth Date</label>
+                  <input 
+                    type="date" 
+                    id="profile-birthdate" 
+                    name="birthdate"
+                    class="sy-form-input" 
+                    required
+                    max=""
+                  />
+                  <small class="sy-form-hint">Used to filter age-appropriate content</small>
+                </div>
+
+                <div class="sy-form-group">
+                  <label class="sy-form-label">Genre Interests (Select up to 5)</label>
+                  <div class="sy-genre-selector" data-genre-selector>
+                    <button type="button" class="sy-genre-chip" data-genre="28">Action</button>
+                    <button type="button" class="sy-genre-chip" data-genre="12">Adventure</button>
+                    <button type="button" class="sy-genre-chip" data-genre="16">Animation</button>
+                    <button type="button" class="sy-genre-chip" data-genre="35">Comedy</button>
+                    <button type="button" class="sy-genre-chip" data-genre="80">Crime</button>
+                    <button type="button" class="sy-genre-chip" data-genre="99">Documentary</button>
+                    <button type="button" class="sy-genre-chip" data-genre="18">Drama</button>
+                    <button type="button" class="sy-genre-chip" data-genre="10751">Family</button>
+                    <button type="button" class="sy-genre-chip" data-genre="14">Fantasy</button>
+                    <button type="button" class="sy-genre-chip" data-genre="36">History</button>
+                    <button type="button" class="sy-genre-chip" data-genre="27">Horror</button>
+                    <button type="button" class="sy-genre-chip" data-genre="10402">Music</button>
+                    <button type="button" class="sy-genre-chip" data-genre="9648">Mystery</button>
+                    <button type="button" class="sy-genre-chip" data-genre="10749">Romance</button>
+                    <button type="button" class="sy-genre-chip" data-genre="878">Sci-Fi</button>
+                    <button type="button" class="sy-genre-chip" data-genre="53">Thriller</button>
+                    <button type="button" class="sy-genre-chip" data-genre="10752">War</button>
+                    <button type="button" class="sy-genre-chip" data-genre="37">Western</button>
+                  </div>
+                  <input type="hidden" id="profile-genres" name="genres" value="[]" />
+                  <small class="sy-form-hint" data-genre-count>0 of 5 selected</small>
+                </div>
+
+                <div class="sy-form-actions">
+                  <button type="button" class="sy-btn sy-btn--outline sy-btn--medium" data-action="cancel-create-profile">Cancel</button>
+                  <button type="submit" class="sy-btn sy-btn--primary sy-btn--medium">Create Profile</button>
+                </div>
+              </form>
+            </div>
+          </li>
+          
+          <li class="sy-flow-page sy-flow-page--home" data-route="account_homepage" hidden>
             <div class="sy-flow-page__media">
               <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?w=1600&h=900&fit=crop" alt="Hero background for House of Ninjas" />
             </div>
             <div class="sy-flow-page__overlay"></div>
             <div class="sy-flow-page__content">
               <header class="sy-flow-home-header">
-                <img class="sy-flow-logo-letter" src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou letter logo" />
+                <img class="sy-flow-logo-text" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
                 <nav class="sy-flow-home-nav" aria-label="Primary">
-                  <a href="#">Home</a>
-                  <a href="#">TV Shows</a>
-                  <a href="#">Movies</a>
+                  <a href="#" data-action="nav-home">Home</a>
+                  <a href="#" data-action="nav-tv-shows">TV Shows</a>
+                  <a href="#" data-action="nav-movies">Movies</a>
                   <a href="#">New &amp; Popular</a>
                   <a href="#">My List</a>
                 </nav>
                 <div class="sy-flow-home-actions">
-                  <button class="sy-flow-icon-button" type="button" aria-label="Search">🔍</button>
-                  <button class="sy-flow-icon-button" type="button" aria-label="Notifications">🔔</button>
-                  <div class="sy-flow-home-profile">
-                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=faces" alt="Current profile avatar" />
-                    <span aria-hidden="true">▾</span>
+                  <button class="sy-flow-icon-button" type="button" aria-label="Search"><span class="sy-icon sy-icon--search"></span></button>
+                  <button class="sy-flow-icon-button" type="button" aria-label="Notifications"><span class="sy-icon sy-icon--notification"></span></button>
+                  <div class="sy-profile-dropdown" data-profile-dropdown>
+                    <button class="sy-flow-home-profile" type="button" data-action="toggle-profile-menu" aria-label="Profile menu" aria-expanded="false">
+                      <img data-bind="profile-avatar" src="/avatars/01.png" alt="Current profile avatar" />
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                    <div class="sy-profile-dropdown__menu" data-profile-menu hidden>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="open-settings">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--account"></span></span>
+                        <span class="sy-profile-dropdown__text">Settings</span>
+                      </button>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="switch-user">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--arrow-right"></span></span>
+                        <span class="sy-profile-dropdown__text">Switch User</span>
+                      </button>
+                      <div class="sy-profile-dropdown__divider"></div>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="launch-retropie">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--play-simple"></span></span>
+                        <span class="sy-profile-dropdown__text">RetroPie</span>
+                      </button>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="launch-raspbian">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--arrow-right-narrow"></span></span>
+                        <span class="sy-profile-dropdown__text">Raspbian</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </header>
 
-              <div class="sy-flow-home-hero">
-                <div class="sy-flow-pill">Top 10 in TV Today</div>
-                <h3>House of Ninjas</h3>
-                <p>Years after retiring from their formidable ninja lives, a family returns to covert missions to stop a looming threat.</p>
+              <div class="sy-flow-home-hero" data-bind-scope="flow-home-hero">
+                <div class="sy-flow-pill" data-bind="badge">Top 10 in TV Today</div>
+                <h3 data-bind="title">House of Ninjas</h3>
+                <p data-bind="overview">Years after retiring from their formidable ninja lives, a family returns to covert missions to stop a looming threat.</p>
                 <div class="sy-flow-actions">
-                  <button class="sy-btn sy-btn--primary-white sy-btn--medium" type="button">Play</button>
-                  <button class="sy-btn sy-btn--ghost sy-btn--medium" type="button">More Info</button>
+                  <button class="sy-btn sy-btn--primary-white sy-btn--medium" type="button" data-action="play-movie" data-bind="play-button">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
+                    <span class="sy-btn__text">Play</span>
+                  </button>
+                  <button class="sy-btn sy-btn--ghost sy-btn--medium" type="button" data-action="more-info" data-bind="info-button">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
+                    <span class="sy-btn__text">Details</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="sy-flow-rail">
+              <div class="sy-flow-rail" data-flow-rail="matched">
                 <div class="sy-flow-rail__heading">
                   <h4>Matched to You</h4>
-                  <span>Personalized for Alex</span>
+                  <span data-bind="profile-name">Personalized for Alex</span>
                 </div>
-                <div class="sy-flow-rail__cards" role="list">
-                  <div class="sy-flow-rail-card" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=640&h=360&fit=crop');">
-                    <span class="sy-flow-rail-card__label">Recently Added</span>
-                  </div>
-                  <div class="sy-flow-rail-card" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=640&h=360&fit=crop');"></div>
-                  <div class="sy-flow-rail-card" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=640&h=360&fit=crop');"></div>
-                  <div class="sy-flow-rail-card" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=640&h=360&fit=crop');"></div>
-                  <div class="sy-flow-rail-card" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=640&h=360&fit=crop');"></div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <button class="sy-flow-rail-card" type="button" role="listitem" data-flow-card></button>
+                  <button class="sy-flow-rail-card" type="button" role="listitem" data-flow-card></button>
+                  <button class="sy-flow-rail-card" type="button" role="listitem" data-flow-card></button>
+                  <button class="sy-flow-rail-card" type="button" role="listitem" data-flow-card></button>
+                  <button class="sy-flow-rail-card" type="button" role="listitem" data-flow-card></button>
                 </div>
               </div>
 
-              <div class="sy-flow-rail">
+              <div class="sy-flow-rail" data-flow-rail="continue">
                 <div class="sy-flow-rail__heading">
-                  <h4>Continue Watching for Alex</h4>
+                  <h4>Continue Watching for <span data-bind="profile-name">Alex</span></h4>
                   <span>Pick up where you left off</span>
                 </div>
-                <div class="sy-flow-rail__cards" role="list">
-                  <div class="sy-flow-rail-card sy-flow-rail-card--progress" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=640&h=360&fit=crop');">
-                    <span class="sy-flow-rail-card__progress" style="width: 68%"></span>
-                    <span class="sy-flow-rail-card__time">S1 · E4 · 28m left</span>
-                  </div>
-                  <div class="sy-flow-rail-card sy-flow-rail-card--progress" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=640&h=360&fit=crop');">
-                    <span class="sy-flow-rail-card__progress" style="width: 42%"></span>
-                    <span class="sy-flow-rail-card__time">S3 · E7 · 14m left</span>
-                  </div>
-                  <div class="sy-flow-rail-card sy-flow-rail-card--progress" role="listitem" style="background-image: url('https://images.unsplash.com/photo-1483721310020-03333e577078?w=640&h=360&fit=crop');">
-                    <span class="sy-flow-rail-card__progress" style="width: 90%"></span>
-                    <span class="sy-flow-rail-card__time">Movie · 6m left</span>
-                  </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="trending" data-tmdb-endpoint="trending/all/day">
+                <div class="sy-flow-rail__heading">
+                  <h4>Trending Now</h4>
+                  <span>What's hot today</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="popular-movies" data-tmdb-endpoint="movie/popular">
+                <div class="sy-flow-rail__heading">
+                  <h4>Popular Movies</h4>
+                  <span>Top picks from around the world</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="popular-tv" data-tmdb-endpoint="tv/popular">
+                <div class="sy-flow-rail__heading">
+                  <h4>Popular TV Shows</h4>
+                  <span>Fan favorites and trending series</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="top-rated-movies" data-tmdb-endpoint="movie/top_rated">
+                <div class="sy-flow-rail__heading">
+                  <h4>Top Rated Movies</h4>
+                  <span>Critically acclaimed cinema</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="top-rated-tv" data-tmdb-endpoint="tv/top_rated">
+                <div class="sy-flow-rail__heading">
+                  <h4>Top Rated TV Shows</h4>
+                  <span>The best series of all time</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="upcoming-movies" data-tmdb-endpoint="movie/upcoming">
+                <div class="sy-flow-rail__heading">
+                  <h4>Coming Soon</h4>
+                  <span>Upcoming theatrical releases</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="now-playing" data-tmdb-endpoint="movie/now_playing">
+                <div class="sy-flow-rail__heading">
+                  <h4>Now Playing</h4>
+                  <span>Currently in theaters</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="on-the-air" data-tmdb-endpoint="tv/on_the_air">
+                <div class="sy-flow-rail__heading">
+                  <h4>Currently Airing</h4>
+                  <span>Shows with active seasons</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
                 </div>
               </div>
             </div>
           </li>
 
-          <li class="sy-flow-page sy-flow-page--details">
+          <li class="sy-flow-page sy-flow-page--home" data-route="tv_shows_page" hidden>
+            <div class="sy-flow-page__media">
+              <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=1600&h=900&fit=crop" alt="TV Shows hero background" />
+            </div>
+            <div class="sy-flow-page__overlay"></div>
+            <div class="sy-flow-page__content">
+              <header class="sy-flow-home-header">
+                <img class="sy-flow-logo-text" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
+                <nav class="sy-flow-home-nav" aria-label="Primary">
+                  <a href="#" data-action="nav-home">Home</a>
+                  <a href="#" data-action="nav-tv-shows" class="active">TV Shows</a>
+                  <a href="#" data-action="nav-movies">Movies</a>
+                  <a href="#">New &amp; Popular</a>
+                  <a href="#">My List</a>
+                </nav>
+                <div class="sy-flow-home-actions">
+                  <button class="sy-flow-icon-button" type="button" aria-label="Search"><span class="sy-icon sy-icon--search"></span></button>
+                  <button class="sy-flow-icon-button" type="button" aria-label="Notifications"><span class="sy-icon sy-icon--notification"></span></button>
+                  <div class="sy-profile-dropdown" data-profile-dropdown>
+                    <button class="sy-flow-home-profile" type="button" data-action="toggle-profile-menu" aria-label="Profile menu" aria-expanded="false">
+                      <img data-bind="profile-avatar" src="/avatars/01.png" alt="Current profile avatar" />
+                      <span aria-hidden="true">▾</span>
+                    </button>
+                    <div class="sy-profile-dropdown__menu" data-profile-menu hidden>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="open-settings">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--account"></span></span>
+                        <span class="sy-profile-dropdown__text">Settings</span>
+                      </button>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="switch-user">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--arrow-right"></span></span>
+                        <span class="sy-profile-dropdown__text">Switch User</span>
+                      </button>
+                      <div class="sy-profile-dropdown__divider"></div>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="launch-retropie">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--play-simple"></span></span>
+                        <span class="sy-profile-dropdown__text">RetroPie</span>
+                      </button>
+                      <button class="sy-profile-dropdown__item" type="button" data-action="launch-raspbian">
+                        <span class="sy-profile-dropdown__icon"><span class="sy-icon sy-icon--arrow-right-narrow"></span></span>
+                        <span class="sy-profile-dropdown__text">Raspbian</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <div class="sy-flow-home-hero" data-bind-scope="tv-shows-hero">
+                <div class="sy-flow-pill" data-bind="badge">Top Rated TV</div>
+                <h3 data-bind="title">Breaking Bad</h3>
+                <p data-bind="overview">A high school chemistry teacher turned methamphetamine manufacturer partners with a former student.</p>
+                <div class="sy-flow-actions">
+                  <button class="sy-btn sy-btn--primary-white sy-btn--medium" type="button" data-action="play-movie" data-bind="play-button">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
+                    <span class="sy-btn__text">Play</span>
+                  </button>
+                  <button class="sy-btn sy-btn--ghost sy-btn--medium" type="button" data-action="more-info" data-bind="info-button">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--info"></span></span>
+                    <span class="sy-btn__text">Details</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-continue">
+                <div class="sy-flow-rail__heading">
+                  <h4>Continue Watching for <span data-bind="profile-name">Alex</span></h4>
+                  <span>Pick up where you left off</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-matched">
+                <div class="sy-flow-rail__heading">
+                  <h4>Matched to You</h4>
+                  <span data-bind="profile-name">Based on your genre preferences</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-popular" data-tmdb-endpoint="tv/popular">
+                <div class="sy-flow-rail__heading">
+                  <h4>Popular TV Shows</h4>
+                  <span>What everyone's watching</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-on-the-air" data-tmdb-endpoint="tv/on_the_air">
+                <div class="sy-flow-rail__heading">
+                  <h4>Currently Airing</h4>
+                  <span>Shows with active seasons</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-top-rated" data-tmdb-endpoint="tv/top_rated">
+                <div class="sy-flow-rail__heading">
+                  <h4>Top Rated of All Time</h4>
+                  <span>The best series ever made</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-history-reality" data-tv-genre-mix="history-reality">
+                <div class="sy-flow-rail__heading">
+                  <h4>History & Reality</h4>
+                  <span>Exploration, adventure, and real-world discoveries</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-true-crime" data-tv-genre-mix="true-crime">
+                <div class="sy-flow-rail__heading">
+                  <h4>True Crime</h4>
+                  <span>Real-life mysteries and criminal investigations</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-crime-mystery" data-tv-genre-mix="80,9648">
+                <div class="sy-flow-rail__heading">
+                  <h4>Crime & Mystery</h4>
+                  <span>Solve the case with detectives and investigators</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-history-dramas" data-tv-genre-mix="history-dramas">
+                <div class="sy-flow-rail__heading">
+                  <h4>History Dramas</h4>
+                  <span>Epic period pieces and historical narratives</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-sci-fi-fantasy" data-tv-genre-mix="10765">
+                <div class="sy-flow-rail__heading">
+                  <h4>Sci-Fi & Fantasy</h4>
+                  <span>Otherworldly adventures and magic</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-action-comedy" data-tv-genre-mix="10759,35">
+                <div class="sy-flow-rail__heading">
+                  <h4>Action & Comedy</h4>
+                  <span>High-energy laughs and thrills</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-adult-animation" data-tv-genre-mix="16">
+                <div class="sy-flow-rail__heading">
+                  <h4>Adult Animation</h4>
+                  <span>Animated shows for mature audiences</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-family-cartoons" data-tv-genre-mix="10762">
+                <div class="sy-flow-rail__heading">
+                  <h4>Family & Cartoons</h4>
+                  <span>Fun for all ages</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-documentaries" data-tv-genre-mix="99">
+                <div class="sy-flow-rail__heading">
+                  <h4>Documentaries</h4>
+                  <span>Real stories and eye-opening investigations</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-anime" data-tv-genre-mix="anime">
+                <div class="sy-flow-rail__heading">
+                  <h4>Anime</h4>
+                  <span>Japanese animation and storytelling</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+
+              <div class="sy-flow-rail" data-flow-rail="tv-foreign" data-tv-genre-mix="foreign">
+                <div class="sy-flow-rail__heading">
+                  <h4>Foreign</h4>
+                  <span>International shows from around the world</span>
+                </div>
+                <div class="sy-flow-rail__cards" role="list" data-rail-container>
+                  <!-- Populated by JavaScript -->
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sy-flow-page sy-flow-page--details" data-route="tvshow_details" hidden>
             <div class="sy-flow-page__media">
               <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&h=900&fit=crop" alt="Series key art backdrop" />
             </div>
             <div class="sy-flow-page__overlay"></div>
             <div class="sy-flow-page__content">
               <header class="sy-flow-details-header">
-                <img class="sy-flow-logo-letter" src="./examples/stream%20_you_logo_Front2.png" alt="StreamYou letter logo" />
+                <img class="sy-flow-logo-text" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
                 <div class="sy-flow-details-tags">
-                  <span class="sy-flow-pill">S1 · E5</span>
-                  <span class="sy-flow-pill sy-flow-pill--outline">TV-14</span>
-                  <span class="sy-flow-pill sy-flow-pill--outline">4K HDR</span>
+                  <span class="sy-flow-pill" data-bind="details-season">S1 · E5</span>
+                  <span class="sy-flow-pill sy-flow-pill--outline" data-bind="details-rating">TV-14</span>
+                  <span class="sy-flow-pill sy-flow-pill--outline" data-bind="details-quality">4K HDR</span>
                 </div>
               </header>
 
-              <div class="sy-flow-details-main">
-                <h3>House of Ninjas</h3>
-                <p>
+              <div class="sy-flow-details-main" data-bind-scope="details-tv">
+                <h3 data-bind="details-title">House of Ninjas</h3>
+                <p data-bind="details-overview">
                   A dangerous rival clan resurfaces, forcing the family to balance everyday life with the duty of
                   protecting Tokyo’s shadows.
                 </p>
                 <div class="sy-flow-actions">
-                  <button class="sy-btn sy-btn--primary sy-btn--medium" type="button">Resume</button>
-                  <button class="sy-btn sy-btn--secondary sy-btn--medium" type="button">My List</button>
+                  <button class="sy-btn sy-btn--primary sy-btn--medium" type="button" data-action="play-movie" data-bind="details-play">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
+                    <span class="sy-btn__text">Resume</span>
+                  </button>
+                  <button class="sy-btn sy-btn--secondary sy-btn--medium" type="button" data-action="more-info" data-bind="details-more">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--add"></span></span>
+                    <span class="sy-btn__text">My List</span>
+                  </button>
+                  <button class="sy-btn sy-btn--ghost sy-btn--small" type="button" data-action="back-to-home">Back</button>
                 </div>
                 <div class="sy-flow-metadata">
-                  <span><strong>Cast:</strong> Kento Kaku, Yosuke Eguchi, Tae Kimura</span>
-                  <span><strong>Genres:</strong> Japanese TV Shows, Thriller, Action</span>
-                  <span><strong>This show is:</strong> Dark · Suspenseful · High-energy</span>
+                  <span data-bind="details-cast"><strong>Cast:</strong> Kento Kaku, Yosuke Eguchi, Tae Kimura</span>
+                  <span data-bind="details-genres"><strong>Genres:</strong> Japanese TV Shows, Thriller, Action</span>
+                  <span data-bind="details-tags"><strong>This show is:</strong> Dark · Suspenseful · High-energy</span>
                 </div>
               </div>
 
               <div class="sy-flow-episodes">
                 <div class="sy-flow-episodes__heading">
-                  <h4>Episodes</h4>
-                  <button class="sy-btn sy-btn--ghost sy-btn--small" type="button">More like this</button>
+                  <div style="display: flex; align-items: center; gap: 1rem;">
+                    <h4 data-bind="details-episodes-heading">Episodes</h4>
+                    <select class="sy-settings-select" data-season-selector style="width: auto; min-width: 150px; display: none;">
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                  <button class="sy-btn sy-btn--ghost sy-btn--small" type="button" data-action="back-to-home">More like this</button>
                 </div>
-                <ul class="sy-flow-episode-list">
-                  <li>
-                    <div class="sy-flow-episode-thumb" style="background-image: url('https://images.unsplash.com/photo-1518895949257-7621c3c786d4?w=400&h=225&fit=crop');"></div>
-                    <div class="sy-flow-episode-info">
-                      <div class="sy-flow-episode-title">
-                        <span>1. Return of the Clan</span>
-                        <span>54m</span>
-                      </div>
-                      <p>Alex uncovers encrypted orders that hint at the clan’s true enemy.</p>
+                <ul class="sy-flow-episode-list" data-bind="details-episodes"></ul>
+              </div>
+            </div>
+          </li>
+          
+          <li class="sy-flow-page sy-flow-page--details" data-route="movie_details" hidden>
+            <div class="sy-flow-page__media">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&h=900&fit=crop" alt="Movie key art backdrop" />
+            </div>
+            <div class="sy-flow-page__overlay"></div>
+            <div class="sy-flow-page__content" data-bind-scope="details-movie">
+              <header class="sy-flow-details-header">
+                <img class="sy-flow-logo-text" src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
+                <div class="sy-flow-details-tags">
+                  <span class="sy-flow-pill" data-bind="details-runtime">1h 58m</span>
+                  <span class="sy-flow-pill sy-flow-pill--outline" data-bind="details-rating">PG-13</span>
+                  <span class="sy-flow-pill sy-flow-pill--outline" data-bind="details-quality">Dolby Vision</span>
+                </div>
+              </header>
+
+              <div class="sy-flow-details-main">
+                <h3 data-bind="details-title">Signal Alley</h3>
+                <p data-bind="details-overview">
+                  A synth detective follows cryptic broadcasts through a rain-soaked metropolis to uncover a rogue AI.
+                </p>
+                <div class="sy-flow-actions">
+                  <button class="sy-btn sy-btn--primary sy-btn--medium" type="button" data-action="play-movie" data-bind="details-play">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--preview-play"></span></span>
+                    <span class="sy-btn__text">Play</span>
+                  </button>
+                  <button class="sy-btn sy-btn--secondary sy-btn--medium" type="button" data-action="more-info" data-bind="details-more">
+                    <span class="sy-btn__icon"><span class="sy-icon sy-icon--add"></span></span>
+                    <span class="sy-btn__text">My List</span>
+                  </button>
+                  <button class="sy-btn sy-btn--ghost sy-btn--small" type="button" data-action="back-to-home">Back</button>
+                </div>
+                <div class="sy-flow-metadata">
+                  <span data-bind="details-cast"><strong>Cast:</strong> TBD</span>
+                  <span data-bind="details-genres"><strong>Genres:</strong> Sci-Fi, Thriller</span>
+                  <span data-bind="details-tags"><strong>This movie is:</strong> Dark · Suspenseful · Stylish</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sy-flow-page sy-flow-page--player" data-route="active_player_page_default" hidden>
+            <div class="sy-player-shell" data-player-shell>
+              <div class="sy-player-media">
+                <video class="sy-player-video" data-player-video playsinline preload="metadata"></video>
+                <div class="sy-player-media__overlay" data-player-overlay></div>
+              </div>
+              <div class="sy-player-hud sy-player-hud--playing" data-player-hud>
+                <header class="sy-player-topbar">
+                  <div class="sy-player-brand">
+                    <img src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
+                  </div>
+                  <div class="sy-player-topbar__actions">
+                    <button class="sy-player-fullscreen" type="button" data-action="player-fullscreen" aria-label="Toggle fullscreen">
+                      <svg class="sy-icon sy-icon--fullscreen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                      </svg>
+                    </button>
+                    <button class="sy-player-close" type="button" data-action="player-exit" aria-label="Exit playback"><span class="sy-icon sy-icon--cross"></span></button>
+                  </div>
+                </header>
+
+                <div class="sy-player-body">
+                  <div class="sy-player-meta">
+                    <h3 class="sy-player-title" data-player-title>Now Playing</h3>
+                    <div class="sy-player-subtitle">
+                      <span class="sy-player-meta__item" data-player-quality>4K HDR</span>
+                      <span class="sy-player-meta__item" data-player-host>AllDebrid</span>
+                      <span class="sy-player-meta__item" data-player-source-size>1.8 GB</span>
                     </div>
-                  </li>
-                  <li>
-                    <div class="sy-flow-episode-thumb" style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=225&fit=crop');"></div>
-                    <div class="sy-flow-episode-info">
-                      <div class="sy-flow-episode-title">
-                        <span>2. Midnight Signals</span>
-                        <span>49m</span>
-                      </div>
-                      <p>Bill navigates a neon-lit chase to secure the family’s intel broker.</p>
+                  </div>
+
+                  <div class="sy-player-progress" data-player-progress>
+                    <div class="sy-player-progress__track">
+                      <span class="sy-player-progress__bar" data-player-progress-bar style="width: 0%">
+                        <span class="sy-player-progress__handle" data-player-progress-handle></span>
+                      </span>
                     </div>
-                  </li>
-                  <li>
-                    <div class="sy-flow-episode-thumb" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=225&fit=crop');"></div>
-                    <div class="sy-flow-episode-info">
-                      <div class="sy-flow-episode-title">
-                        <span>3. Unmasked</span>
-                        <span>58m</span>
-                      </div>
-                      <p>Jennifer digs into family secrets while a covert op erupts downtown.</p>
+                    <div class="sy-player-progress__time">
+                      <span data-player-elapsed>00:00</span>
+                      <span data-player-duration>--:--</span>
                     </div>
-                  </li>
-                </ul>
+                  </div>
+
+                  <div class="sy-player-controls">
+                    <button class="sy-player-control sy-player-control--primary" type="button" data-action="player-pause">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--pause"></span></span>
+                      <span class="sy-player-control__label">Pause</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-skip-back">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--skip-back"></span></span>
+                      <span class="sy-player-control__label">10s</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-skip-forward">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--skip-forward"></span></span>
+                      <span class="sy-player-control__label">10s</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-audio">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--sound"></span></span>
+                      <span class="sy-player-control__label">Mute</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-next-episode" data-next-episode-btn style="display: none;">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--next-episode"></span></span>
+                      <span class="sy-player-control__label">Next Episode</span>
+                    </button>
+                  </div>
+
+                  <div class="sy-player-notes">
+                    <span>Streaming via <strong data-player-host-inline>AllDebrid</strong></span>
+                    <span>Source ready for full screen playback</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="sy-flow-page sy-flow-page--player sy-flow-page--player-paused" data-route="active_player_page_paused" hidden>
+            <div class="sy-player-shell sy-player-shell--paused">
+              <div class="sy-player-media">
+                <div class="sy-player-paused-backdrop" data-player-paused-backdrop></div>
+                <div class="sy-player-media__overlay sy-player-media__overlay--paused"></div>
+              </div>
+              <div class="sy-player-hud sy-player-hud--paused" data-player-hud-paused>
+                <header class="sy-player-topbar">
+                  <div class="sy-player-brand">
+                    <img src="./examples/STREAM_YOU_TEXT.png" alt="StreamYou wordmark" />
+                  </div>
+                  <button class="sy-player-close" type="button" data-action="player-exit" aria-label="Exit playback"><span class="sy-icon sy-icon--cross"></span></button>
+                </header>
+
+                <div class="sy-player-body">
+                  <div class="sy-player-meta">
+                    <h3 class="sy-player-title" data-player-paused-title>Playback Paused</h3>
+                    <p class="sy-player-overview" data-player-paused-overview>
+                      Take a break or jump back in to keep the momentum going.
+                    </p>
+                  </div>
+
+                  <div class="sy-player-progress sy-player-progress--paused">
+                    <div class="sy-player-progress__track">
+                      <span class="sy-player-progress__bar" data-player-paused-progress style="width: 0%"></span>
+                    </div>
+                    <div class="sy-player-progress__time">
+                      <span data-player-paused-elapsed>00:00</span>
+                      <span data-player-paused-remaining>-00:00</span>
+                    </div>
+                  </div>
+
+                  <div class="sy-player-controls sy-player-controls--paused">
+                    <button class="sy-player-control sy-player-control--primary" type="button" data-action="player-resume">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--play"></span></span>
+                      <span class="sy-player-control__label">Resume</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-restart">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--skip-back"></span></span>
+                      <span class="sy-player-control__label">Restart</span>
+                    </button>
+                    <button class="sy-player-control" type="button" data-action="player-next-episode" data-next-episode-btn-paused style="display: none;">
+                      <span class="sy-player-control__icon"><span class="sy-icon sy-icon--next-episode"></span></span>
+                      <span class="sy-player-control__label">Next Episode</span>
+                    </button>
+                  </div>
+
+                  <div class="sy-player-notes sy-player-paused-meta">
+                    <span class="sy-player-meta__item" data-player-paused-quality>4K HDR</span>
+                    <span class="sy-player-meta__item" data-player-paused-host>AllDebrid</span>
+                    <span class="sy-player-meta__item" data-player-paused-source-size>1.8 GB</span>
+                  </div>
+                </div>
               </div>
             </div>
           </li>
@@ -1248,7 +1806,271 @@
       </section>
     </div>
 
+    <!-- StreamYou Settings Modal -->
+    <div class="sy-settings-modal" data-settings-modal hidden>
+      <div class="sy-settings-modal__backdrop" data-action="close-settings" tabindex="-1"></div>
+      <div class="sy-settings-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="sy-settings-title">
+        <header class="sy-settings-modal__header">
+          <div>
+            <h2 id="sy-settings-title">Settings</h2>
+            <p class="sy-settings-modal__subtitle">Configure your streaming experience</p>
+          </div>
+          <button class="sy-settings-modal__close" type="button" data-action="close-settings" aria-label="Close settings"><span class="sy-icon sy-icon--cross"></span></button>
+        </header>
+
+        <div class="sy-settings-modal__body">
+          <div class="sy-settings-section">
+            <h3 class="sy-settings-section__title">Profile Information</h3>
+            
+            <div class="sy-settings-item">
+              <label for="settings-profile-name" class="sy-settings-label">
+                <span class="sy-settings-label__text">Name</span>
+                <span class="sy-settings-label__hint">Your profile display name</span>
+              </label>
+              <div class="sy-settings-control">
+                <input 
+                  type="text" 
+                  id="settings-profile-name" 
+                  class="sy-settings-input" 
+                  placeholder="Enter your name"
+                  data-setting="profile-name"
+                  maxlength="20"
+                />
+              </div>
+            </div>
+
+            <div class="sy-settings-item">
+              <label class="sy-settings-label">
+                <span class="sy-settings-label__text">Avatar</span>
+                <span class="sy-settings-label__hint">Choose your profile avatar</span>
+              </label>
+              <div class="sy-settings-control">
+                <div class="sy-avatar-selector" data-settings-avatar-selector>
+                  <button type="button" class="sy-avatar-option" data-avatar="/avatars/01.png">
+                    <img src="/avatars/01.png" alt="Avatar 1" />
+                  </button>
+                  <button type="button" class="sy-avatar-option" data-avatar="/avatars/02.png">
+                    <img src="/avatars/02.png" alt="Avatar 2" />
+                  </button>
+                  <button type="button" class="sy-avatar-option" data-avatar="/avatars/03.png">
+                    <img src="/avatars/03.png" alt="Avatar 3" />
+                  </button>
+                  <button type="button" class="sy-avatar-option" data-avatar="/avatars/04.png">
+                    <img src="/avatars/04.png" alt="Avatar 4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sy-settings-item">
+              <label for="settings-birthdate" class="sy-settings-label">
+                <span class="sy-settings-label__text">Birth Date</span>
+                <span class="sy-settings-label__hint">Used to filter age-appropriate content</span>
+              </label>
+              <div class="sy-settings-control">
+                <input 
+                  type="date" 
+                  id="settings-birthdate" 
+                  class="sy-settings-input" 
+                  data-setting="profile-birthdate"
+                />
+              </div>
+            </div>
+
+            <div class="sy-settings-item">
+              <label class="sy-settings-label">
+                <span class="sy-settings-label__text">Genre Interests</span>
+                <span class="sy-settings-label__hint">Select up to 5 genres to personalize recommendations</span>
+              </label>
+              <div class="sy-settings-control">
+                <div class="sy-genre-selector" data-settings-genre-selector>
+                  <button type="button" class="sy-genre-chip" data-genre="28">Action</button>
+                  <button type="button" class="sy-genre-chip" data-genre="12">Adventure</button>
+                  <button type="button" class="sy-genre-chip" data-genre="16">Animation</button>
+                  <button type="button" class="sy-genre-chip" data-genre="35">Comedy</button>
+                  <button type="button" class="sy-genre-chip" data-genre="80">Crime</button>
+                  <button type="button" class="sy-genre-chip" data-genre="99">Documentary</button>
+                  <button type="button" class="sy-genre-chip" data-genre="18">Drama</button>
+                  <button type="button" class="sy-genre-chip" data-genre="10751">Family</button>
+                  <button type="button" class="sy-genre-chip" data-genre="14">Fantasy</button>
+                  <button type="button" class="sy-genre-chip" data-genre="36">History</button>
+                  <button type="button" class="sy-genre-chip" data-genre="27">Horror</button>
+                  <button type="button" class="sy-genre-chip" data-genre="10402">Music</button>
+                  <button type="button" class="sy-genre-chip" data-genre="9648">Mystery</button>
+                  <button type="button" class="sy-genre-chip" data-genre="10749">Romance</button>
+                  <button type="button" class="sy-genre-chip" data-genre="878">Sci-Fi</button>
+                  <button type="button" class="sy-genre-chip" data-genre="53">Thriller</button>
+                  <button type="button" class="sy-genre-chip" data-genre="10752">War</button>
+                  <button type="button" class="sy-genre-chip" data-genre="37">Western</button>
+                </div>
+                <small class="sy-settings-label__hint" data-settings-genre-count>0 of 5 selected</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="sy-settings-section">
+            <h3 class="sy-settings-section__title">Profile Management</h3>
+            
+            <div class="sy-settings-item">
+              <label class="sy-settings-label">
+                <span class="sy-settings-label__text">Active Profile</span>
+                <span class="sy-settings-label__hint" data-active-profile>No profile selected</span>
+              </label>
+              <div class="sy-settings-control">
+                <button type="button" class="sy-btn sy-btn--secondary sy-btn--small" data-action="switch-profile">
+                  <span class="sy-btn__text">Switch Profile</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sy-settings-section">
+            <h3 class="sy-settings-section__title">Playback Preferences</h3>
+            
+            <div class="sy-settings-item">
+              <label for="settings-auto-play" class="sy-settings-label">
+                <span class="sy-settings-label__text">Auto-play next episode</span>
+                <span class="sy-settings-label__hint">Automatically start the next episode</span>
+              </label>
+              <div class="sy-settings-control">
+                <label class="sy-settings-toggle">
+                  <input type="checkbox" id="settings-auto-play" data-setting="auto-play" />
+                  <span class="sy-settings-toggle__slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sy-settings-item">
+              <label for="settings-quality" class="sy-settings-label">
+                <span class="sy-settings-label__text">Preferred Quality</span>
+                <span class="sy-settings-label__hint">Default streaming quality</span>
+              </label>
+              <div class="sy-settings-control">
+                <select id="settings-quality" class="sy-settings-select" data-setting="quality">
+                  <option value="auto">Auto</option>
+                  <option value="4k">4K (2160p)</option>
+                  <option value="1080p">Full HD (1080p)</option>
+                  <option value="720p">HD (720p)</option>
+                  <option value="480p">SD (480p)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sy-settings-section">
+            <h3 class="sy-settings-section__title">API Configuration</h3>
+            
+            <div class="sy-settings-item">
+              <label for="settings-tmdb-key" class="sy-settings-label">
+                <span class="sy-settings-label__text">TMDB API Key</span>
+                <span class="sy-settings-label__hint">Required for browsing movies and TV shows</span>
+              </label>
+              <div class="sy-settings-control">
+                <input 
+                  type="password" 
+                  id="settings-tmdb-key" 
+                  class="sy-settings-input" 
+                  placeholder="Enter your TMDB API key"
+                  data-setting="tmdb-key"
+                />
+                <div class="sy-settings-status" data-status="tmdb"></div>
+              </div>
+            </div>
+
+            <div class="sy-settings-item">
+              <label for="settings-alldebrid-key" class="sy-settings-label">
+                <span class="sy-settings-label__text">AllDebrid API Key</span>
+                <span class="sy-settings-label__hint">Required for premium streaming links</span>
+              </label>
+              <div class="sy-settings-control">
+                <input 
+                  type="password" 
+                  id="settings-alldebrid-key" 
+                  class="sy-settings-input" 
+                  placeholder="Enter your AllDebrid API key"
+                  data-setting="alldebrid-key"
+                />
+                <div class="sy-settings-status" data-status="alldebrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sy-settings-section">
+            <h3 class="sy-settings-section__title">About</h3>
+            <div class="sy-settings-info">
+              <p><strong>Stream You</strong> Version 1.0.0</p>
+              <p>All your streams on one screen</p>
+              <p class="sy-settings-links">
+                <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Get TMDB API Key</a>
+                <span>•</span>
+                <a href="https://alldebrid.com/apikeys" target="_blank" rel="noopener">Get AllDebrid API Key</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sy-settings-modal__footer">
+          <button class="sy-btn sy-btn--ghost sy-btn--medium" type="button" data-action="close-settings">
+            <span class="sy-btn__text">Cancel</span>
+          </button>
+          <button class="sy-btn sy-btn--primary sy-btn--medium" type="button" data-action="save-settings">
+            <span class="sy-btn__text">Save Changes</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+    <!-- End Settings Modal -->
+
+    <!-- Delete Profile Confirmation Modal -->
+    <div class="sy-delete-modal" id="delete-profile-modal" hidden>
+      <div class="sy-delete-modal__backdrop" tabindex="-1"></div>
+      <div class="sy-delete-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <div class="sy-delete-modal__content">
+          <h3 id="delete-modal-title" class="sy-delete-modal__title">Delete Profile</h3>
+          <p class="sy-delete-modal__message">
+            Are you sure you want to delete <strong id="delete-profile-name"></strong>?
+          </p>
+          <div class="sy-delete-modal__actions">
+            <button class="sy-btn sy-btn--ghost sy-btn--medium" type="button" id="delete-profile-no">
+              <span class="sy-btn__text">No</span>
+            </button>
+            <button class="sy-btn sy-btn--primary sy-btn--medium" type="button" id="delete-profile-yes">
+              <span class="sy-btn__text">Yes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Delete Profile Modal -->
+
     <!-- StreamYou Application Bootstrap -->
+    <div class="sy-source-modal" data-source-modal hidden>
+      <div class="sy-source-modal__backdrop" data-action="close-source-modal" tabindex="-1"></div>
+      <div class="sy-source-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="sy-source-modal-title">
+        <header class="sy-source-modal__header">
+          <div>
+            <p class="sy-source-modal__eyebrow">Select a source</p>
+            <h3 id="sy-source-modal-title" data-source-title>Choose a host</h3>
+            <p class="sy-source-modal__subtitle" data-source-subtitle>Pick a quality and size to start playback.</p>
+          </div>
+          <button class="sy-source-modal__close" type="button" data-action="close-source-modal" aria-label="Close source selection"><span class="sy-icon sy-icon--cross"></span></button>
+        </header>
+
+        <div class="sy-source-modal__body">
+          <ul class="sy-source-modal__list" data-source-list role="listbox"></ul>
+          <div class="sy-source-modal__empty" data-source-empty hidden>No playable sources are available yet. Try again shortly.</div>
+        </div>
+
+        <footer class="sy-source-modal__footer">
+          <button class="sy-btn sy-btn--ghost sy-btn--small" type="button" data-action="close-source-modal">Cancel</button>
+        </footer>
+      </div>
+    </div>
+    <!-- End Source Selection Modal -->
+
+    </div>
+    <!-- End StreamYou Flow Container -->
+
     <script type="module" src="./src/app.js"></script>
   </body>
 </html>

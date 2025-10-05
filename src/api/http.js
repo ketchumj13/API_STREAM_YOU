@@ -46,7 +46,12 @@ export async function requestJson(url, {
   if (searchParams) {
     Object.entries(searchParams).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
-        requestUrl.searchParams.set(key, value);
+        // Handle array values for parameters like magnets[]
+        if (Array.isArray(value)) {
+          value.forEach(v => requestUrl.searchParams.append(key, v));
+        } else {
+          requestUrl.searchParams.set(key, value);
+        }
       }
     });
   }

@@ -93,6 +93,92 @@ export const tmdbClient = {
     return Array.isArray(data?.results) ? data.results.map(normaliseResult) : [];
   },
 
+  async getTopRated(mediaType = 'tv', options = {}) {
+    const data = await tmdbRequest(`/${mediaType}/top_rated`, {
+      searchParams: options.searchParams,
+      cacheKey: `tmdb:top_rated:${mediaType}`,
+      ttlMs: options.ttlMs,
+    });
+    return Array.isArray(data?.results) ? data.results.map(normaliseResult) : [];
+  },
+
+  async getAiringToday(options = {}) {
+    const data = await tmdbRequest('/tv/airing_today', {
+      searchParams: options.searchParams,
+      cacheKey: 'tmdb:airing_today',
+      ttlMs: options.ttlMs,
+    });
+    return Array.isArray(data?.results) ? data.results.map(normaliseResult) : [];
+  },
+
+  async getOnTheAir(options = {}) {
+    const data = await tmdbRequest('/tv/on_the_air', {
+      searchParams: options.searchParams,
+      cacheKey: 'tmdb:on_the_air',
+      ttlMs: options.ttlMs,
+    });
+    return Array.isArray(data?.results) ? data.results.map(normaliseResult) : [];
+  },
+
+  async discover(mediaType = 'movie', options = {}) {
+    const searchParams = { ...options.searchParams };
+    
+    // Add genre filter if provided
+    if (options.genres && options.genres.length > 0) {
+      searchParams.with_genres = options.genres.join(',');
+    }
+    
+    // Add genre inclusion filter if provided (alternative to genres)
+    if (options.with_genres && options.with_genres.length > 0) {
+      searchParams.with_genres = options.with_genres.join(',');
+    }
+    
+    // Add genre exclusion filter if provided
+    if (options.without_genres && options.without_genres.length > 0) {
+      searchParams.without_genres = options.without_genres.join(',');
+    }
+    
+    // Add language filter if provided
+    if (options.with_original_language) {
+      if (options.with_original_language.startsWith('exclude:')) {
+        // For exclusion, we need to use a different approach
+        // TMDB doesn't directly support language exclusion, so we'll filter by inclusion of popular languages
+        const excludeLang = options.with_original_language.replace('exclude:', '');
+        if (excludeLang === 'en') {
+          // Get non-English content (popular foreign languages)
+          // We can't exclude, so we don't set the parameter and filter client-side if needed
+          // For now, we'll try with common non-English languages
+        }
+      } else {
+        searchParams.with_original_language = options.with_original_language;
+      }
+    }
+    
+    // Add vote count filter if provided (for quality filtering)
+    if (options['vote_count.gte']) {
+      searchParams['vote_count.gte'] = options['vote_count.gte'];
+    }
+    
+    // Add vote average filter if provided
+    if (options['vote_average.gte']) {
+      searchParams['vote_average.gte'] = options['vote_average.gte'];
+    }
+    
+    // Add sort parameter
+    searchParams.sort_by = options.sortBy || 'popularity.desc';
+    
+    const genreKey = options.genres ? options.genres.join('-') : (options.with_genres ? options.with_genres.join('-') : 'all');
+    const excludeKey = options.without_genres ? `exclude-${options.without_genres.join('-')}` : '';
+    const langKey = options.with_original_language ? `lang-${options.with_original_language}` : '';
+    const voteKey = options['vote_count.gte'] ? `vote-${options['vote_count.gte']}` : '';
+    const data = await tmdbRequest(`/discover/${mediaType}`, {
+      searchParams,
+      cacheKey: `tmdb:discover:${mediaType}:${genreKey}:${excludeKey}:${langKey}:${voteKey}:${options.sortBy || 'popular'}`,
+      ttlMs: options.ttlMs,
+    });
+    return Array.isArray(data?.results) ? data.results.map(normaliseResult) : [];
+  },
+
   async getDetails(mediaType, id, options = {}) {
     if (!mediaType || !id) {
       throw new IntegrationError('Missing media type or id for TMDB details request');
@@ -148,6 +234,21 @@ export const tmdbClient = {
     return tmdbRequest(`/${mediaType}/${id}/watch/providers`, {
       cacheKey: `tmdb:providers:${mediaType}:${id}`,
       ttlMs: 1000 * 60 * 10,
+    });
+  },
+
+  async getImages(mediaType, id, options = {}) {
+    if (!mediaType || !id) {
+      return null;
+    }
+
+    return tmdbRequest(`/${mediaType}/${id}/images`, {
+      searchParams: {
+        include_image_language: 'en,null',
+        ...options.searchParams,
+      },
+      cacheKey: `tmdb:images:${mediaType}:${id}`,
+      ttlMs: options.ttlMs || 1000 * 60 * 10,
     });
   },
 };
