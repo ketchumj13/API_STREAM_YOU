@@ -1,35 +1,65 @@
 # StreamYou Raspberry Pi Kiosk Mode Setup
 
-This guide will help you install StreamYou on your Raspberry Pi in kiosk mode, allowing it to boot directly into the application with options to switch between StreamYou, RetroPie, and Raspbian Desktop.
+This guide will help you install StreamYou on your Raspberry Pi CM5 (16GB RAM) in kiosk mode, allowing it to boot directly into the application with options to switch between StreamYou, RetroPie, and Raspbian Desktop.
+
+## Hardware Specifications
+
+- **Device**: Raspberry Pi CM5
+- **RAM**: 16GB
+- **Network**: WiFi
+- **Input**: Remote control / Game controller (primary), Keyboard (occasional)
+- **Boot Media**: bootfs mounted at `/Volumes/bootfs`
 
 ## Prerequisites
 
-- Raspberry Pi CM5 (or compatible model)
+- Raspberry Pi CM5 (16GB RAM)
 - Raspbian Lite OS installed
-- Network connection (WiFi or Ethernet)
+- WiFi configured and connected
 - SSH access to your Raspberry Pi
+- Remote control or game controller paired
 
 ## Installation Steps
 
-### 1. Transfer Files to Raspberry Pi
+### 1. Configure WiFi (Before Installation)
+
+Before transferring files, ensure WiFi is configured on your Raspberry Pi:
+
+```bash
+# Option 1: Use the WiFi configuration script (after file transfer)
+sudo ./scripts/raspberry-pi/configure-wifi.sh
+
+# Option 2: Manual configuration with raspi-config
+sudo raspi-config
+# Navigate to: System Options > Wireless LAN
+# Enter SSID and password
+
+# Option 3: Edit wpa_supplicant directly
+sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+# Add your WiFi credentials (see script for format)
+```
+
+### 2. Transfer Files to Raspberry Pi
 
 Copy the entire `API_STREAM_YOU` folder to your Raspberry Pi:
 
 ```bash
-# From your development machine
-scp -r /path/to/API_STREAM_YOU pi@raspberrypi.local:/home/pi/
+# From your development machine (via WiFi)
+scp -r /path/to/API_STREAM_YOU pi@[PI_IP_ADDRESS]:/home/pi/
+
+# Or use rsync for faster transfer
+rsync -avz --progress /path/to/API_STREAM_YOU pi@[PI_IP_ADDRESS]:/home/pi/
 ```
 
 Or use a USB drive to transfer files manually.
 
-### 2. Install Kiosk Mode
+### 3. Install Kiosk Mode
 
 SSH into your Raspberry Pi and run the installation script:
 
 ```bash
-ssh pi@raspberrypi.local
+ssh pi@[PI_IP_ADDRESS]
 cd /home/pi/API_STREAM_YOU
-chmod +x scripts/raspberry-pi/install-kiosk.sh
+chmod +x scripts/raspberry-pi/*.sh
 sudo ./scripts/raspberry-pi/install-kiosk.sh
 ```
 
@@ -42,27 +72,55 @@ The installation script will:
 - Configure auto-login and auto-start X
 - Set up kiosk launcher script
 
-### 3. Configure Boot Settings (Optional)
+### 4. Configure Boot Settings for CM5 (Recommended)
 
-For a silent boot with custom splash screen:
+Use the optimized configuration for Raspberry Pi CM5 with 16GB RAM:
 
 ```bash
-cd /home/pi/API_STREAM_YOU/scripts/raspberry-pi
-chmod +x create-boot-config.sh
-./create-boot-config.sh
+# Copy the optimized config
+sudo cp scripts/raspberry-pi/config-cm5-optimized.txt /boot/firmware/config.txt
+
+# Or manually merge settings
+sudo nano /boot/firmware/config.txt
 ```
 
-This generates:
-- `cmdline.txt` - Silent boot configuration
-- `config.txt` - Performance tuning for media streaming
-- `INSTALL_INSTRUCTIONS.txt` - Detailed boot config setup
+Key optimizations for CM5 (16GB RAM):
+- **GPU Memory**: 512MB (plenty of RAM available)
+- **ARM Frequency**: 2400MHz (CM5 max)
+- **GPU Frequency**: 750MHz
+- **4K/HDR Support**: Enabled
+- **Hardware Video Decode**: Enabled (H.264/H.265)
+- **WiFi Region**: Set to your country code
 
-Follow the instructions in `INSTALL_INSTRUCTIONS.txt` to:
-1. Copy files to boot partition
-2. Enable GPU memory allocation (256MB)
-3. Enable hardware video acceleration
+### 5. Setup Remote/Controller Navigation (Essential)
 
-### 4. Install RetroPie Integration (Optional)
+Configure your remote control or game controller:
+
+```bash
+sudo ./scripts/raspberry-pi/setup-controllers.sh
+```
+
+Options available:
+1. **IR Remote Control** - For infrared TV remotes
+2. **Bluetooth Controller** - For wireless game controllers (Xbox, PS4, etc.)
+3. **USB Controller** - For wired game controllers
+4. **HDMI CEC** - Use your TV remote (if TV supports CEC)
+5. **Install All** - Recommended for maximum compatibility
+
+Recommended setup:
+```bash
+# Quick setup for game controller + TV remote
+sudo ./scripts/raspberry-pi/setup-controllers.sh
+# Select option 8 (Install All)
+```
+
+Controller mappings:
+- **D-Pad / Left Stick**: Arrow keys (navigation)
+- **A Button / Select**: Enter (confirm)
+- **B Button / Back**: Escape (go back)
+- **Start Button**: Space (play/pause)
+
+### 6. Install RetroPie Integration (Optional)
 
 If you have RetroPie installed, add a "Return to StreamYou" menu entry:
 
@@ -232,33 +290,89 @@ Configure WiFi if needed:
 sudo raspi-config
 ```
 
-## Performance Optimization
+## Performance Optimization for CM5 (16GB RAM)
 
-### GPU Memory
+### GPU Memory Allocation
 
-Increase GPU memory for better video performance:
+The CM5 with 16GB RAM can allocate significantly more memory to the GPU:
 
-Edit `/boot/config.txt`:
-```
-gpu_mem=256
-```
+```bash
+# Edit config.txt (or use the optimized config provided)
+sudo nano /boot/firmware/config.txt
 
-### Video Acceleration
-
-Enable hardware video acceleration:
-
-Edit `/boot/config.txt`:
-```
-dtoverlay=vc4-kms-v3d
+# Set GPU memory for 4K/HDR streaming
+gpu_mem=512  # CM5 can handle 512MB with 16GB total RAM
 ```
 
-### Disable Swap (Optional)
+### CPU and GPU Frequencies
 
-For better SD card longevity:
+CM5 supports higher clock speeds for better performance:
+
+```bash
+# Already configured in config-cm5-optimized.txt
+arm_freq=2400  # CM5 maximum: 2.4GHz
+gpu_freq=750   # Increased for video processing
+```
+
+### Video Acceleration (H.264/H.265)
+
+Hardware video decoding is essential for smooth 4K streaming:
+
+```bash
+# Edit config.txt (already in optimized config)
+dtoverlay=vc4-kms-v3d-pi5
+dtoverlay=rpivid-v4l2
+```
+
+Verify hardware acceleration is working:
+```bash
+vcgencmd get_config dtoverlay | grep rpivid
+```
+
+### 4K Display Settings
+
+For 4K TVs, configure HDMI output:
+
+```bash
+# Edit /boot/firmware/config.txt
+hdmi_enable_4kp60=1
+hdmi_group=2
+hdmi_mode=87
+hdmi_cvt=3840 2160 60 6 0 0 0
+```
+
+### WiFi Performance
+
+Optimize WiFi for streaming:
+
+```bash
+# Disable WiFi power management for better stability
+sudo iwconfig wlan0 power off
+
+# Make permanent by adding to /etc/rc.local
+echo "iwconfig wlan0 power off" | sudo tee -a /etc/rc.local
+```
+
+### Memory and Swap
+
+With 16GB RAM, swap can be disabled for better SD card longevity:
+
 ```bash
 sudo dphys-swapfile swapoff
 sudo dphys-swapfile uninstall
 sudo systemctl disable dphys-swapfile
+```
+
+### Chromium Performance Flags
+
+The kiosk launcher includes optimized Chromium flags for CM5:
+
+```bash
+# Included in streamyou-kiosk script:
+--enable-features=VaapiVideoDecoder
+--enable-gpu-rasterization
+--enable-zero-copy
+--disable-gpu-driver-bug-workarounds
 ```
 
 ## Updating StreamYou
