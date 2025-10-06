@@ -48,11 +48,11 @@ while ! curl -s -f http://localhost:3000 > /dev/null 2>&1; do
 done
 echo "StreamYou is ready!"
 
-# Configure display settings
+# Configure display settings (ignore errors if extensions not available)
 echo "Configuring display settings..."
-xset s off 2>/dev/null || echo "Warning: Could not disable screen saver"
-xset -dpms 2>/dev/null || echo "Warning: Could not disable DPMS"
-xset s noblank 2>/dev/null || echo "Warning: Could not disable blanking"
+xset s off 2>/dev/null
+xset s noblank 2>/dev/null
+# Note: -dpms may not be available, that's okay
 
 # Hide cursor
 echo "Hiding cursor..."
@@ -61,7 +61,25 @@ unclutter -idle 0.1 -root &
 # Clean up any existing Chromium instances
 echo "Cleaning up existing Chromium instances..."
 killall chromium-browser 2>/dev/null
+killall chromium 2>/dev/null
+killall chrome 2>/dev/null
 sleep 3
+
+# Detect Chromium command (different systems use different names)
+CHROMIUM_CMD=""
+for cmd in chromium-browser chromium google-chrome chrome; do
+    if command -v "$cmd" &> /dev/null; then
+        CHROMIUM_CMD="$cmd"
+        echo "Found Chromium: $CHROMIUM_CMD"
+        break
+    fi
+done
+
+if [ -z "$CHROMIUM_CMD" ]; then
+    echo "ERROR: Chromium not found! Please install it:"
+    echo "  sudo apt install -y chromium"
+    exit 1
+fi
 
 # Remove Chromium crash flags if they exist
 rm -f ~/.config/chromium/SingletonLock 2>/dev/null
@@ -70,7 +88,7 @@ rm -f ~/.config/chromium/Default/Preferences.tmp 2>/dev/null
 
 # Start Chromium in kiosk mode
 echo "Starting Chromium in kiosk mode..."
-chromium-browser \
+$CHROMIUM_CMD \
   --kiosk \
   --noerrdialogs \
   --disable-infobars \
@@ -125,7 +143,7 @@ while true; do
         echo "WARNING: Chromium crashed at $(date)"
         echo "Restarting Chromium..."
         
-        chromium-browser \
+        $CHROMIUM_CMD \
           --kiosk \
           --noerrdialogs \
           --disable-infobars \
