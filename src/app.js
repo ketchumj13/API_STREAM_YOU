@@ -192,10 +192,10 @@ function initFlowNavigation() {
   }
 
   const chooseProfileButtons = document.querySelectorAll('[data-action="choose-profile"]');
-  console.log('[StreamYou] Found profile buttons:', chooseProfileButtons.length);
+  // console.log('[StreamYou] Found profile buttons:', chooseProfileButtons.length);
   chooseProfileButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      console.log('[StreamYou] Profile clicked:', button.dataset.profileName);
+  // console.log('[StreamYou] Profile clicked:', button.dataset.profileName);
       
       // Load full profile data from localStorage
       const profileId = button.dataset.profileId || DEFAULT_PROFILE.id;
@@ -217,8 +217,8 @@ function initFlowNavigation() {
       
       // Load personalized content for home page after route is set
       setTimeout(async () => {
-        console.log('[PROFILE SELECT] Loading personalized content for home page...');
-        console.log('[PROFILE SELECT] Profile genres:', flowState.profile?.genres);
+  // console.log('[PROFILE SELECT] Loading personalized content for home page...');
+  // console.log('[PROFILE SELECT] Profile genres:', flowState.profile?.genres);
         
         // Load continue watching for this profile
         updateContinueWatchingRail();
@@ -240,9 +240,9 @@ function initFlowNavigation() {
     button.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      console.log('[StreamYou] Add profile clicked');
-      console.log('[StreamYou] Setting route to:', ROUTES.CREATE_PROFILE);
-      console.log('[StreamYou] flowPages count:', flowPages.length);
+  // console.log('[StreamYou] Add profile clicked');
+  // console.log('[StreamYou] Setting route to:', ROUTES.CREATE_PROFILE);
+  // console.log('[StreamYou] flowPages count:', flowPages.length);
       setRoute(ROUTES.CREATE_PROFILE);
       // Set max date for birthdate to today
       const birthdateInput = document.getElementById('profile-birthdate');
@@ -492,7 +492,7 @@ function renderProfilesGrid() {
     button.addEventListener('click', () => {
       if (editModeActive) return; // Prevent profile selection in edit mode
       
-      console.log('[StreamYou] Profile clicked:', profile.name);
+  // console.log('[StreamYou] Profile clicked:', profile.name);
       flowState.profile = profile;
       updateProfileContext(profile);
       setRoute(ROUTES.ACCOUNT_HOME);
@@ -1385,7 +1385,7 @@ function setupKeyboardControls() {
 
   // Show HUD when any gamepad/remote button is pressed
   window.addEventListener('gamepadconnected', () => {
-    console.log('[StreamYou] Gamepad/Remote connected');
+  // console.log('[StreamYou] Gamepad/Remote connected');
   });
 }
 
@@ -1660,7 +1660,7 @@ function exitPlayerToHome() {
 }
 
 async function handleNextEpisode() {
-  console.log('[StreamYou] ========== handleNextEpisode CALLED ==========');
+  // console.log('[StreamYou] ========== handleNextEpisode CALLED ==========');
   
   const playback = flowState.playback;
   if (!playback) {
@@ -1670,7 +1670,7 @@ async function handleNextEpisode() {
   }
   
   if (playback.mediaType !== 'tv') {
-    console.log('[StreamYou] Not a TV show, ignoring next episode request');
+  // console.log('[StreamYou] Not a TV show, ignoring next episode request');
     return;
   }
   
@@ -1679,7 +1679,7 @@ async function handleNextEpisode() {
   const showId = playback.details?.id || flowState.currentShowId;
   const showTitle = playback.details?.title || playback.details?.name || 'TV Show';
   
-  console.log('[StreamYou] Current playback:', { showId, showTitle, currentSeason, currentEpisode });
+  // console.log('[StreamYou] Current playback:', { showId, showTitle, currentSeason, currentEpisode });
   
   if (!showId || !currentSeason || !currentEpisode) {
     console.error('[StreamYou] Missing episode data');
@@ -1692,7 +1692,7 @@ async function handleNextEpisode() {
     const seasonDetails = await tmdbClient.getSeasonEpisodes(showId, currentSeason);
     const episodeCount = seasonDetails.episodes?.length || 0;
     
-    console.log('[StreamYou] Season', currentSeason, 'has', episodeCount, 'episodes');
+  // console.log('[StreamYou] Season', currentSeason, 'has', episodeCount, 'episodes');
     
     let nextSeason = currentSeason;
     let nextEpisode = currentEpisode + 1;
@@ -1700,7 +1700,7 @@ async function handleNextEpisode() {
     
     // Check if we need to move to the next season
     if (nextEpisode > episodeCount) {
-      console.log('[StreamYou] End of season', currentSeason, ', checking for next season...');
+  // console.log('[StreamYou] End of season', currentSeason, ', checking for next season...');
       
       // Try to get next season
       nextSeason = currentSeason + 1;
@@ -1713,7 +1713,7 @@ async function handleNextEpisode() {
           return;
         }
         nextEpisodeName = nextSeasonDetails.episodes[0]?.name || '';
-        console.log('[StreamYou] Moving to Season', nextSeason, 'Episode', nextEpisode);
+  // console.log('[StreamYou] Moving to Season', nextSeason, 'Episode', nextEpisode);
       } catch (error) {
         console.error('[StreamYou] Next season not available:', error);
         showToast('No more episodes available.', 'info');
@@ -1723,7 +1723,7 @@ async function handleNextEpisode() {
       // Get episode name from current season
       const episodeData = seasonDetails.episodes?.find(ep => ep.episode_number === nextEpisode);
       nextEpisodeName = episodeData?.name || '';
-      console.log('[StreamYou] Next episode in same season:', nextEpisode, nextEpisodeName);
+  // console.log('[StreamYou] Next episode in same season:', nextEpisode, nextEpisodeName);
     }
     
     showToast(`Loading ${showTitle} S${nextSeason}E${nextEpisode}...`, 'info');
@@ -1778,7 +1778,7 @@ function updateNextEpisodeButton() {
     pausedBtn.style.display = isTV ? 'block' : 'none';
   }
   
-  console.log('[StreamYou] Next Episode button visibility:', isTV ? 'visible' : 'hidden');
+  // console.log('[StreamYou] Next Episode button visibility:', isTV ? 'visible' : 'hidden');
 }
 
 function adjustPlayerTime(deltaSeconds) {
@@ -1912,7 +1912,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
       
       // Step 1: Upload the magnet to AllDebrid
       const uploadResult = await allDebridClient.uploadMagnet(finalStreamUrl);
-      console.log('[StreamYou] AllDebrid upload result:', uploadResult);
+  // console.log('[StreamYou] AllDebrid upload result:', uploadResult);
       
       if (!uploadResult || !uploadResult.magnets || uploadResult.magnets.length === 0) {
         showToast('AllDebrid could not process this torrent. Try another source.', 'error');
@@ -1921,12 +1921,12 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
 
       const magnet = uploadResult.magnets[0];
       const magnetId = magnet.id;
-      console.log('[StreamYou] Magnet ID:', magnetId);
+  // console.log('[StreamYou] Magnet ID:', magnetId);
 
       // Step 2: Wait for the magnet to be ready and get file list
       showToast('Getting torrent files...', 'info');
       const statusResult = await allDebridClient.getMagnetStatus(magnetId);
-      console.log('[StreamYou] AllDebrid status result:', statusResult);
+  // console.log('[StreamYou] AllDebrid status result:', statusResult);
       
       if (!statusResult || !statusResult.magnets) {
         showToast('Could not get torrent status. Try another source.', 'error');
@@ -1935,7 +1935,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
 
       const magnetStatus = statusResult.magnets;
       const links = magnetStatus.links || [];
-      console.log('[StreamYou] Available links:', links);
+  // console.log('[StreamYou] Available links:', links);
       
       if (links.length === 0) {
         showToast('No files found in this torrent. Try another source.', 'error');
@@ -1949,7 +1949,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
         return videoExtensions.some(ext => filename.toLowerCase().endsWith(ext));
       });
       
-      console.log('[StreamYou] Video files found:', videoFiles.length, videoFiles);
+  // console.log('[StreamYou] Video files found:', videoFiles.length, videoFiles);
       
       if (videoFiles.length === 0) {
         showToast('No video files found in this torrent. Try another source.', 'error');
@@ -1963,20 +1963,20 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
       
       if (mediaType === 'tv' && season && episode) {
         const episodePattern = `S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`;
-        console.log('[StreamYou] Filtering for TV episode pattern:', episodePattern);
+  // console.log('[StreamYou] Filtering for TV episode pattern:', episodePattern);
         
         const matchingFiles = videoFiles.filter(file => {
           const filename = file.filename || '';
           return filename.includes(episodePattern);
         });
         
-        console.log('[StreamYou] Matching episode files:', matchingFiles.length, matchingFiles);
+  // console.log('[StreamYou] Matching episode files:', matchingFiles.length, matchingFiles);
         
         if (matchingFiles.length > 0) {
           // If multiple matches, take the largest (best quality)
           const sortedMatches = matchingFiles.sort((a, b) => (b.size || 0) - (a.size || 0));
           mainFile = sortedMatches[0];
-          console.log('[StreamYou] Selected episode file:', mainFile);
+  // console.log('[StreamYou] Selected episode file:', mainFile);
         } else {
           // No exact match, try alternative patterns (1x01, 01x01, etc.)
           const altPattern1 = `${season}x${String(episode).padStart(2, '0')}`;
@@ -1989,7 +1989,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
           
           if (altMatching.length > 0) {
             mainFile = altMatching.sort((a, b) => (b.size || 0) - (a.size || 0))[0];
-            console.log('[StreamYou] Selected episode file (alt pattern):', mainFile);
+  // console.log('[StreamYou] Selected episode file (alt pattern):', mainFile);
           } else {
             showToast(`Episode ${episodePattern} not found in this torrent. Try another source.`, 'warning');
             return;
@@ -1999,11 +1999,11 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
         // For movies or when no episode specified, take the largest video file
         const sortedVideoFiles = videoFiles.sort((a, b) => (b.size || 0) - (a.size || 0));
         mainFile = sortedVideoFiles[0];
-        console.log('[StreamYou] Selected video file (largest):', mainFile);
+  // console.log('[StreamYou] Selected video file (largest):', mainFile);
       }
       
       const fileLink = mainFile.link;
-      console.log('[StreamYou] File link (needs unlock):', fileLink);
+  // console.log('[StreamYou] File link (needs unlock):', fileLink);
       
       if (!fileLink) {
         showToast('Could not get file link from AllDebrid. Try another source.', 'error');
@@ -2013,10 +2013,10 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
       // Step 4: Unlock the file link to get the direct stream URL
       showToast('Getting direct stream URL...', 'info');
       const unlockResult = await allDebridClient.unlock(fileLink);
-      console.log('[StreamYou] Unlock result:', unlockResult);
+  // console.log('[StreamYou] Unlock result:', unlockResult);
       
       finalStreamUrl = unlockResult.streamUrl || unlockResult.link;
-      console.log('[StreamYou] Final stream URL:', finalStreamUrl);
+  // console.log('[StreamYou] Final stream URL:', finalStreamUrl);
       
       if (!finalStreamUrl) {
         showToast('Could not get stream URL from AllDebrid. Try another source.', 'error');
@@ -2056,7 +2056,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
   // For TV shows, try to get season-specific artwork
   if (mediaType === 'tv' && details?.id && season) {
     try {
-      console.log(`[WATCH SESSION] Fetching season ${season} artwork for show ID ${details.id}`);
+  // console.log(`[WATCH SESSION] Fetching season ${season} artwork for show ID ${details.id}`);
       const seasonDetails = await tmdbClient.getSeasonEpisodes(details.id, season, { 
         searchParams: { language: 'en-US' }, 
         ttlMs: 300000 // 5 minute cache
@@ -2064,7 +2064,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
       
       if (seasonDetails?.poster_path) {
         seasonPosterPath = buildImageUrl(seasonDetails.poster_path, 'w500');
-        console.log(`[WATCH SESSION] Using season poster: ${seasonPosterPath}`);
+  // console.log(`[WATCH SESSION] Using season poster: ${seasonPosterPath}`);
       }
     } catch (error) {
       console.warn('[WATCH SESSION] Could not fetch season artwork:', error);
@@ -2146,13 +2146,13 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
     
     // Add loadedmetadata to check video tracks
     playerState.video.onloadedmetadata = function() {
-      console.log('[StreamYou] Video metadata loaded:', {
-        duration: playerState.video.duration,
-        videoWidth: playerState.video.videoWidth,
-        videoHeight: playerState.video.videoHeight,
-        hasVideo: playerState.video.videoWidth > 0,
-        hasAudio: true // Assume audio exists since we can hear it
-      });
+      // console.log('[StreamYou] Video metadata loaded:', {
+      //   duration: playerState.video.duration,
+      //   videoWidth: playerState.video.videoWidth,
+      //   videoHeight: playerState.video.videoHeight,
+      //   hasVideo: playerState.video.videoWidth > 0,
+      //   hasAudio: true
+      // });
       
       // Check if we have video dimensions
       if (playerState.video.videoWidth === 0 || playerState.video.videoHeight === 0) {
@@ -2163,7 +2163,7 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
     
     // Add loadeddata event to confirm video is ready
     playerState.video.onloadeddata = function() {
-      console.log('[StreamYou] Video data loaded, ready to play');
+  // console.log('[StreamYou] Video data loaded, ready to play');
       
       // Update watch session with duration
       if (flowState.currentWatchSession && playerState.video.duration) {
@@ -2173,16 +2173,16 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
       // Check if we need to resume from a specific timestamp
       if (window.flowState.resumeTimestamp && window.flowState.resumeTimestamp > 0) {
         const resumeTime = window.flowState.resumeTimestamp;
-        console.log(`[RESUME] Seeking to timestamp: ${resumeTime}s`);
+  // console.log(`[RESUME] Seeking to timestamp: ${resumeTime}s`);
         
         // Wait a bit for the video to be fully ready, then seek
         setTimeout(() => {
           if (playerState.video && !isNaN(playerState.video.duration) && resumeTime < playerState.video.duration) {
             playerState.video.currentTime = resumeTime;
             showToast(`Resumed from ${formatTime(resumeTime)}`, 'success');
-            console.log(`[RESUME] Successfully resumed at ${resumeTime}s`);
+  // console.log(`[RESUME] Successfully resumed at ${resumeTime}s`);
           } else {
-            console.log(`[RESUME] Cannot seek to ${resumeTime}s - video duration: ${playerState.video.duration}s`);
+  // console.log(`[RESUME] Cannot seek to ${resumeTime}s - video duration: ${playerState.video.duration}s`);
           }
           // Clear the resume timestamp after use
           window.flowState.resumeTimestamp = null;
@@ -2200,14 +2200,14 @@ async function beginPlaybackSession({ stream, context = {} } = {}) {
     
     // Track when user ends/exits streaming
     playerState.video.onended = function() {
-      console.log('[StreamYou] Video playback ended');
+  // console.log('[StreamYou] Video playback ended');
       if (flowState.currentWatchSession) {
         handleStreamingExit();
       }
     };
     
     playerState.video.onpause = function() {
-      console.log('[StreamYou] Video paused');
+  // console.log('[StreamYou] Video paused');
       if (flowState.currentWatchSession && flowState.profile?.id) {
         // Save progress when paused (for resume capability)
         addToWatchHistory(flowState.profile.id, flowState.currentWatchSession);
@@ -2529,8 +2529,8 @@ function normalizeHostLabel(host) {
 }
 
 function setRoute(route) {
-  console.log('[StreamYou] setRoute called with:', route);
-  console.log('[StreamYou] flowPages.length:', flowPages.length);
+  // console.log('[StreamYou] setRoute called with:', route);
+  // console.log('[StreamYou] flowPages.length:', flowPages.length);
   
   // Handle watch history when navigating away from player
   const isLeavingPlayer = (
@@ -2539,14 +2539,14 @@ function setRoute(route) {
   );
   
   if (isLeavingPlayer && flowState.currentWatchSession && flowState.profile?.id) {
-    console.log('[StreamYou] Exiting player, saving watch progress');
+  // console.log('[StreamYou] Exiting player, saving watch progress');
     handleStreamingExit();
   }
   
   if (!flowPages.length) {
     flowState.previousRoute = flowState.currentRoute;
     flowState.currentRoute = route;
-    console.log('[StreamYou] No flowPages found, just updating state');
+  // console.log('[StreamYou] No flowPages found, just updating state');
     return;
   }
 
@@ -2554,7 +2554,7 @@ function setRoute(route) {
     const shouldShow = page.dataset.route === route;
     page.hidden = !shouldShow;
     if (shouldShow) {
-      console.log('[StreamYou] Showing page:', page.dataset.route);
+  // console.log('[StreamYou] Showing page:', page.dataset.route);
     }
   });
 
@@ -2577,10 +2577,10 @@ function setRoute(route) {
   document.documentElement.setAttribute('data-current-route', route);
   const routeTarget = document.querySelector(`.sy-flow-page[data-route="${route}"]`);
   if (routeTarget) {
-    console.log('[StreamYou] Found route target, scrolling to it');
+  // console.log('[StreamYou] Found route target, scrolling to it');
     routeTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else {
-    console.log('[StreamYou] No route target found for:', route);
+  // console.log('[StreamYou] No route target found for:', route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
@@ -2730,17 +2730,17 @@ function updateFlowRail(filterKey, dataset = []) {
 
 function updateContinueWatchingRail() {
   if (!flowState.profile || !flowState.profile.id) {
-    console.log('[CONTINUE WATCHING] No active profile');
+  // console.log('[CONTINUE WATCHING] No active profile');
     return;
   }
   
-  console.log('[CONTINUE WATCHING] Profile ID:', flowState.profile.id);
+  // console.log('[CONTINUE WATCHING] Profile ID:', flowState.profile.id);
   
 
   
   const allContinueWatchingData = getContinueWatchingForProfile(flowState.profile.id);
-  console.log(`[CONTINUE WATCHING] Raw data from storage:`, allContinueWatchingData);
-  console.log(`[CONTINUE WATCHING] Found ${allContinueWatchingData.length} items total`);
+  // console.log(`[CONTINUE WATCHING] Raw data from storage:`, allContinueWatchingData);
+  // console.log(`[CONTINUE WATCHING] Found ${allContinueWatchingData.length} items total`);
   
   // Helper function to convert watch history to rail format
   const convertToRailData = (items) => items.map(item => {
@@ -2780,19 +2780,19 @@ function updateContinueWatchingRail() {
 
   // Update Home page continue watching (both movies and TV shows, up to 20)
   const homeData = convertToRailData(allContinueWatchingData.slice(0, 20));
-  console.log(`[CONTINUE WATCHING] Home: ${homeData.length} items`);
+  // console.log(`[CONTINUE WATCHING] Home: ${homeData.length} items`);
   populateFlowRail('continue', homeData);
   
   // Update TV Shows page continue watching (only TV shows, up to 10)
   const tvOnlyData = allContinueWatchingData.filter(item => item.mediaType === 'tv').slice(0, 10);
   const tvRailData = convertToRailData(tvOnlyData);
-  console.log(`[CONTINUE WATCHING] TV Shows: ${tvRailData.length} items`);
+  // console.log(`[CONTINUE WATCHING] TV Shows: ${tvRailData.length} items`);
   populateFlowRail('tv-continue', tvRailData);
   
   // Update Movies page continue watching (only movies, up to 10) - for future implementation
   const movieOnlyData = allContinueWatchingData.filter(item => item.mediaType === 'movie').slice(0, 10);
   const movieRailData = convertToRailData(movieOnlyData);
-  console.log(`[CONTINUE WATCHING] Movies: ${movieRailData.length} items`);
+  // console.log(`[CONTINUE WATCHING] Movies: ${movieRailData.length} items`);
   populateFlowRail('movie-continue', movieRailData);
 }
 
@@ -2819,11 +2819,11 @@ async function primeFlowRails() {
         for (const key of keys) {
           const rail = document.querySelector(`[data-flow-rail="${key}"]`);
           if (rail) {
-            console.log(`[PRIMEFLOWRAILS] Found rail ${key}, populating with ${data?.length || 0} items`);
+  // console.log(`[PRIMEFLOWRAILS] Found rail ${key}, populating with ${data?.length || 0} items`);
             previewDataCache.set(key, data);
             populateFlowRail(key, data);
           } else {
-            console.log(`[PRIMEFLOWRAILS] Rail ${key} not found in DOM`);
+  // console.log(`[PRIMEFLOWRAILS] Rail ${key} not found in DOM`);
           }
         }
         
@@ -2838,11 +2838,11 @@ async function primeFlowRails() {
     const successCount = results.filter(r => r.status === 'fulfilled' && r.value.success).length;
     
     if (successCount > 0) {
-      console.log(`✓ Loaded ${successCount} content rails successfully`);
+  // console.log(`✓ Loaded ${successCount} content rails successfully`);
     }
 
     // Always load fresh matched content when primeFlowRails is called
-    console.log('[PRIMEFLOWRAILS] Loading fresh home matched content...');
+  // console.log('[PRIMEFLOWRAILS] Loading fresh home matched content...');
     await loadMatchedToYouRail('home');
     
     // Update continue watching rail
@@ -2881,13 +2881,13 @@ function saveWatchHistory(watchHistory) {
 
 function addToWatchHistory(profileId, watchData) {
   try {
-    console.log('[WATCH HISTORY] Adding item for profile:', profileId, watchData);
+  // console.log('[WATCH HISTORY] Adding item for profile:', profileId, watchData);
     
     const { tmdbId, mediaType, timestamp, duration } = watchData;
     
     // Check if minimum watch time has been met (1 minute)
     if (timestamp < MIN_WATCH_TIME) {
-      console.log(`[WATCH HISTORY] Not enough watch time (${timestamp}s < ${MIN_WATCH_TIME}s), not adding to continue watching`);
+  // console.log(`[WATCH HISTORY] Not enough watch time (${timestamp}s < ${MIN_WATCH_TIME}s), not adding to continue watching`);
       return;
     }
     
@@ -2896,7 +2896,7 @@ function addToWatchHistory(profileId, watchData) {
     const remainingTime = duration - timestamp;
     
     if (remainingTime <= completionThreshold) {
-      console.log(`[WATCH HISTORY] Content considered completed (${remainingTime}s remaining), not adding to continue watching`);
+  // console.log(`[WATCH HISTORY] Content considered completed (${remainingTime}s remaining), not adding to continue watching`);
       // Remove from history if it exists (user finished watching)
       removeFromWatchHistory(tmdbId, mediaType, profileId, watchData.seasonNumber, watchData.episodeNumber);
       return;
@@ -2936,7 +2936,7 @@ function addToWatchHistory(profileId, watchData) {
     const finalHistory = [...profileHistory, ...otherProfilesHistory];
     saveWatchHistory(finalHistory);
     
-    console.log(`[WATCH HISTORY] Added item, profile now has ${profileHistory.length} items`);
+  // console.log(`[WATCH HISTORY] Added item, profile now has ${profileHistory.length} items`);
     
     // Update Continue Watching rail if we're on the right page
     updateContinueWatchingRail();
@@ -2956,7 +2956,7 @@ function removeFromWatchHistory(tmdbId, mediaType, profileId, seasonNumber = nul
     allHistory = allHistory.filter(item => item.id !== watchId);
     saveWatchHistory(allHistory);
     
-    console.log(`[WATCH HISTORY] Removed item: ${watchId}`);
+  // console.log(`[WATCH HISTORY] Removed item: ${watchId}`);
     updateContinueWatchingRail();
   } catch (error) {
     console.error('Failed to remove from watch history:', error);
@@ -3070,7 +3070,7 @@ async function setupTVShowButton(playButton, details) {
     
     if (!buttonTextElement) return;
     
-    console.log('[TV BUTTON] Watch status for', details.name || details.title, ':', watchStatus);
+  // console.log('[TV BUTTON] Watch status for', details.name || details.title, ':', watchStatus);
     
     switch (watchStatus.status) {
       case 'new':
@@ -3089,7 +3089,7 @@ async function setupTVShowButton(playButton, details) {
         playButton.dataset.episodeName = watchStatus.latestWatch.episodeName || `Episode ${watchStatus.nextEpisode.episode}`;
         // Set resume timestamp for continuing from last position
         playButton.dataset.resumeTimestamp = watchStatus.latestWatch.timestamp;
-        console.log('[TV BUTTON] Will resume from timestamp:', watchStatus.latestWatch.timestamp);
+  // console.log('[TV BUTTON] Will resume from timestamp:', watchStatus.latestWatch.timestamp);
         break;
         
       case 'continue-next':
@@ -3108,9 +3108,9 @@ async function setupTVShowButton(playButton, details) {
           playButton.dataset.episodeName = nextEpisode.episodeName;
           
           if (nextEpisode.isReplay) {
-            console.log('[TV BUTTON] Series complete - will replay last episode');
+  // console.log('[TV BUTTON] Series complete - will replay last episode');
           } else {
-            console.log('[TV BUTTON] Will continue to next episode:', `S${nextEpisode.season}E${nextEpisode.episode}`);
+  // console.log('[TV BUTTON] Will continue to next episode:', `S${nextEpisode.season}E${nextEpisode.episode}`);
           }
         } else {
           // Fallback to current episode
@@ -3122,12 +3122,12 @@ async function setupTVShowButton(playButton, details) {
         break;
     }
     
-    console.log('[TV BUTTON] Configured button:', {
-      text: buttonTextElement.textContent,
-      season: playButton.dataset.season,
-      episode: playButton.dataset.episode,
-      episodeName: playButton.dataset.episodeName
-    });
+    // console.log('[TV BUTTON] Configured button:', {
+    //   text: buttonTextElement.textContent,
+    //   season: playButton.dataset.season,
+    //   episode: playButton.dataset.episode,
+    //   episodeName: playButton.dataset.episodeName
+    // });
     
   } catch (error) {
     console.error('[TV BUTTON] Error setting up TV show button:', error);
@@ -3153,7 +3153,7 @@ async function setupHeroTVButton(playButton, item) {
     // Get full TV show details including seasons
     const details = await tmdbClient.getDetails('tv', item.id, { appendToResponse: 'seasons' });
     await setupTVShowButton(playButton, details);
-    console.log('[HERO TV] Smart button configured for:', item.name || item.title);
+  // console.log('[HERO TV] Smart button configured for:', item.name || item.title);
   } catch (error) {
     console.error('[HERO TV] Error setting up hero TV button:', error);
     // Fallback to default "Start" behavior
@@ -3170,7 +3170,7 @@ async function setupHeroTVButton(playButton, item) {
 // Hero Rotation System
 async function loadHeroContent() {
   try {
-    console.log('[HERO ROTATION] Loading top 10 content for hero rotation...');
+  // console.log('[HERO ROTATION] Loading top 10 content for hero rotation...');
     
     // Load top 10 TV shows in US
     const topTVShows = await tmdbClient.discover('tv', {
@@ -3200,11 +3200,11 @@ async function loadHeroContent() {
       }
     }
     
-    console.log('[HERO ROTATION] Loaded content:', {
-      homeItems: heroRotationState.homeContent.length,
-      tvItems: heroRotationState.tvContent.length,
-      movieItems: heroRotationState.movieContent.length
-    });
+    // console.log('[HERO ROTATION] Loaded content:', {
+    //   homeItems: heroRotationState.homeContent.length,
+    //   tvItems: heroRotationState.tvContent.length,
+    //   movieItems: heroRotationState.movieContent.length
+    // });
     
     return true;
   } catch (error) {
@@ -3214,11 +3214,11 @@ async function loadHeroContent() {
 }
 
 function startHeroRotation(page) {
-  console.log(`[HERO ROTATION] Starting rotation for ${page} page`);
+  // console.log(`[HERO ROTATION] Starting rotation for ${page} page`);
   
   // Don't start rotation if in manual mode
   if (heroRotationState.manualMode) {
-    console.log(`[HERO ROTATION] Skipping auto-rotation (manual mode enabled)`);
+  // console.log(`[HERO ROTATION] Skipping auto-rotation (manual mode enabled)`);
     return;
   }
   
@@ -3265,7 +3265,7 @@ function startHeroRotation(page) {
 }
 
 function stopHeroRotation(page) {
-  console.log(`[HERO ROTATION] Stopping rotation for ${page} page`);
+  // console.log(`[HERO ROTATION] Stopping rotation for ${page} page`);
   
   switch (page) {
     case 'home':
@@ -3327,7 +3327,7 @@ async function rotateHeroContent(page) {
     const scope = document.querySelector(scopeSelector);
     
     if (scope && currentItem) {
-      console.log(`[HERO ROTATION] Rotating ${page} hero to item ${index + 1}:`, currentItem.title || currentItem.name);
+  // console.log(`[HERO ROTATION] Rotating ${page} hero to item ${index + 1}:`, currentItem.title || currentItem.name);
       
       if (page === 'home') {
         await applyHeroData(scope, currentItem);
@@ -3404,7 +3404,7 @@ function createHeroCarousel(page, content) {
     scope.appendChild(carousel);
   }
   
-  console.log(`[HERO CAROUSEL] Created carousel for ${page} with ${content.length} items`);
+  // console.log(`[HERO CAROUSEL] Created carousel for ${page} with ${content.length} items`);
 }
 
 function getHeroIndex(page) {
@@ -3431,7 +3431,7 @@ function setHeroIndex(page, index) {
 }
 
 async function selectHeroItem(page, index) {
-  console.log(`[HERO CAROUSEL] Selecting item ${index} for ${page} page`);
+  // console.log(`[HERO CAROUSEL] Selecting item ${index} for ${page} page`);
   
   // Enable manual mode to stop auto-rotation
   heroRotationState.manualMode = true;
@@ -3531,26 +3531,26 @@ function mapMovieGenreToTV(movieGenreId) {
 
 async function loadMatchedToYouRail(pageType = 'home') {
   try {
-    console.log(`[MATCHED] Loading Matched to You rail for ${pageType} page...`);
+  // console.log(`[MATCHED] Loading Matched to You rail for ${pageType} page...`);
     
     // Clear any existing cached matched content for fresh results
     const railKey = pageType === 'home' ? 'matched' : pageType === 'tv' ? 'tv-matched' : 'movie-matched';
     previewDataCache.delete(railKey);
-    console.log(`[MATCHED] Cleared cache for ${railKey} rail`);
+  // console.log(`[MATCHED] Cleared cache for ${railKey} rail`);
     
-    console.log('[MATCHED] flowState.profile:', flowState.profile);
-    console.log('[MATCHED] Profile genres:', flowState.profile?.genres);
+  // console.log('[MATCHED] flowState.profile:', flowState.profile);
+  // console.log('[MATCHED] Profile genres:', flowState.profile?.genres);
     
     if (!flowState.profile || !flowState.profile.genres || flowState.profile.genres.length === 0) {
-      console.log('[MATCHED] No profile or genre preferences set, skipping Matched to You');
+  // console.log('[MATCHED] No profile or genre preferences set, skipping Matched to You');
       return;
     }
 
     const userGenres = flowState.profile.genres || [];
     // Convert movie genre IDs to TV genre IDs for TV content
     const tvGenres = userGenres.map(mapMovieGenreToTV);
-    console.log('[MATCHED] User genres (movie IDs):', userGenres);
-    console.log('[MATCHED] Converted to TV genres:', tvGenres);
+  // console.log('[MATCHED] User genres (movie IDs):', userGenres);
+  // console.log('[MATCHED] Converted to TV genres:', tvGenres);
     const birthdate = flowState.profile.birthdate;
     
     // Calculate user's age
@@ -3577,7 +3577,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
       }
     }
 
-    console.log(`Loading Matched to You for age ${userAge}, certifications: ${certificationFilter}`);
+  // console.log(`Loading Matched to You for age ${userAge}, certifications: ${certificationFilter}`);
 
     // Get content based on page type:
     // - home: 1 TV + 1 movie per genre (10 total)
@@ -3586,18 +3586,18 @@ async function loadMatchedToYouRail(pageType = 'home') {
     const matchedContent = [];
     const processedIds = new Set();
     
-    console.log(`[MATCHED] Processing for ${pageType} page - genres:`, pageType === 'tv' ? tvGenres : userGenres);
+  // console.log(`[MATCHED] Processing for ${pageType} page - genres:`, pageType === 'tv' ? tvGenres : userGenres);
     
     for (let i = 0; i < userGenres.length; i++) {
       const movieGenreId = userGenres[i];
       const tvGenreId = tvGenres[i];
       
       try {
-        console.log(`[MATCHED] Processing genre - Movie ID: ${movieGenreId}, TV ID: ${tvGenreId}`);
+  // console.log(`[MATCHED] Processing genre - Movie ID: ${movieGenreId}, TV ID: ${tvGenreId}`);
         
         if (pageType === 'home') {
           // Home page: 1 TV show + 1 movie per genre
-          console.log(`[MATCHED] Fetching 1 TV + 1 movie for genre ${movieGenreId}`);
+  // console.log(`[MATCHED] Fetching 1 TV + 1 movie for genre ${movieGenreId}`);
           
           // Fetch 1 TV show
           const tvOptions = {
@@ -3607,7 +3607,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             sortBy: 'popularity.desc'
           };
           const tvShows = await tmdbClient.discover('tv', tvOptions);
-          console.log(`[MATCHED] Found ${tvShows?.length || 0} TV shows for genre ${tvGenreId}`);
+  // console.log(`[MATCHED] Found ${tvShows?.length || 0} TV shows for genre ${tvGenreId}`);
           
           // Fetch 1 movie  
           const movieOptions = {
@@ -3617,7 +3617,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             sortBy: 'popularity.desc'
           };
           const movies = await tmdbClient.discover('movie', movieOptions);
-          console.log(`[MATCHED] Found ${movies?.length || 0} movies for genre ${movieGenreId}`);
+  // console.log(`[MATCHED] Found ${movies?.length || 0} movies for genre ${movieGenreId}`);
           
           // Add 1 TV show
           if (tvShows?.length > 0) {
@@ -3625,7 +3625,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             if (tvShow) {
               matchedContent.push({...tvShow, media_type: 'tv'});
               processedIds.add(tvShow.id);
-              console.log(`[MATCHED] HOME: Added TV show "${tvShow.title}" from genre ${tvGenreId}`);
+  // console.log(`[MATCHED] HOME: Added TV show "${tvShow.title}" from genre ${tvGenreId}`);
             }
           }
           
@@ -3635,13 +3635,13 @@ async function loadMatchedToYouRail(pageType = 'home') {
             if (movie) {
               matchedContent.push({...movie, media_type: 'movie'});
               processedIds.add(movie.id);
-              console.log(`[MATCHED] HOME: Added movie "${movie.title}" from genre ${movieGenreId}`);
+  // console.log(`[MATCHED] HOME: Added movie "${movie.title}" from genre ${movieGenreId}`);
             }
           }
           
         } else if (pageType === 'tv') {
           // TV page: 2 TV shows per genre
-          console.log(`[MATCHED] Fetching 2 TV shows for genre ${tvGenreId}`);
+  // console.log(`[MATCHED] Fetching 2 TV shows for genre ${tvGenreId}`);
           
           const tvOptions = {
             genres: [tvGenreId],
@@ -3650,7 +3650,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             sortBy: 'popularity.desc'
           };
           const tvShows = await tmdbClient.discover('tv', tvOptions);
-          console.log(`[MATCHED] Found ${tvShows?.length || 0} TV shows for genre ${tvGenreId}`);
+  // console.log(`[MATCHED] Found ${tvShows?.length || 0} TV shows for genre ${tvGenreId}`);
           
           // Add 2 TV shows
           let addedCount = 0;
@@ -3661,13 +3661,13 @@ async function loadMatchedToYouRail(pageType = 'home') {
             matchedContent.push({...show, media_type: 'tv'});
             processedIds.add(show.id);
             addedCount++;
-            console.log(`[MATCHED] TV: Added TV show "${show.title}" from genre ${tvGenreId} (${addedCount}/2)`);
+  // console.log(`[MATCHED] TV: Added TV show "${show.title}" from genre ${tvGenreId} (${addedCount}/2)`);
           }
-          console.log(`[MATCHED] Added ${addedCount} TV shows from genre ${tvGenreId}`);
+  // console.log(`[MATCHED] Added ${addedCount} TV shows from genre ${tvGenreId}`);
           
         } else if (pageType === 'movie') {
           // Movie page: 2 movies per genre
-          console.log(`[MATCHED] Fetching 2 movies for genre ${movieGenreId}`);
+  // console.log(`[MATCHED] Fetching 2 movies for genre ${movieGenreId}`);
           
           const movieOptions = {
             genres: [movieGenreId],
@@ -3676,7 +3676,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             sortBy: 'popularity.desc'
           };
           const movies = await tmdbClient.discover('movie', movieOptions);
-          console.log(`[MATCHED] Found ${movies?.length || 0} movies for genre ${movieGenreId}`);
+  // console.log(`[MATCHED] Found ${movies?.length || 0} movies for genre ${movieGenreId}`);
           
           // Add 2 movies
           let addedCount = 0;
@@ -3688,7 +3688,7 @@ async function loadMatchedToYouRail(pageType = 'home') {
             processedIds.add(movie.id);
             addedCount++;
           }
-          console.log(`[MATCHED] Added ${addedCount} movies from genre ${movieGenreId}`);
+  // console.log(`[MATCHED] Added ${addedCount} movies from genre ${movieGenreId}`);
         }
         
       } catch (error) {
@@ -3699,28 +3699,28 @@ async function loadMatchedToYouRail(pageType = 'home') {
     // Shuffle the content for variety on each load
     const shuffled = matchedContent.sort(() => Math.random() - 0.5);
     
-    console.log('[MATCHED] Total matched content collected:', matchedContent.length);
-    console.log('[MATCHED] Shuffled content for fresh experience');
-    console.log('[MATCHED] About to populate rail with:', shuffled.slice(0, 10));
+  // console.log('[MATCHED] Total matched content collected:', matchedContent.length);
+  // console.log('[MATCHED] Shuffled content for fresh experience');
+  // console.log('[MATCHED] About to populate rail with:', shuffled.slice(0, 10));
     
     // Populate different rails based on page type
     if (pageType === 'home') {
       // First clear any existing content
       updateFlowRail('matched', []);
-      console.log(`[MATCHED] Cleared existing 'matched' rail content`);
+  // console.log(`[MATCHED] Cleared existing 'matched' rail content`);
       
       // Then populate with new content
       populateFlowRail('matched', shuffled.slice(0, 10));
-      console.log(`[MATCHED] Populated 'matched' rail for HOME page with ${shuffled.length} items`);
+  // console.log(`[MATCHED] Populated 'matched' rail for HOME page with ${shuffled.length} items`);
     } else if (pageType === 'tv') {
       populateFlowRail('tv-matched', shuffled.slice(0, 10));
-      console.log(`[MATCHED] Populated 'tv-matched' rail for TV page with ${shuffled.length} items`);
+  // console.log(`[MATCHED] Populated 'tv-matched' rail for TV page with ${shuffled.length} items`);
     } else if (pageType === 'movie') {
       populateFlowRail('movie-matched', shuffled.slice(0, 10));
-      console.log(`[MATCHED] Populated 'movie-matched' rail for MOVIE page with ${shuffled.length} items`);
+  // console.log(`[MATCHED] Populated 'movie-matched' rail for MOVIE page with ${shuffled.length} items`);
     }
     
-    console.log(`✓ Loaded ${shuffled.length} matched items for ${userGenres.length} genres`);
+  // console.log(`✓ Loaded ${shuffled.length} matched items for ${userGenres.length} genres`);
   } catch (error) {
     console.error('Failed to load Matched to You:', error);
   }
@@ -3770,34 +3770,34 @@ async function fetchTMDBEndpoint(endpoint, filters = {}) {
 }
 
 function populateFlowRail(railKey, items = []) {
-  console.log(`[POPULATE] Attempting to populate rail: ${railKey} with ${items.length} items`);
+  // console.log(`[POPULATE] Attempting to populate rail: ${railKey} with ${items.length} items`);
   
   const rail = document.querySelector(`[data-flow-rail="${railKey}"]`);
   if (!rail) {
     console.error(`[POPULATE] Rail element not found for key: ${railKey}`);
     return;
   }
-  console.log(`[POPULATE] Found rail element:`, rail);
+  // console.log(`[POPULATE] Found rail element:`, rail);
 
   const container = rail.querySelector('[data-rail-container]');
   if (!container) {
     console.error(`[POPULATE] Container not found in rail: ${railKey}`);
     return;
   }
-  console.log(`[POPULATE] Found container:`, container);
+  // console.log(`[POPULATE] Found container:`, container);
 
   // Clear existing cards
   container.innerHTML = '';
-  console.log(`[POPULATE] Cleared existing content`);
+  // console.log(`[POPULATE] Cleared existing content`);
 
   // Create cards for each item
   items.forEach((item, index) => {
     const card = createFlowRailCard(item, index);
     container.appendChild(card);
-    console.log(`[POPULATE] Added card ${index + 1}: ${item.title || item.name}`);
+  // console.log(`[POPULATE] Added card ${index + 1}: ${item.title || item.name}`);
   });
   
-  console.log(`[POPULATE] Successfully populated ${railKey} with ${items.length} cards`);
+  // console.log(`[POPULATE] Successfully populated ${railKey} with ${items.length} cards`);
 }
 
 function createFlowRailCard(item, index) {
@@ -3870,7 +3870,7 @@ async function handleFlowCardClick(event) {
     );
     
     if (watchItem) {
-      console.log('[FLOW CARD] Continue watching item clicked:', watchItem);
+  // console.log('[FLOW CARD] Continue watching item clicked:', watchItem);
       
       // Show confirmation to resume or start over
       const resumeConfirm = confirm(
@@ -4083,29 +4083,29 @@ function applyDetailsEpisodes(route, episodes = [], season, allSeasons = []) {
   // Add click handlers for episodes
   list.querySelectorAll('.sy-flow-episode-item').forEach((episodeItem) => {
     episodeItem.addEventListener('click', () => {
-      console.log('[StreamYou] ========== EPISODE CLICKED ==========');
+  // console.log('[StreamYou] ========== EPISODE CLICKED ==========');
       
       // Parse as integers immediately
       const episodeNumber = parseInt(episodeItem.dataset.episodeNumber);
       const seasonNumber = parseInt(episodeItem.dataset.seasonNumber);
       const episodeName = episodeItem.dataset.episodeName || '';
       
-      console.log('[StreamYou] Episode number:', episodeNumber, '(type:', typeof episodeNumber, ')');
-      console.log('[StreamYou] Season number:', seasonNumber, '(type:', typeof seasonNumber, ')');
-      console.log('[StreamYou] Episode name:', episodeName);
+  // console.log('[StreamYou] Episode number:', episodeNumber, '(type:', typeof episodeNumber, ')');
+  // console.log('[StreamYou] Season number:', seasonNumber, '(type:', typeof seasonNumber, ')');
+  // console.log('[StreamYou] Episode name:', episodeName);
       
       // Get the current show details from flowState or container
       const playBtn = container.querySelector('[data-bind="details-play"]');
-      console.log('[StreamYou] Play button found:', !!playBtn);
-      console.log('[StreamYou] flowState.currentShowId:', flowState.currentShowId);
-      console.log('[StreamYou] playBtn?.dataset?.tmdbId:', playBtn?.dataset?.tmdbId);
-      console.log('[StreamYou] playBtn?.dataset?.movieId:', playBtn?.dataset?.movieId);
+  // console.log('[StreamYou] Play button found:', !!playBtn);
+  // console.log('[StreamYou] flowState.currentShowId:', flowState.currentShowId);
+  // console.log('[StreamYou] playBtn?.dataset?.tmdbId:', playBtn?.dataset?.tmdbId);
+  // console.log('[StreamYou] playBtn?.dataset?.movieId:', playBtn?.dataset?.movieId);
       
       const tmdbId = flowState.currentShowId || playBtn?.dataset?.tmdbId || playBtn?.dataset?.movieId;
       const showTitle = container.querySelector('[data-bind="details-title"]')?.textContent || 'TV Show';
       
-      console.log('[StreamYou] Final tmdbId:', tmdbId);
-      console.log('[StreamYou] Show title:', showTitle);
+  // console.log('[StreamYou] Final tmdbId:', tmdbId);
+  // console.log('[StreamYou] Show title:', showTitle);
       
       if (!tmdbId) {
         console.error('[StreamYou] ERROR: No TMDB ID found!');
@@ -4121,13 +4121,13 @@ function applyDetailsEpisodes(route, episodes = [], season, allSeasons = []) {
       playButton.dataset.season = seasonNumber;
       playButton.dataset.episode = episodeNumber;
       
-      console.log('[StreamYou] Created play button with data:', {
-        tmdbId: playButton.dataset.tmdbId,
-        mediaType: playButton.dataset.mediaType,
-        movieTitle: playButton.dataset.movieTitle,
-        season: playButton.dataset.season,
-        episode: playButton.dataset.episode
-      });
+      // console.log('[StreamYou] Created play button with data:', {
+      //   tmdbId: playButton.dataset.tmdbId,
+      //   mediaType: playButton.dataset.mediaType,
+      //   movieTitle: playButton.dataset.movieTitle,
+      //   season: playButton.dataset.season,
+      //   episode: playButton.dataset.episode
+      // });
       
       const event = new CustomEvent('play-episode', {
         detail: {
@@ -4141,10 +4141,10 @@ function applyDetailsEpisodes(route, episodes = [], season, allSeasons = []) {
         }
       });
       
-      console.log('[StreamYou] Calling handlePlayMovie with event:', event);
-      console.log('[StreamYou] Event detail:', event.detail);
+  // console.log('[StreamYou] Calling handlePlayMovie with event:', event);
+  // console.log('[StreamYou] Event detail:', event.detail);
       handlePlayMovie(event);
-      console.log('[StreamYou] ========== EPISODE HANDLER COMPLETE ==========');
+  // console.log('[StreamYou] ========== EPISODE HANDLER COMPLETE ==========');
     });
   });
 
@@ -4168,7 +4168,7 @@ async function handleSeasonChange(event) {
     return;
   }
   
-  console.log(`[StreamYou] Loading season ${seasonNumber} for show ${showId}`);
+  // console.log(`[StreamYou] Loading season ${seasonNumber} for show ${showId}`);
   
   try {
     const season = await tmdbClient.getSeasonEpisodes(showId, seasonNumber, { 
@@ -4265,7 +4265,7 @@ async function hydrateHeroCard() {
     // Start rotation
     startHeroRotation('home');
     
-    console.log('[HERO ROTATION] Home hero initialized with rotation');
+  // console.log('[HERO ROTATION] Home hero initialized with rotation');
   } catch (error) {
     handleIntegrationError(error, {
       onConfig: () => {
@@ -4276,7 +4276,7 @@ async function hydrateHeroCard() {
 }
 
 async function hydrateTVShowsPage() {
-  console.log('[StreamYou] Hydrating TV Shows page...');
+  // console.log('[StreamYou] Hydrating TV Shows page...');
   
   // Hydrate TV shows hero
   await hydrateTVShowsHero();
@@ -4300,7 +4300,7 @@ async function hydrateTVShowsPage() {
   ]);
   
   // Always load fresh TV matched content after other content loads
-  console.log('[TV SHOWS] Loading fresh TV matched content...');
+  // console.log('[TV SHOWS] Loading fresh TV matched content...');
   await loadMatchedToYouRail('tv');
 }
 
@@ -4335,7 +4335,7 @@ async function hydrateTVShowsHero() {
     // Start rotation
     startHeroRotation('tv');
     
-    console.log('[HERO ROTATION] TV Shows hero initialized with rotation:', primary.name || primary.title);
+  // console.log('[HERO ROTATION] TV Shows hero initialized with rotation:', primary.name || primary.title);
   } catch (error) {
     console.error('[StreamYou] Error hydrating TV shows hero:', error);
     handleIntegrationError(error, {
@@ -4387,16 +4387,16 @@ async function applyTVShowsHero(item) {
 }
 
 async function hydrateTVRail(railId) {
-  console.log(`[TV RAIL] Hydrating rail: ${railId}`);
+  // console.log(`[TV RAIL] Hydrating rail: ${railId}`);
   const rail = document.querySelector(`[data-flow-rail="${railId}"]`);
   if (!rail) {
-    console.log(`[TV RAIL] Rail element not found for: ${railId}`);
+  // console.log(`[TV RAIL] Rail element not found for: ${railId}`);
     return;
   }
   
   const container = rail.querySelector('[data-rail-container]');
   if (!container) {
-    console.log(`[TV RAIL] Container not found in rail: ${railId}`);
+  // console.log(`[TV RAIL] Container not found in rail: ${railId}`);
     return;
   }
 
@@ -4404,25 +4404,25 @@ async function hydrateTVRail(railId) {
     const profile = flowState.profile;
     const profileGenres = profile?.genres || [];
     
-    console.log(`[TV RAIL] Profile genres for ${railId}:`, profileGenres);
+  // console.log(`[TV RAIL] Profile genres for ${railId}:`, profileGenres);
     
     let shows = [];
     
     if (railId === 'tv-matched') {
       // Skip - this rail is handled by loadMatchedToYouRail() which has better age filtering
-      console.log(`[TV RAIL] Skipping tv-matched - handled by loadMatchedToYouRail()`);
+  // console.log(`[TV RAIL] Skipping tv-matched - handled by loadMatchedToYouRail()`);
       return;
     } else if (railId === 'tv-continue') {
       // Skip tv-continue rail - handled by updateContinueWatchingRail()
-      console.log(`[TV RAIL] Skipping tv-continue - handled by updateContinueWatchingRail()`);
+  // console.log(`[TV RAIL] Skipping tv-continue - handled by updateContinueWatchingRail()`);
       return;
     }
     
     if (shows.length > 0) {
       populateFlowRail(railId, shows.slice(0, 10));
-      console.log(`[StreamYou] Hydrated rail: ${railId}`, shows.length, 'shows');
+  // console.log(`[StreamYou] Hydrated rail: ${railId}`, shows.length, 'shows');
     } else {
-      console.log(`[TV RAIL] No shows found for ${railId}`);
+  // console.log(`[TV RAIL] No shows found for ${railId}`);
     }
   } catch (error) {
     console.error(`[StreamYou] Error hydrating rail ${railId}:`, error);
@@ -4639,7 +4639,7 @@ async function hydrateTVGenreMix(railId) {
     
     if (shows.length > 0) {
       populateFlowRail(railId, shows.slice(0, 10));
-      console.log(`[StreamYou] Hydrated genre mix rail: ${railId}`, genreIds, shows.length, 'shows');
+  // console.log(`[StreamYou] Hydrated genre mix rail: ${railId}`, genreIds, shows.length, 'shows');
     }
   } catch (error) {
     console.error(`[StreamYou] Error hydrating genre mix ${railId}:`, error);
@@ -4648,7 +4648,7 @@ async function hydrateTVGenreMix(railId) {
 
 // Movies Page Functions
 async function hydrateMoviesPage() {
-  console.log('[MOVIES] === Starting Movies page hydration ===');
+  // console.log('[MOVIES] === Starting Movies page hydration ===');
   
   // Hydrate movies hero
   await hydrateMoviesHero();
@@ -4674,7 +4674,7 @@ async function hydrateMoviesPage() {
   ]);
   
   // Always load fresh movie matched content after other content loads
-  console.log('[MOVIES] Loading fresh movie matched content...');
+  // console.log('[MOVIES] Loading fresh movie matched content...');
   await loadMatchedToYouRail('movie');
 }
 
@@ -4709,7 +4709,7 @@ async function hydrateMoviesHero() {
     // Start rotation
     startHeroRotation('movie');
     
-    console.log('[HERO ROTATION] Movies hero initialized with rotation:', primary.name || primary.title);
+  // console.log('[HERO ROTATION] Movies hero initialized with rotation:', primary.name || primary.title);
   } catch (error) {
     console.error('[StreamYou] Error hydrating movies hero:', error);
     handleIntegrationError(error, {
@@ -4757,13 +4757,13 @@ async function applyMoviesHero(item) {
 async function hydrateMovieRail(railId) {
   const rail = document.querySelector(`[data-flow-rail="${railId}"]`);
   if (!rail) {
-    console.log(`[MOVIE RAIL] Rail element not found for: ${railId}`);
+  // console.log(`[MOVIE RAIL] Rail element not found for: ${railId}`);
     return;
   }
   
   const container = rail.querySelector('[data-rail-container]');
   if (!container) {
-    console.log(`[MOVIE RAIL] Container not found in rail: ${railId}`);
+  // console.log(`[MOVIE RAIL] Container not found in rail: ${railId}`);
     return;
   }
 
@@ -4771,25 +4771,25 @@ async function hydrateMovieRail(railId) {
     const profile = flowState.profile;
     const profileGenres = profile?.genres || [];
     
-    console.log(`[MOVIE RAIL] Profile genres for ${railId}:`, profileGenres);
+  // console.log(`[MOVIE RAIL] Profile genres for ${railId}:`, profileGenres);
     
     let movies = [];
     
     if (railId === 'movie-matched') {
       // Skip - this rail is handled by loadMatchedToYouRail() which has better age filtering
-      console.log(`[MOVIE RAIL] Skipping movie-matched - handled by loadMatchedToYouRail()`);
+  // console.log(`[MOVIE RAIL] Skipping movie-matched - handled by loadMatchedToYouRail()`);
       return;
     } else if (railId === 'movie-continue') {
       // Skip movie-continue rail - handled by updateContinueWatchingRail()
-      console.log(`[MOVIE RAIL] Skipping movie-continue - handled by updateContinueWatchingRail()`);
+  // console.log(`[MOVIE RAIL] Skipping movie-continue - handled by updateContinueWatchingRail()`);
       return;
     }
     
     if (movies.length > 0) {
       populateFlowRail(railId, movies.slice(0, 10));
-      console.log(`[StreamYou] Hydrated rail: ${railId}`, movies.length, 'movies');
+  // console.log(`[StreamYou] Hydrated rail: ${railId}`, movies.length, 'movies');
     } else {
-      console.log(`[MOVIE RAIL] No movies found for ${railId}`);
+  // console.log(`[MOVIE RAIL] No movies found for ${railId}`);
     }
   } catch (error) {
     console.error(`[StreamYou] Error hydrating rail ${railId}:`, error);
@@ -4826,7 +4826,7 @@ async function hydrateMovieGenreMix(railId) {
     
     if (movies.length > 0) {
       populateFlowRail(railId, movies.slice(0, 10));
-      console.log(`[StreamYou] Hydrated genre mix rail: ${railId}`, genreIds, movies.length, 'movies');
+  // console.log(`[StreamYou] Hydrated genre mix rail: ${railId}`, genreIds, movies.length, 'movies');
     }
   } catch (error) {
     console.error(`[StreamYou] Error hydrating genre mix ${railId}:`, error);
@@ -4835,7 +4835,7 @@ async function hydrateMovieGenreMix(railId) {
 
 // My List functionality
 async function hydrateMyListPage() {
-  console.log('[MY LIST] === Starting My List page hydration ===');
+  // console.log('[MY LIST] === Starting My List page hydration ===');
   
   try {
     const myListData = getMyListData();
@@ -4865,7 +4865,7 @@ function saveMyListData(data) {
   
   try {
     localStorage.setItem(storageKey, JSON.stringify(data));
-    console.log('[MY LIST] Saved data for profile:', profileId);
+  // console.log('[MY LIST] Saved data for profile:', profileId);
   } catch (error) {
     console.error('[MY LIST] Error saving data:', error);
   }
@@ -5042,7 +5042,7 @@ function createMyListCard(item, type) {
       setRoute(detailsRoute);
     } else if (action === 'play-item') {
       e.preventDefault();
-      console.log('[MY LIST] Playing item:', title);
+  // console.log('[MY LIST] Playing item:', title);
       showToast(`Playing ${title}...`, 'info');
     } else if (!action && e.target.closest('.sy-my-list-item__actions') === null) {
       const detailsRoute = type === 'movie' ? ROUTES.MOVIE_DETAILS : ROUTES.TV_DETAILS;
@@ -5316,7 +5316,7 @@ function registerGlobalEventListeners() {
       event.preventDefault();
       setRoute(ROUTES.ACCOUNT_HOME);
       // Always refresh matched content on navigation
-      console.log('[NAV] Loading fresh Home content...');
+  // console.log('[NAV] Loading fresh Home content...');
       Promise.allSettled([
         hydrateHeroCard(), 
         hydratePreviewCarousel('trending'), 
@@ -5327,7 +5327,7 @@ function registerGlobalEventListeners() {
     } else if (action === 'nav-tv-shows') {
       event.preventDefault();
       setRoute(ROUTES.TV_SHOWS);
-      console.log('[NAV] Loading fresh TV Shows content...');
+  // console.log('[NAV] Loading fresh TV Shows content...');
       Promise.allSettled([
         hydrateTVShowsPage(),
         updateContinueWatchingRail() // Refresh continue watching for TV Shows page
@@ -5335,7 +5335,7 @@ function registerGlobalEventListeners() {
     } else if (action === 'nav-movies') {
       event.preventDefault();
       setRoute(ROUTES.MOVIES);
-      console.log('[NAV] Loading fresh Movies content...');
+  // console.log('[NAV] Loading fresh Movies content...');
       Promise.allSettled([
         hydrateMoviesPage(),
         updateContinueWatchingRail() // Refresh continue watching for Movies page
@@ -5343,12 +5343,12 @@ function registerGlobalEventListeners() {
     } else if (action === 'nav-my-list') {
       event.preventDefault();
       setRoute(ROUTES.MY_LIST);
-      console.log('[NAV] Loading My List content...');
+  // console.log('[NAV] Loading My List content...');
       hydrateMyListPage();
     } else if (target.classList.contains('sy-flow-icon-button') && target.getAttribute('aria-label') === 'Search') {
       event.preventDefault();
       setRoute(ROUTES.SEARCH);
-      console.log('[NAV] Loading Search page...');
+  // console.log('[NAV] Loading Search page...');
       hydrateSearchPage();
     } else if (action === 'perform-search') {
       event.preventDefault();
@@ -5390,10 +5390,10 @@ function registerGlobalEventListeners() {
 
 // Handle streaming session end and save watch progress
 function handleStreamingExit(mediaData = null, progressData = null) {
-  console.log('[STREAMING] Handling exit:', mediaData, progressData);
+  // console.log('[STREAMING] Handling exit:', mediaData, progressData);
   
   if (!flowState.profile || !flowState.profile.id) {
-    console.log('[STREAMING] No active profile for watch history');
+  // console.log('[STREAMING] No active profile for watch history');
     return;
   }
   
@@ -5423,7 +5423,7 @@ function handleStreamingExit(mediaData = null, progressData = null) {
       }
     }
     
-    console.log('[STREAMING] Using current session data:', watchData);
+  // console.log('[STREAMING] Using current session data:', watchData);
     addToWatchHistory(flowState.profile.id, watchData);
     
     // Clear current session
@@ -5432,7 +5432,7 @@ function handleStreamingExit(mediaData = null, progressData = null) {
   }
   
   if (!mediaData || !progressData) {
-    console.log('[STREAMING] No media data available for watch history');
+  // console.log('[STREAMING] No media data available for watch history');
     return;
   }
   
@@ -5459,13 +5459,13 @@ function handleStreamingExit(mediaData = null, progressData = null) {
     watchData.episodeName = episodeName;
   }
   
-  console.log('[STREAMING] Using provided data:', watchData);
+  // console.log('[STREAMING] Using provided data:', watchData);
   addToWatchHistory(flowState.profile.id, watchData);
 }
 
 // Handle resume playback from continue watching
 function handleResumePlayback(watchProgressData) {
-  console.log('[RESUME] Starting playback from:', watchProgressData);
+  // console.log('[RESUME] Starting playback from:', watchProgressData);
   
   const { 
     tmdbId, 
@@ -5493,7 +5493,7 @@ function handleResumePlayback(watchProgressData) {
     mockButton.dataset.episodeName = watchProgressData.episodeName || `Episode ${episodeNumber}`;
   }
   
-  console.log(`[RESUME] Fetching fresh sources for ${title} to resume at ${formatTime(timestamp)}`);
+  // console.log(`[RESUME] Fetching fresh sources for ${title} to resume at ${formatTime(timestamp)}`);
   showToast(`Finding sources for ${title}...`, 'info');
   
   // Create a custom event to trigger handlePlayMovie
@@ -5523,17 +5523,17 @@ function formatTime(seconds) {
 }
 
 async function handlePlayMovie(event) {
-  console.log('[StreamYou] ========== handlePlayMovie CALLED ==========');
-  console.log('[StreamYou] Event:', event);
-  console.log('[StreamYou] Event type:', event.type);
-  console.log('[StreamYou] Event detail:', event.detail);
+  // console.log('[StreamYou] ========== handlePlayMovie CALLED ==========');
+  // console.log('[StreamYou] Event:', event);
+  // console.log('[StreamYou] Event type:', event.type);
+  // console.log('[StreamYou] Event detail:', event.detail);
   
   const detail = event.detail || {};
-  console.log('[StreamYou] Detail object:', detail);
+  // console.log('[StreamYou] Detail object:', detail);
   
   const button = detail.button || event.currentTarget;
-  console.log('[StreamYou] Button element:', button);
-  console.log('[StreamYou] Button dataset:', button?.dataset);
+  // console.log('[StreamYou] Button element:', button);
+  // console.log('[StreamYou] Button dataset:', button?.dataset);
   
   if (!button) {
     console.error('[StreamYou] ERROR: No button found in handlePlayMovie!');
@@ -5553,20 +5553,20 @@ async function handlePlayMovie(event) {
   // Check for resume timestamp from TV show button
   const resumeTimestamp = parseFloat(detail.resumeTimestamp || button.dataset.resumeTimestamp) || null;
 
-  console.log('[StreamYou] Extracted values:');
-  console.log('  - mediaType:', mediaType);
-  console.log('  - fallbackTitle:', fallbackTitle);
-  console.log('  - movieId:', movieId);
-  console.log('  - season:', season, '(type:', typeof season, ')');
-  console.log('  - episode:', episode, '(type:', typeof episode, ')');
-  console.log('  - episodeName:', episodeName);
-  console.log('  - requestedSourceUrl:', requestedSourceUrl);
-  console.log('  - resumeTimestamp:', resumeTimestamp);
+  // console.log('[StreamYou] Extracted values:');
+  // console.log('  - mediaType:', mediaType);
+  // console.log('  - fallbackTitle:', fallbackTitle);
+  // console.log('  - movieId:', movieId);
+  // console.log('  - season:', season, '(type:', typeof season, ')');
+  // console.log('  - episode:', episode, '(type:', typeof episode, ')');
+  // console.log('  - episodeName:', episodeName);
+  // console.log('  - requestedSourceUrl:', requestedSourceUrl);
+  // console.log('  - resumeTimestamp:', resumeTimestamp);
   
   // Set resume timestamp in flowState if provided
   if (resumeTimestamp && resumeTimestamp > 0) {
     window.flowState.resumeTimestamp = resumeTimestamp;
-    console.log(`[StreamYou] Will resume from ${formatTime(resumeTimestamp)}`);
+  // console.log(`[StreamYou] Will resume from ${formatTime(resumeTimestamp)}`);
   }
 
   let tmdbDetails = null;
@@ -5575,17 +5575,17 @@ async function handlePlayMovie(event) {
 
   try {
     streamYouButtons.setButtonLoading(button, true);
-    console.log('[StreamYou] Button loading state set');
+  // console.log('[StreamYou] Button loading state set');
 
     // Fetch TMDB details with external IDs to get IMDb ID
     if (movieId) {
-      console.log('[StreamYou] Fetching TMDB details for:', mediaType, movieId);
+  // console.log('[StreamYou] Fetching TMDB details for:', mediaType, movieId);
       try {
         tmdbDetails = await tmdbClient.getDetails(mediaType, movieId, { 
           appendToResponse: 'external_ids,videos,images' 
         });
-        console.log('[StreamYou] TMDB details received:', tmdbDetails);
-        console.log('[StreamYou] External IDs:', tmdbDetails?.external_ids);
+  // console.log('[StreamYou] TMDB details received:', tmdbDetails);
+  // console.log('[StreamYou] External IDs:', tmdbDetails?.external_ids);
       } catch (error) {
         console.error('[StreamYou] ERROR fetching TMDB details:', error);
         handleIntegrationError(error, {
@@ -5600,11 +5600,11 @@ async function handlePlayMovie(event) {
     const title = tmdbDetails?.title || tmdbDetails?.name || fallbackTitle;
     const year = tmdbDetails?.release_date?.split('-')[0] || tmdbDetails?.first_air_date?.split('-')[0];
     
-    console.log('[StreamYou] Content info:', { tmdbId: movieId, imdbId, title, year, mediaType });
+  // console.log('[StreamYou] Content info:', { tmdbId: movieId, imdbId, title, year, mediaType });
     
     // TMDB scraping is PRIMARY (works for all content including new releases)
     // IMDb/Torrentio is FALLBACK (only if TMDB scraping fails)
-    console.log('[StreamYou] Source fetch strategy: TMDB scraping PRIMARY, IMDb/Torrentio FALLBACK');
+  // console.log('[StreamYou] Source fetch strategy: TMDB scraping PRIMARY, IMDb/Torrentio FALLBACK');
     
     try {
       const options = {};
@@ -5613,14 +5613,14 @@ async function handlePlayMovie(event) {
       if (mediaType === 'tv' && season && episode) {
         options.season = parseInt(season, 10);
         options.episode = parseInt(episode, 10);
-        console.log('[StreamYou] TV show detected, options:', options);
+  // console.log('[StreamYou] TV show detected, options:', options);
       }
       
       let sources = [];
       
       // PRIMARY: TMDB-based scraping (Kodi-style - works for ALL content)
-      console.log('[StreamYou] PRIMARY: Attempting TMDB scraper (Kodi-style)');
-      console.log('[StreamYou] Scraping for:', { tmdbId: movieId, title, year, mediaType, ...options });
+  // console.log('[StreamYou] PRIMARY: Attempting TMDB scraper (Kodi-style)');
+  // console.log('[StreamYou] Scraping for:', { tmdbId: movieId, title, year, mediaType, ...options });
       
       try {
         const { scrapeTorrentsWithTMDB } = await import('./utils/torrent-scraper.js');
@@ -5630,7 +5630,7 @@ async function handlePlayMovie(event) {
           ...options,
         });
         
-        console.log('[StreamYou] TMDB scraper returned:', sources?.length, 'sources');
+  // console.log('[StreamYou] TMDB scraper returned:', sources?.length, 'sources');
       } catch (tmdbError) {
         console.warn('[StreamYou] TMDB scraper failed:', tmdbError);
         sources = [];
@@ -5638,14 +5638,14 @@ async function handlePlayMovie(event) {
       
       // FALLBACK: Use IMDb + Torrentio if TMDB scraping returns no results
       if (sources.length === 0 && imdbId) {
-        console.log('[StreamYou] FALLBACK: TMDB scraping returned no results, trying IMDb/Torrentio');
-        console.log('[StreamYou] Using IMDb ID:', imdbId);
+  // console.log('[StreamYou] FALLBACK: TMDB scraping returned no results, trying IMDb/Torrentio');
+  // console.log('[StreamYou] Using IMDb ID:', imdbId);
         
         try {
           const type = mediaType === 'tv' ? 'series' : 'movie';
-          console.log('[StreamYou] Calling fetchAllDebridSources with:', { imdbId, type, options });
+  // console.log('[StreamYou] Calling fetchAllDebridSources with:', { imdbId, type, options });
           sources = await fetchAllDebridSources(imdbId, type, options);
-          console.log('[StreamYou] IMDb/Torrentio returned:', sources?.length, 'sources');
+  // console.log('[StreamYou] IMDb/Torrentio returned:', sources?.length, 'sources');
         } catch (imdbError) {
           console.warn('[StreamYou] IMDb/Torrentio fallback failed:', imdbError);
           sources = [];
@@ -5654,8 +5654,8 @@ async function handlePlayMovie(event) {
         console.warn('[StreamYou] No sources found and no IMDb ID available for fallback');
       }
       
-      console.log('[StreamYou] Final sources count:', sources?.length);
-      console.log('[StreamYou] AllDebrid sources:', sources);
+  // console.log('[StreamYou] Final sources count:', sources?.length);
+  // console.log('[StreamYou] AllDebrid sources:', sources);
       
       // Sources are already in the correct stream format, use them directly
       playback = { 
@@ -5675,13 +5675,13 @@ async function handlePlayMovie(event) {
   }
 
   const finalTitle = tmdbDetails?.title || tmdbDetails?.name || fallbackTitle || 'Unknown Title';
-  console.log('[StreamYou] Final title:', finalTitle);
-  console.log('[StreamYou] Playback object:', playback);
+  // console.log('[StreamYou] Final title:', finalTitle);
+  // console.log('[StreamYou] Playback object:', playback);
   
   // If we have AllDebrid sources, use them directly (they're already normalized)
   const allDebridStreams = playback?.streams || [];
-  console.log('[StreamYou] AllDebrid streams count:', allDebridStreams.length);
-  console.log('[StreamYou] AllDebrid streams:', allDebridStreams);
+  // console.log('[StreamYou] AllDebrid streams count:', allDebridStreams.length);
+  // console.log('[StreamYou] AllDebrid streams:', allDebridStreams);
   
   const normalizedStreams = allDebridStreams.length > 0 
     ? allDebridStreams 
@@ -5697,10 +5697,10 @@ async function handlePlayMovie(event) {
         mediaType,
       });
 
-  console.log('[StreamYou] Normalized streams length:', normalizedStreams.length);
-  console.log('[StreamYou] Fallback streams length:', fallbackStreams.length);
-  console.log('[StreamYou] Fallback streams:', fallbackStreams);
-  console.log('[StreamYou] playbackErrored:', playbackErrored);
+  // console.log('[StreamYou] Normalized streams length:', normalizedStreams.length);
+  // console.log('[StreamYou] Fallback streams length:', fallbackStreams.length);
+  // console.log('[StreamYou] Fallback streams:', fallbackStreams);
+  // console.log('[StreamYou] playbackErrored:', playbackErrored);
   
   if (!fallbackStreams.length) {
     // Check if content is very new (released within last 7 days)
@@ -5719,13 +5719,13 @@ async function handlePlayMovie(event) {
     console.error('[StreamYou] ERROR: No fallback streams available!');
     console.error('[StreamYou] Showing warning toast:', message);
     console.error('[StreamYou] Content release date:', releaseDate, '| Is new:', isNewContent);
-    console.log('[StreamYou] ========== handlePlayMovie FAILED - NO STREAMS ==========');
+  // console.log('[StreamYou] ========== handlePlayMovie FAILED - NO STREAMS ==========');
     showToast(message, 'warning');
     return;
   }
   
-  console.log('[StreamYou] Streams validated successfully, proceeding to show source modal');
-  console.log('[StreamYou] ========== handlePlayMovie SUCCESS ==========');
+  // console.log('[StreamYou] Streams validated successfully, proceeding to show source modal');
+  // console.log('[StreamYou] ========== handlePlayMovie SUCCESS ==========');
 
   const subtitle = buildSourceSubtitle({ 
     mediaType, 
@@ -5886,7 +5886,7 @@ let searchState = {
 };
 
 function hydrateSearchPage() {
-  console.log('[SEARCH] Hydrating search page...');
+  // console.log('[SEARCH] Hydrating search page...');
   
   // Clear any existing search results
   clearSearchResults();
@@ -6088,8 +6088,8 @@ function performSearch() {
     return;
   }
   
-  console.log('[SEARCH] Performing search for:', query);
-  console.log('[SEARCH] Active filters:', searchState.activeFilters);
+  // console.log('[SEARCH] Performing search for:', query);
+  // console.log('[SEARCH] Active filters:', searchState.activeFilters);
   
   searchState.lastQuery = query;
   
@@ -6131,7 +6131,7 @@ function performSearch() {
         }
       });
       
-      console.log('[SEARCH] Combined results:', allResults);
+  // console.log('[SEARCH] Combined results:', allResults);
       searchState.currentResults = allResults;
       displaySearchResults(allResults, query);
     })
@@ -6177,7 +6177,7 @@ async function searchPeople(query) {
 
 function toggleSearchFilter(filterButton) {
   const filter = filterButton.dataset.filter;
-  console.log('[SEARCH] Toggling filter:', filter);
+  // console.log('[SEARCH] Toggling filter:', filter);
   
   if (searchState.activeFilters.includes(filter)) {
     // Remove filter
@@ -6189,7 +6189,7 @@ function toggleSearchFilter(filterButton) {
     filterButton.classList.add('active');
   }
   
-  console.log('[SEARCH] Updated filters:', searchState.activeFilters);
+  // console.log('[SEARCH] Updated filters:', searchState.activeFilters);
   
   // If there's a current search, re-run it with new filters
   if (searchState.lastQuery) {
@@ -6300,7 +6300,7 @@ function createSearchResultCard(item) {
 
 async function handleSearchResultClick(item) {
   try {
-    console.log('[SEARCH] Result clicked:', item);
+  // console.log('[SEARCH] Result clicked:', item);
     const details = await tmdbClient.getDetails(item.media_type, item.id, { appendToResponse: 'credits,content_ratings,release_dates,keywords' });
     await showDetailsPage(item.media_type, details);
   } catch (error) {

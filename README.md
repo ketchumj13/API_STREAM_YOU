@@ -1,182 +1,229 @@
-# Stream-You for Raspberry Pi CM5
+````markdown
+# StreamYou
 
-A streaming companion designed for Raspbian OS on the Raspberry Pi Compute Module 5 (CM5). Stream-You delivers a living-room experience with a React-based interface, fast Vite tooling, and a native Linux wrapper powered by Tauri for lightning-fast performance on embedded hardware.
+A modern streaming web application with a Netflix-style interface. StreamYou provides a living-room TV experience with personalized recommendations, watch history tracking, and multi-provider streaming source integration powered by TMDB and AllDebrid.
 
 ---
 
 ## 🚀 Features
 
 ### Core Functionality
-- **Living-Room UI** – Remote-friendly React interface tailored to HDMI displays and 10-foot navigation
-- **Smart Recommendations** – AI-assisted catalog rails driven by viewing analytics
-- **Watch Progress Sync** – Resume any title with precise position tracking
-- **Provider Multiplexing** – Real-Debrid, manual HLS, and community streaming sources in one place
-- **Offline-Ready Packaging** – Tauri bundle runs without a desktop manager and starts full screen on boot
+- **Netflix-Style UI** – Modern, responsive interface with smooth animations and TV-optimized navigation
+- **Smart Recommendations** – Personalized content rails based on user profiles and viewing preferences
+- **Watch Progress Tracking** – Continue watching from where you left off with precise position sync
+- **Multi-Source Streaming** – Integrates TMDB metadata with AllDebrid instant availability
+- **Profile System** – Multiple user profiles with individual watch history and genre preferences
 
 ### User Experience
-- **Continue Watching** – High-visibility rail for unfinished content
-- **Personalized Rows** – Genre, mood, and popularity filters tuned to the household profile
-- **Powerful Search** – Title, cast, keywords, and release filters with instant suggestions
-- **My List** – Curate and prioritize picks in a private queue
-- **Viewing Insights** – Spotlight what you stream most with weekly highlights
+- **Continue Watching** – Quick resume for unfinished content across all pages
+- **Personalized Content** – "Matched to You" rails based on profile genre preferences and age ratings
+- **Advanced Search** – Virtual on-screen keyboard with filters for Movies, TV Shows, and Actors
+- **My List** – Save and organize favorite titles for easy access
+- **Hero Rotation** – Auto-rotating featured content with manual carousel control
 
 ---
 
 ## 🛠️ Technical Architecture
 
 ### Frontend Stack
-- **React 18 + TypeScript** – Component-driven UI with hooks and suspense-ready data flows
-- **Vite Build Pipeline** – Blazing-fast HMR and esbuild transforms for iterative development on the CM5
-- **Tailwind/Styled System Ready** – Pluggable styling with dark-mode defaults tuned for TV panels
-
-### Native Shell (Tauri)
-- **Rust Core** – Lightweight WebView2 wrapper targeting `aarch64-unknown-linux-gnu`
-- **Custom Commands** – Secure bridge for torrent resolution, credential storage, and playback launchers
-- **Auto-Updater Hooks** – Optional OTA updates via configurable provider endpoints
+- **Vanilla JavaScript** – Fast, lightweight component system without framework overhead
+- **Vite Build Pipeline** – Lightning-fast HMR and optimized production builds with code splitting
+- **Custom Design System** – Netflix-inspired UI components with CSS custom properties for theming
+- **Modular Architecture** – Organized component and API modules for maintainability
 
 ### Services & Data Layer
-- **TMDB Integrations** – Metadata, artwork, and trailers via REST adapters
-- **Debrid Connectors** – Real-Debrid and AllDebrid REST clients with rate limiting and retry logic
-- **Storage** – Encrypted provider tokens in the OS keyring plus persistent watch history in SQLite
-- **Telemetry** – Structured logs and optional Prometheus exporter for fleet monitoring
-- **Client SDKs** – Modular fetch layers in `src/api/tmdb.js` and `src/api/alldebrid.js` with caching, toast surfacing, and graceful offline fallbacks
+- **TMDB Integration** – Comprehensive metadata, artwork, trailers, and external IDs via REST API
+- **AllDebrid Connector** – Instant torrent/magnet link resolution with multi-source support
+- **Local Storage** – Profile management, watch history, and user preferences stored client-side
+- **Caching System** – Smart preview data caching to minimize API calls
+- **Error Handling** – Graceful fallbacks for missing data with user-friendly error messages
 
 ---
 
-## 🧱 Hardware & OS Requirements
-- Raspberry Pi Compute Module 5 with 32-bit or 64-bit Raspbian Bookworm (desktop or lite)
-- Minimum 4 GB RAM for smooth video preview thumbnails
-- GPU-enabled configuration (V3D) and Chromium dependencies for WebView
-- HDMI-connected display and Bluetooth/USB input device for remote navigation
+## 🧱 Requirements
+- Modern web browser with ES6+ support (Chrome, Firefox, Safari, Edge)
+- Node.js 18+ for development
+- npm or pnpm package manager
+- TMDB API key (free tier available)
+- AllDebrid API key (optional, for streaming sources)
 
 ---
 
 ## ⚙️ Prerequisites
-Install the following on Raspbian before building:
+Install the following for development:
 
-- Node.js 20+ (use `nvm` or `asdf` for ARM64 binaries)
-- pnpm 9+ (recommended) or npm/yarn
-- Rust toolchain with `aarch64-unknown-linux-gnu` target:
+- **Node.js 18+** (use `nvm` or download from [nodejs.org](https://nodejs.org))
+- **npm** (comes with Node.js) or **pnpm** (recommended):
   ```bash
-  rustup target add aarch64-unknown-linux-gnu
-  ```
-- Tauri CLI:
-  ```bash
-  cargo install tauri-cli
-  ```
-- System packages:
-  ```bash
-  sudo apt install libwebkit2gtk-4.1-dev build-essential libssl-dev \
-    libayatana-appindicator3-dev librsvg2-dev
+  npm install -g pnpm
   ```
 
 ---
 
 ## 🔑 API Keys & Configuration
-Create a `.env` file in the project root (copy from `.env.example`) with the following keys:
+Create a `.env` file in the project root with the following keys:
 
 ```env
 VITE_TMDB_API_KEY=YOUR_TMDB_API_KEY
-VITE_TMDB_ACCESS_TOKEN=YOUR_TMDB_V4_TOKEN # Optional but recommended when using OAuth flows
-VITE_REAL_DEBRID_CLIENT_ID=YOUR_REAL_DEBRID_CLIENT_ID
+VITE_TMDB_ACCESS_TOKEN=YOUR_TMDB_V4_TOKEN
 VITE_ALL_DEBRID_API_KEY=YOUR_ALL_DEBRID_API_KEY
-VITE_ALL_DEBRID_AGENT=StreamYouCM5 # Must match your registered AllDebrid agent name
-VITE_APP_BASE_URL=http://localhost:1420
-VITE_DEFAULT_STREAM_LINK= # Optional: fallback magnet or hoster URL for demo playback
-
-# Optional telemetry endpoints
-VITE_SENTRY_DSN=
-VITE_PROM_REMOTE_WRITE=
+VITE_ALL_DEBRID_AGENT=StreamYou
+VITE_DEFAULT_STREAM_LINK=  # Optional fallback stream URL
 ```
 
-Tauri-specific secrets live in `src-tauri/tauri.conf.json` or `tauri.conf.json5`. Never commit production tokens—reference them with the config `tauri > bundle > resources` or environment variables during build (`TAURI_PRIVATE_KEY`, etc.).
+**Getting API Keys:**
+1. **TMDB**: Sign up at [themoviedb.org](https://www.themoviedb.org/signup) and request an API key from your account settings
+2. **AllDebrid**: Register at [alldebrid.com](https://alldebrid.com) and generate an API key from your account
 
 ---
 
 ## 🗂️ Project Structure
 
 ```
-Stream-You/
-├── src/                     # React UI (routes, components, hooks)
-│   ├── api/                 # TMDB & AllDebrid REST clients and caching helpers
-│   └── components/          # Hero, preview, and control systems for the TV UI
-├── src-tauri/               # Rust shell (commands, configuration, updater)
-├── public/                  # Static assets served by Vite
-├── scripts/                 # Tooling & deployment utilities
-├── tests/                   # Playwright + Vitest specs
-├── package.json             # App dependencies and scripts
-├── pnpm-lock.yaml           # Deterministic installs
-└── vite.config.ts           # Build and dev server settings
+StreamYou/
+├── src/
+│   ├── api/                 # API clients for TMDB and AllDebrid
+│   │   ├── tmdb.js          # TMDB REST API client
+│   │   ├── alldebrid.js     # AllDebrid API client  
+│   │   └── errors.js        # Error handling utilities
+│   ├── components/          # UI component modules
+│   │   ├── buttons.js       # Button component system
+│   │   ├── headers.js       # Header navigation components
+│   │   └── previews.js      # Preview card components
+│   ├── utils/               # Utility functions
+│   │   └── alldebrid-instant.js  # AllDebrid source fetching
+│   └── app.js               # Main application logic
+├── public/                  # Static assets
+├── examples/                # Example assets (logos, images)
+├── dist/                    # Production build output
+├── index.html               # Main HTML entry point
+├── style.css                # Global styles and design system
+├── vite.config.mjs          # Vite configuration
+├── package.json             # Dependencies and scripts
+└── README.md                # This file
 ```
 
 ---
 
-## 🎯 Getting Started on Raspbian
-1. **Clone the repository** onto your CM5 or development machine.
+## 🎯 Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/ketchumj13/API_STREAM_YOU.git
+   cd API_STREAM_YOU
+   ```
+
 2. **Install dependencies:**
    ```bash
+   npm install
+   # or with pnpm
    pnpm install
    ```
-3. **Configure environment:**
+
+3. **Configure environment variables:**
    ```bash
    cp .env.example .env
-   nano .env
+   # Edit .env with your API keys
    ```
-4. **Run the Vite dev server** (ideal when iterating with SSH + VS Code):
+
+4. **Start the development server:**
    ```bash
-   pnpm dev -- --host 0.0.0.0 --port 1420
+   npm run dev
    ```
-5. **Launch the Tauri shell** in development:
+   Open [http://localhost:5173](http://localhost:5173) in your browser
+
+5. **Build for production:**
    ```bash
-   pnpm tauri dev
+   npm run build
    ```
-
-When developing remotely, forward port `1420` through SSH to inspect the React UI in a browser while the CM5 renders the native window.
-
----
-
-## 📦 Packaging for CM5
-Build an optimized ARM64 bundle directly on the Pi (recommended) or via cross-compilation:
-
-```bash
-pnpm tauri build --target aarch64-unknown-linux-gnu
-```
-
-The output `.AppImage` and `.deb` live in `src-tauri/target/release/bundle/`. Copy the artifacts to `/opt/stream-you` or deploy via your preferred device management tool. For kiosk setups, enable auto-launch with a systemd service that calls the packaged binary on boot.
+   The optimized build will be in the `dist/` directory
 
 ---
 
-## 🔄 Continuous Deployment Tips
-- Integrate GitHub Actions runners on ARM64 for reproducible builds
-- Cache pnpm store and Rust artifacts to reduce CI times
-- Sign releases with `TAURI_PRIVATE_KEY` for secure OTA updates
-- Optionally publish `.deb` artifacts to a self-hosted APT repo for fleet updates
+## 📦 Available Scripts
+
+- **`npm run dev`** - Start development server with hot module replacement
+- **`npm run build`** - Create optimized production build
+- **`npm run preview`** - Preview production build locally
 
 ---
 
-## 🔒 Compliance & Privacy
-- **Content Responsibility** – Users must ensure they have rights to stream the media they access
-- **Data Locality** – Watch history and analytics remain on-device unless remote sync is enabled
-- **Secure Storage** – Provider tokens stored via Tauri’s keyring API leveraging Linux Secret Service
-- **Telemetry Opt-In** – All metrics integrations are disabled by default
+## 🎨 Key Features Deep Dive
+
+### Profile System
+- Multiple user profiles with custom avatars
+- Age-based content filtering (certification ratings)
+- Individual genre preferences for personalized recommendations
+- Separate watch history per profile
+
+### Watch History
+- Automatic progress tracking with minimum watch time threshold
+- Smart completion detection (doesn't show completed content in "Continue Watching")
+- Resume from exact timestamp across all devices
+- Profile-specific history with up to 20 recent items
+
+### Content Discovery
+- **Hero Rotation**: Auto-rotating featured content on homepage with manual navigation
+- **Matched to You**: Personalized rails based on profile genres and age ratings
+- **Genre Rails**: Curated collections for Action, Comedy, Drama, Sci-Fi, and more
+- **Continue Watching**: Quick access to in-progress content across all pages
+
+### Search Functionality
+- Virtual on-screen keyboard for TV/remote navigation
+- Real-time search with 800ms debounce
+- Filter by media type (Movies, TV Shows, Actors)
+- Keyboard and mouse/touch support
+
+### Streaming Integration
+- Multi-source resolution via TMDB scraping and AllDebrid
+- Automatic quality selection and file matching for TV episodes
+- Fallback to IMDb/Torrentio when TMDB sources unavailable
+- Resume playback with precise timestamp seeking
 
 ---
 
-## 🧠 Future Enhancements
-- Voice-control support through ALSA-compatible microphones
-- HDR metadata passthrough for compatible displays
-- Offline-first caching of key art and metadata
-- Hardware-accelerated video player integration via GStreamer or MPV
+## 🔒 Privacy & Data
+- **Local Storage Only** – All user data (profiles, watch history, preferences) stored in browser local storage
+- **No Server Backend** – Direct API calls to TMDB and AllDebrid from client
+- **API Key Security** – Keys stored in environment variables, never committed to version control
+- **Content Responsibility** – Users must ensure they have rights to access streamed content
+
+---
+
+## 🎮 Usage Tips
+
+### Navigation
+- Use arrow keys or mouse/touch to navigate
+- Click/tap on content cards to view details
+- Use the search feature for quick content discovery
+- Create profiles for different family members
+
+### Keyboard Shortcuts (Video Player)
+- **Space**: Play/Pause
+- **Arrow Left/Right**: Skip backward/forward 10 seconds
+- **F**: Toggle fullscreen
+- **M**: Toggle mute
+- **Escape**: Exit player
 
 ---
 
 ## 🤝 Contributing
-1. Fork the repository and create a feature branch.
-2. Follow the existing coding standards (ESLint + Prettier enforced via CI).
-3. Add or update unit and end-to-end tests (Vitest + Playwright).
-4. Submit a pull request with a concise description and screenshots when relevant.
-5. Use Issues for bug reports and feature requests. Include hardware details (CM5 variant, RAM, attached storage) and the exact Raspbian build.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes and test thoroughly
+4. Commit your changes (`git commit -m 'Add amazing feature'`)
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
+
+Please ensure your code follows the existing style and all features are tested before submitting.
 
 ---
 
-**Built with ❤️ for Raspberry Pi Compute Module 5**
+## 📝 License
+
+This project is for educational and personal use only. Ensure you comply with TMDB's terms of service and have appropriate rights to access streaming content.
+
+---
+
+**Built with ❤️ using Vite, TMDB API, and AllDebrid**
