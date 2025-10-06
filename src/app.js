@@ -16,6 +16,9 @@ const ROUTES = Object.freeze({
   CREATE_PROFILE: 'create_profile',
   ACCOUNT_HOME: 'account_homepage',
   TV_SHOWS: 'tv_shows_page',
+  MOVIES: 'movies_page',
+  MY_LIST: 'my_list_page',
+  SEARCH: 'search_page',
   TV_DETAILS: 'tvshow_details',
   MOVIE_DETAILS: 'movie_details',
   ACTIVE_PLAYER_DEFAULT: 'active_player_page_default',
@@ -2565,7 +2568,7 @@ function setRoute(route) {
     startHeroRotation('home');
   } else if (route === ROUTES.TV_SHOWS) {
     startHeroRotation('tv');
-  } else if (route === 'movies_page') { // Future movies page route
+  } else if (route === ROUTES.MOVIES) {
     startHeroRotation('movie');
   }
 
@@ -2798,12 +2801,12 @@ async function primeFlowRails() {
     // Load all rail categories in parallel
     const railConfigs = [
       { keys: ['trending'], endpoint: 'trending/all/day' },
-      { keys: ['popular-movies'], endpoint: 'movie/popular' },
+      { keys: ['popular-movies', 'movie-popular'], endpoint: 'movie/popular' },
       { keys: ['popular-tv', 'tv-popular'], endpoint: 'tv/popular' },
-      { keys: ['top-rated-movies'], endpoint: 'movie/top_rated' },
+      { keys: ['top-rated-movies', 'movie-top-rated'], endpoint: 'movie/top_rated', filters: { with_original_language: 'en', 'primary_release_date.gte': '1980-01-01', 'vote_count.gte': 500, region: 'US' } },
       { keys: ['top-rated-tv', 'tv-top-rated'], endpoint: 'tv/top_rated', filters: { without_genres: [16], with_original_language: 'en', 'vote_count.gte': 1000 } },
-      { keys: ['upcoming-movies'], endpoint: 'movie/upcoming' },
-      { keys: ['now-playing'], endpoint: 'movie/now_playing' },
+      { keys: ['upcoming-movies', 'movie-upcoming'], endpoint: 'movie/upcoming' },
+
       { keys: ['airing-today', 'tv-airing-today'], endpoint: 'tv/airing_today', filters: { without_genres: [16, 10762], with_original_language: 'en', sort_by: 'first_air_date.desc' } },
       { keys: ['on-the-air', 'tv-on-the-air'], endpoint: 'tv/on_the_air' },
     ];
@@ -2816,8 +2819,11 @@ async function primeFlowRails() {
         for (const key of keys) {
           const rail = document.querySelector(`[data-flow-rail="${key}"]`);
           if (rail) {
+            console.log(`[PRIMEFLOWRAILS] Found rail ${key}, populating with ${data?.length || 0} items`);
             previewDataCache.set(key, data);
             populateFlowRail(key, data);
+          } else {
+            console.log(`[PRIMEFLOWRAILS] Rail ${key} not found in DOM`);
           }
         }
         
@@ -3308,7 +3314,7 @@ async function rotateHeroContent(page) {
         content = heroRotationState.movieContent;
         heroRotationState.movieIndex = (heroRotationState.movieIndex + 1) % content.length;
         index = heroRotationState.movieIndex;
-        scopeSelector = '[data-bind-scope="movie-hero"]'; // For future movie page
+        scopeSelector = '[data-bind-scope="movies-hero"]';
         break;
         
       default:
@@ -3329,6 +3335,9 @@ async function rotateHeroContent(page) {
       } else if (page === 'tv') {
         await applyHeroData(scope, currentItem);
         await applyTVShowsHero(currentItem);
+      } else if (page === 'movie') {
+        await applyHeroData(scope, currentItem);
+        await applyMoviesHero(currentItem);
       }
       
       // Update carousel active state
@@ -3350,7 +3359,7 @@ function createHeroCarousel(page, content) {
   const scopeSelectors = {
     'home': '[data-bind-scope="flow-home-hero"]',
     'tv': '[data-bind-scope="tv-shows-hero"]',
-    'movie': '[data-bind-scope="movie-hero"]'
+    'movie': '[data-bind-scope="movies-hero"]'
   };
   
   const scope = document.querySelector(scopeSelectors[page]);
@@ -3446,7 +3455,7 @@ async function selectHeroItem(page, index) {
   const scopeSelectors = {
     'home': '[data-bind-scope="flow-home-hero"]',
     'tv': '[data-bind-scope="tv-shows-hero"]',
-    'movie': '[data-bind-scope="movie-hero"]'
+    'movie': '[data-bind-scope="movies-hero"]'
   };
   
   const scope = document.querySelector(scopeSelectors[page]);
@@ -3459,6 +3468,9 @@ async function selectHeroItem(page, index) {
     } else if (page === 'tv') {
       await applyHeroData(scope, item);
       await applyTVShowsHero(item);
+    } else if (page === 'movie') {
+      await applyHeroData(scope, item);
+      await applyMoviesHero(item);
     }
     
     // Update active state in carousel
@@ -3470,7 +3482,7 @@ function updateCarouselActiveState(page, activeIndex) {
   const scopeSelectors = {
     'home': '[data-bind-scope="flow-home-hero"]',
     'tv': '[data-bind-scope="tv-shows-hero"]',
-    'movie': '[data-bind-scope="movie-hero"]'
+    'movie': '[data-bind-scope="movies-hero"]'
   };
   
   const scope = document.querySelector(scopeSelectors[page]);
@@ -4634,6 +4646,436 @@ async function hydrateTVGenreMix(railId) {
   }
 }
 
+// Movies Page Functions
+async function hydrateMoviesPage() {
+  console.log('[MOVIES] === Starting Movies page hydration ===');
+  
+  // Hydrate movies hero
+  await hydrateMoviesHero();
+  
+  // Hydrate all movie rails
+  await Promise.allSettled([
+    hydrateMovieRail('movie-matched'),
+    hydrateMovieRail('movie-continue'),
+    hydrateMovieGenreMix('movie-action'),
+    hydrateMovieGenreMix('movie-comedy'),
+    hydrateMovieGenreMix('movie-drama'),
+    hydrateMovieGenreMix('movie-horror'),
+    hydrateMovieGenreMix('movie-sci-fi'),
+    hydrateMovieGenreMix('movie-thriller'),
+    hydrateMovieGenreMix('movie-romance'),
+    hydrateMovieGenreMix('movie-animation'),
+    hydrateMovieGenreMix('movie-documentaries'),
+    hydrateMovieGenreMix('movie-crime'),
+    hydrateMovieGenreMix('movie-mystery'),
+    hydrateMovieGenreMix('movie-fantasy'),
+    hydrateMovieGenreMix('movie-family'),
+    primeFlowRails() // This will handle the standard TMDB endpoint rails
+  ]);
+  
+  // Always load fresh movie matched content after other content loads
+  console.log('[MOVIES] Loading fresh movie matched content...');
+  await loadMatchedToYouRail('movie');
+}
+
+async function hydrateMoviesHero() {
+  const scope = document.querySelector('[data-bind-scope="movies-hero"]');
+  if (!scope) return;
+
+  try {
+    // Load top 10 content for rotation if not already loaded
+    if (heroRotationState.movieContent.length === 0) {
+      const loaded = await loadHeroContent();
+      if (!loaded) {
+        showToast('Unable to load movie hero content', 'warning');
+        return;
+      }
+    }
+    
+    // Start with first movie
+    const primary = heroRotationState.movieContent[0];
+    if (!primary) {
+      console.warn('[StreamYou] No movies found for hero rotation');
+      return;
+    }
+    
+    heroRotationState.movieIndex = 0;
+    await applyHeroData(scope, primary);
+    await applyMoviesHero(primary);
+    
+    // Create carousel
+    createHeroCarousel('movie', heroRotationState.movieContent);
+    
+    // Start rotation
+    startHeroRotation('movie');
+    
+    console.log('[HERO ROTATION] Movies hero initialized with rotation:', primary.name || primary.title);
+  } catch (error) {
+    console.error('[StreamYou] Error hydrating movies hero:', error);
+    handleIntegrationError(error, {
+      onConfig: () => {
+        showToast('Configure TMDB to load movies.', 'warning');
+      },
+    });
+  }
+}
+
+async function applyMoviesHero(item) {
+  const scope = document.querySelector('[data-bind-scope="movies-hero"]');
+  if (!scope || !item) return;
+
+  const title = scope.querySelector('[data-bind="title"]');
+  const overview = scope.querySelector('[data-bind="overview"]');
+  const badge = scope.querySelector('[data-bind="badge"]');
+  const playButton = scope.querySelector('[data-bind="play-button"]');
+  const infoButton = scope.querySelector('[data-bind="info-button"]');
+  const backdropImage = document.querySelector('[data-route="movies_page"] .sy-flow-page__media img');
+
+  const formattedTitle = item.name || item.title || 'Featured Movie';
+  const formattedOverview = item.overview || 'A must-watch film.';
+  const heroImage = buildImageUrl(item.backdrop_path, 'w780') || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&h=600&fit=crop';
+
+  if (title) title.textContent = formattedTitle;
+  if (overview) overview.textContent = formattedOverview;
+  if (badge) {
+    badge.textContent = 'Top Rated Movies';
+  }
+  if (backdropImage) {
+    backdropImage.src = heroImage;
+    backdropImage.alt = `${formattedTitle} hero backdrop`;
+  }
+
+  // Set up movie buttons (no TV-specific logic needed)
+  if (playButton && infoButton) {
+    playButton.dataset.movieId = item.id;
+    playButton.dataset.mediaType = 'movie';
+    infoButton.dataset.movieId = item.id;
+    infoButton.dataset.mediaType = 'movie';
+  }
+}
+
+async function hydrateMovieRail(railId) {
+  const rail = document.querySelector(`[data-flow-rail="${railId}"]`);
+  if (!rail) {
+    console.log(`[MOVIE RAIL] Rail element not found for: ${railId}`);
+    return;
+  }
+  
+  const container = rail.querySelector('[data-rail-container]');
+  if (!container) {
+    console.log(`[MOVIE RAIL] Container not found in rail: ${railId}`);
+    return;
+  }
+
+  try {
+    const profile = flowState.profile;
+    const profileGenres = profile?.genres || [];
+    
+    console.log(`[MOVIE RAIL] Profile genres for ${railId}:`, profileGenres);
+    
+    let movies = [];
+    
+    if (railId === 'movie-matched') {
+      // Skip - this rail is handled by loadMatchedToYouRail() which has better age filtering
+      console.log(`[MOVIE RAIL] Skipping movie-matched - handled by loadMatchedToYouRail()`);
+      return;
+    } else if (railId === 'movie-continue') {
+      // Skip movie-continue rail - handled by updateContinueWatchingRail()
+      console.log(`[MOVIE RAIL] Skipping movie-continue - handled by updateContinueWatchingRail()`);
+      return;
+    }
+    
+    if (movies.length > 0) {
+      populateFlowRail(railId, movies.slice(0, 10));
+      console.log(`[StreamYou] Hydrated rail: ${railId}`, movies.length, 'movies');
+    } else {
+      console.log(`[MOVIE RAIL] No movies found for ${railId}`);
+    }
+  } catch (error) {
+    console.error(`[StreamYou] Error hydrating rail ${railId}:`, error);
+  }
+}
+
+async function hydrateMovieGenreMix(railId) {
+  const rail = document.querySelector(`[data-flow-rail="${railId}"]`);
+  if (!rail) return;
+  
+  const container = rail.querySelector('[data-rail-container]');
+  const genreMix = rail.dataset.movieGenreMix;
+  
+  if (!container || !genreMix) return;
+
+  try {
+    // Parse genre IDs (e.g., "28" for Action)
+    const genreIds = genreMix.split(',').map(id => parseInt(id.trim())).filter(id => !isNaN(id));
+    
+    // Build discover parameters
+    const discoverParams = {
+      sortBy: 'popularity.desc',
+      genres: genreIds,
+      with_original_language: 'en' // English movies
+    };
+    
+    // Handle special cases for documentaries
+    if (genreIds.includes(99) && railId === 'movie-documentaries') {
+      // For documentaries, remove language restriction and allow international films
+      delete discoverParams.with_original_language;
+    }
+    
+    const movies = await tmdbClient.discover('movie', discoverParams);
+    
+    if (movies.length > 0) {
+      populateFlowRail(railId, movies.slice(0, 10));
+      console.log(`[StreamYou] Hydrated genre mix rail: ${railId}`, genreIds, movies.length, 'movies');
+    }
+  } catch (error) {
+    console.error(`[StreamYou] Error hydrating genre mix ${railId}:`, error);
+  }
+}
+
+// My List functionality
+async function hydrateMyListPage() {
+  console.log('[MY LIST] === Starting My List page hydration ===');
+  
+  try {
+    const myListData = getMyListData();
+    populateMyListPage(myListData);
+    updateMyListStats(myListData);
+  } catch (error) {
+    console.error('[MY LIST] Error hydrating My List page:', error);
+  }
+}
+
+function getMyListData() {
+  const profileId = flowState.profile?.id || 'default';
+  const storageKey = `mylist_${profileId}`;
+  
+  try {
+    const stored = localStorage.getItem(storageKey);
+    return stored ? JSON.parse(stored) : { movies: [], shows: [] };
+  } catch (error) {
+    console.error('[MY LIST] Error loading data:', error);
+    return { movies: [], shows: [] };
+  }
+}
+
+function saveMyListData(data) {
+  const profileId = flowState.profile?.id || 'default';
+  const storageKey = `mylist_${profileId}`;
+  
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    console.log('[MY LIST] Saved data for profile:', profileId);
+  } catch (error) {
+    console.error('[MY LIST] Error saving data:', error);
+  }
+}
+
+function addToMyList(item, type) {
+  const myListData = getMyListData();
+  const targetArray = type === 'movie' ? myListData.movies : myListData.shows;
+  
+  // Check if item already exists
+  const exists = targetArray.some(existing => existing.id === item.id);
+  if (exists) {
+    showToast(`${item.title || item.name} is already in your list`, 'info');
+    return false;
+  }
+  
+  // Create properly structured list item with all necessary data
+  const details = item.details || item;
+  
+  const listItem = {
+    id: item.id || details.id,
+    title: item.title || details.title || details.name,
+    name: details.name,
+    overview: details.overview,
+    poster_path: details.poster_path,
+    backdrop_path: details.backdrop_path,
+    release_date: details.release_date,
+    first_air_date: details.first_air_date,
+    vote_average: details.vote_average,
+    genre_ids: details.genre_ids,
+    genres: details.genres,
+    content_rating: details.content_rating || item.content_rating,
+    certification: details.certification || item.certification,
+    addedAt: new Date().toISOString(),
+    type: type,
+    mediaType: type
+  };
+  
+  targetArray.push(listItem);
+  saveMyListData(myListData);
+  
+  showToast(`Added ${item.title || item.name || details.title || details.name} to My List`, 'success');
+  
+  // If we're on My List page, refresh it
+  if (flowState.currentRoute === ROUTES.MY_LIST) {
+    hydrateMyListPage();
+  }
+  
+  return true;
+}
+
+function removeFromMyList(itemId, type) {
+  const myListData = getMyListData();
+  const targetArray = type === 'movie' ? myListData.movies : myListData.shows;
+  
+  const index = targetArray.findIndex(item => item.id === itemId);
+  if (index === -1) {
+    console.warn('[MY LIST] Item not found for removal:', itemId);
+    return false;
+  }
+  
+  const removedItem = targetArray.splice(index, 1)[0];
+  saveMyListData(myListData);
+  
+  showToast(`Removed ${removedItem.title || removedItem.name} from My List`, 'info');
+  
+  // If we're on My List page, refresh it
+  if (flowState.currentRoute === ROUTES.MY_LIST) {
+    hydrateMyListPage();
+  }
+  
+  return true;
+}
+
+function populateMyListPage(myListData) {
+  const moviesGrid = document.querySelector('[data-movies-grid]');
+  const showsGrid = document.querySelector('[data-shows-grid]');
+  const moviesEmpty = document.querySelector('[data-movies-empty]');
+  const showsEmpty = document.querySelector('[data-shows-empty]');
+  
+  if (!moviesGrid || !showsGrid) return;
+  
+  // Populate movies
+  if (myListData.movies.length === 0) {
+    moviesGrid.innerHTML = '';
+    moviesGrid.appendChild(moviesEmpty);
+  } else {
+    if (moviesEmpty && moviesEmpty.parentNode) moviesEmpty.remove();
+    moviesGrid.innerHTML = '';
+    myListData.movies.forEach(movie => {
+      const movieCard = createMyListCard(movie, 'movie');
+      moviesGrid.appendChild(movieCard);
+    });
+  }
+  
+  // Populate TV shows
+  if (myListData.shows.length === 0) {
+    showsGrid.innerHTML = '';
+    showsGrid.appendChild(showsEmpty);
+  } else {
+    if (showsEmpty && showsEmpty.parentNode) showsEmpty.remove();
+    showsGrid.innerHTML = '';
+    myListData.shows.forEach(show => {
+      const showCard = createMyListCard(show, 'tv');
+      showsGrid.appendChild(showCard);
+    });
+  }
+}
+
+function createMyListCard(item, type) {
+  const card = document.createElement('div');
+  card.className = 'sy-my-list-item';
+  card.dataset.itemId = item.id;
+  card.dataset.itemType = type;
+  
+  // Use buildImageUrl function with proper fallback handling
+  const poster = buildImageUrl(item.poster_path || item.backdrop_path, 'w300') || FALLBACK_POSTER;
+  
+  const title = item.title || item.name || 'Unknown Title';
+  const year = item.release_date 
+    ? new Date(item.release_date).getFullYear()
+    : item.first_air_date 
+      ? new Date(item.first_air_date).getFullYear()
+      : 'N/A';
+  
+  const rating = item.content_rating || item.certification || 'NR';
+  const typeLabel = type === 'movie' ? 'Movie' : 'TV Show';
+  
+  const description = item.overview 
+    ? item.overview.length > 120 
+      ? item.overview.substring(0, 120) + '...'
+      : item.overview
+    : 'No description available.';
+  
+  card.innerHTML = `
+    <div class="sy-my-list-item__poster">
+      <img src="${poster}" alt="${title} poster" loading="lazy">
+    </div>
+    <div class="sy-my-list-item__content">
+      <div class="sy-my-list-item__header">
+        <h3 class="sy-my-list-item__title">${title}</h3>
+        <div class="sy-my-list-item__meta">
+          <span class="sy-my-list-item__year">${year}</span>
+          <span class="sy-my-list-item__rating">${rating}</span>
+          <span class="sy-my-list-item__type">${typeLabel}</span>
+        </div>
+      </div>
+      <p class="sy-my-list-item__description">${description}</p>
+      <div class="sy-my-list-item__actions">
+        <button class="sy-my-list-item__btn sy-my-list-item__btn--primary" data-action="play-item">
+          Play
+        </button>
+        <button class="sy-my-list-item__btn sy-my-list-item__btn--secondary" data-action="view-details">
+          Info
+        </button>
+        <button class="sy-my-list-item__btn sy-my-list-item__btn--remove" data-action="remove-from-list">
+          Remove
+        </button>
+      </div>
+    </div>
+  `;
+  
+  // Add event listeners
+  card.addEventListener('click', (e) => {
+    const action = e.target.dataset.action;
+    
+    if (action === 'remove-from-list') {
+      e.preventDefault();
+      removeFromMyList(item.id, type);
+    } else if (action === 'view-details') {
+      e.preventDefault();
+      const detailsRoute = type === 'movie' ? ROUTES.MOVIE_DETAILS : ROUTES.TV_DETAILS;
+      flowState.selection = item;
+      setRoute(detailsRoute);
+    } else if (action === 'play-item') {
+      e.preventDefault();
+      console.log('[MY LIST] Playing item:', title);
+      showToast(`Playing ${title}...`, 'info');
+    } else if (!action && e.target.closest('.sy-my-list-item__actions') === null) {
+      const detailsRoute = type === 'movie' ? ROUTES.MOVIE_DETAILS : ROUTES.TV_DETAILS;
+      flowState.selection = item;
+      setRoute(detailsRoute);
+    }
+  });
+  
+  return card;
+}
+
+function updateMyListStats(myListData) {
+  const totalCount = myListData.movies.length + myListData.shows.length;
+  const moviesCount = myListData.movies.length;
+  const showsCount = myListData.shows.length;
+  
+  const countElement = document.querySelector('[data-my-list-count]');
+  const moviesCountElement = document.querySelector('[data-movies-count]');
+  const showsCountElement = document.querySelector('[data-shows-count]');
+  
+  if (countElement) {
+    countElement.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'}`;
+  }
+  
+  if (moviesCountElement) {
+    moviesCountElement.textContent = `${moviesCount} ${moviesCount === 1 ? 'movie' : 'movies'}`;
+  }
+  
+  if (showsCountElement) {
+    showsCountElement.textContent = `${showsCount} ${showsCount === 1 ? 'show' : 'shows'}`;
+  }
+}
+
 async function hydratePreviewCarousel(filterKey) {
   const cards = Array.from(document.querySelectorAll('[data-bind-scope="preview-card"]'));
   if (!cards.length) return;
@@ -4892,7 +5334,56 @@ function registerGlobalEventListeners() {
       ]).catch(console.error);
     } else if (action === 'nav-movies') {
       event.preventDefault();
-      showToast('Movies page coming soon!', 'info');
+      setRoute(ROUTES.MOVIES);
+      console.log('[NAV] Loading fresh Movies content...');
+      Promise.allSettled([
+        hydrateMoviesPage(),
+        updateContinueWatchingRail() // Refresh continue watching for Movies page
+      ]).catch(console.error);
+    } else if (action === 'nav-my-list') {
+      event.preventDefault();
+      setRoute(ROUTES.MY_LIST);
+      console.log('[NAV] Loading My List content...');
+      hydrateMyListPage();
+    } else if (target.classList.contains('sy-flow-icon-button') && target.getAttribute('aria-label') === 'Search') {
+      event.preventDefault();
+      setRoute(ROUTES.SEARCH);
+      console.log('[NAV] Loading Search page...');
+      hydrateSearchPage();
+    } else if (action === 'perform-search') {
+      event.preventDefault();
+      performSearch();
+    } else if (action === 'toggle-filter') {
+      event.preventDefault();
+      toggleSearchFilter(target);
+    } else if (action === 'add-to-list') {
+      event.preventDefault();
+      
+      // Get media data from current selection or button dataset
+      let mediaData = flowState.selection;
+      
+      if (!mediaData) {
+        // Try to get data from button's dataset
+        const movieId = target.dataset.movieId;
+        const tvId = target.dataset.tvId;
+        const mediaType = target.dataset.mediaType;
+        
+        if (movieId && mediaType === 'movie') {
+          // For movie details, we should have the movie data
+          mediaData = { id: parseInt(movieId), type: 'movie' };
+        } else if (tvId && mediaType === 'tv') {
+          // For TV details, we should have the TV data  
+          mediaData = { id: parseInt(tvId), type: 'tv' };
+        }
+      }
+      
+      if (mediaData) {
+        const type = target.dataset.mediaType || mediaData.type || mediaData.mediaType || (mediaData.title ? 'movie' : 'tv');
+        addToMyList(mediaData, type);
+      } else {
+        console.warn('[MY LIST] No media data available for add-to-list action');
+        showToast('Unable to add to My List - no media selected', 'error');
+      }
     }
   });
 }
@@ -5384,4 +5875,484 @@ function sanitize(value) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+// ===== SEARCH FUNCTIONALITY =====
+
+let searchState = {
+  activeFilters: [],
+  lastQuery: '',
+  currentResults: []
+};
+
+function hydrateSearchPage() {
+  console.log('[SEARCH] Hydrating search page...');
+  
+  // Clear any existing search results
+  clearSearchResults();
+  
+  // Set up keyboard input system
+  setupSearchKeyboard();
+  
+  // Reset filters
+  resetSearchFilters();
+  
+  // Show welcome message
+  showSearchWelcome();
+  
+  // Update query display
+  updateSearchQueryDisplay();
+}
+
+function setupSearchKeyboard() {
+  const searchInput = document.querySelector('[data-search-input]');
+  const queryDisplay = document.querySelector('[data-search-query-display]');
+  
+  // Initialize search state
+  searchState.lastQuery = searchState.lastQuery || '';
+  if (searchInput) {
+    searchInput.value = searchState.lastQuery;
+  }
+  if (queryDisplay) {
+    queryDisplay.textContent = searchState.lastQuery;
+  }
+  
+  // Keyboard toggle buttons (123 / space)
+  const keyboardToggles = document.querySelectorAll('[data-keyboard-toggle]');
+  keyboardToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const target = toggle.dataset.keyboardToggle;
+      const lettersKeyboard = document.querySelector('[data-keyboard-letters]');
+      const numbersKeyboard = document.querySelector('[data-keyboard-numbers]');
+      
+      if (target === 'numbers') {
+        lettersKeyboard.hidden = true;
+        numbersKeyboard.hidden = false;
+        keyboardToggles.forEach(t => t.classList.remove('active'));
+        toggle.classList.add('active');
+      } else {
+        lettersKeyboard.hidden = false;
+        numbersKeyboard.hidden = true;
+        keyboardToggles.forEach(t => t.classList.remove('active'));
+        toggle.classList.add('active');
+      }
+    });
+  });
+  
+  // Key buttons
+  const keyButtons = document.querySelectorAll('[data-key]');
+  keyButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.key;
+      handleKeyboardInput(key);
+    });
+  });
+  
+  // Clear button
+  const clearButton = document.querySelector('[data-key-clear]');
+  if (clearButton) {
+    clearButton.addEventListener('click', () => {
+      searchState.lastQuery = '';
+      if (searchInput) searchInput.value = '';
+      if (queryDisplay) queryDisplay.textContent = '';
+      clearSearchResults();
+      showSearchWelcome();
+    });
+  }
+  
+  // Backspace button
+  const backspaceButton = document.querySelector('[data-key-backspace]');
+  if (backspaceButton) {
+    backspaceButton.addEventListener('click', () => {
+      handleBackspace();
+    });
+  }
+  
+  // Physical keyboard support
+  document.addEventListener('keydown', handlePhysicalKeyboard);
+  
+  // Recommendation buttons
+  const recButtons = document.querySelectorAll('[data-search-suggestion]');
+  recButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const suggestion = button.dataset.searchSuggestion;
+      searchState.lastQuery = suggestion;
+      if (searchInput) searchInput.value = suggestion;
+      updateSearchQueryDisplay();
+      performSearch();
+    });
+  });
+}
+
+function handleBackspace() {
+  const searchInput = document.querySelector('[data-search-input]');
+  const queryDisplay = document.querySelector('[data-search-query-display]');
+  
+  // Remove last character
+  searchState.lastQuery = searchState.lastQuery.slice(0, -1);
+  
+  if (searchInput) {
+    searchInput.value = searchState.lastQuery;
+  }
+  
+  updateSearchQueryDisplay();
+  
+  if (searchState.lastQuery) {
+    performSearchDebounced();
+  } else {
+    clearSearchResults();
+    showSearchWelcome();
+  }
+}
+
+function handleKeyboardInput(key) {
+  const searchInput = document.querySelector('[data-search-input]');
+  const queryDisplay = document.querySelector('[data-search-query-display]');
+  
+  // Add character to query
+  searchState.lastQuery = (searchState.lastQuery || '') + key;
+  
+  if (searchInput) {
+    searchInput.value = searchState.lastQuery;
+  }
+  
+  updateSearchQueryDisplay();
+  
+  // Auto-search after typing
+  performSearchDebounced();
+}
+
+function handlePhysicalKeyboard(event) {
+  // Only handle keyboard when on search page
+  const searchPage = document.querySelector('[data-route="search_page"]');
+  if (!searchPage || searchPage.hidden) return;
+  
+  const searchInput = document.querySelector('[data-search-input]');
+  const queryDisplay = document.querySelector('[data-search-query-display]');
+  
+  // Handle letter/number keys
+  if (event.key.length === 1 && /[a-z0-9 ]/i.test(event.key)) {
+    event.preventDefault();
+    searchState.lastQuery = (searchState.lastQuery || '') + event.key.toLowerCase();
+    if (searchInput) searchInput.value = searchState.lastQuery;
+    updateSearchQueryDisplay();
+    performSearchDebounced();
+  }
+  // Handle backspace
+  else if (event.key === 'Backspace') {
+    event.preventDefault();
+    searchState.lastQuery = searchState.lastQuery.slice(0, -1);
+    if (searchInput) searchInput.value = searchState.lastQuery;
+    updateSearchQueryDisplay();
+    if (searchState.lastQuery) {
+      performSearchDebounced();
+    } else {
+      clearSearchResults();
+      showSearchWelcome();
+    }
+  }
+  // Handle enter
+  else if (event.key === 'Enter') {
+    event.preventDefault();
+    if (searchState.lastQuery) {
+      performSearch();
+    }
+  }
+}
+
+function updateSearchQueryDisplay() {
+  const queryDisplay = document.querySelector('[data-search-query-display]');
+  if (queryDisplay) {
+    queryDisplay.textContent = searchState.lastQuery || '';
+  }
+}
+
+// Debounced search
+let searchDebounceTimer;
+function performSearchDebounced() {
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(() => {
+    if (searchState.lastQuery && searchState.lastQuery.length >= 2) {
+      performSearch();
+    }
+  }, 800);
+}
+
+function performSearch() {
+  const searchInput = document.querySelector('[data-search-input]');
+  if (!searchInput) return;
+  
+  const query = searchInput.value.trim();
+  if (!query) {
+    showToast('Please enter a search term', 'warning');
+    return;
+  }
+  
+  console.log('[SEARCH] Performing search for:', query);
+  console.log('[SEARCH] Active filters:', searchState.activeFilters);
+  
+  searchState.lastQuery = query;
+  
+  // Show loading state
+  showSearchLoading();
+  
+  // Determine which searches to perform based on active filters
+  const promises = [];
+  
+  if (searchState.activeFilters.length === 0) {
+    // No filters - search all categories
+    promises.push(
+      searchMovies(query),
+      searchTVShows(query),
+      searchPeople(query)
+    );
+  } else {
+    // Only search active filter categories
+    if (searchState.activeFilters.includes('movie')) {
+      promises.push(searchMovies(query));
+    }
+    if (searchState.activeFilters.includes('tv')) {
+      promises.push(searchTVShows(query));
+    }
+    if (searchState.activeFilters.includes('person')) {
+      promises.push(searchPeople(query));
+    }
+  }
+  
+  Promise.allSettled(promises)
+    .then(results => {
+      let allResults = [];
+      
+      results.forEach((result, index) => {
+        if (result.status === 'fulfilled') {
+          allResults = allResults.concat(result.value || []);
+        } else {
+          console.warn('[SEARCH] Search failed:', result.reason);
+        }
+      });
+      
+      console.log('[SEARCH] Combined results:', allResults);
+      searchState.currentResults = allResults;
+      displaySearchResults(allResults, query);
+    })
+    .catch(error => {
+      console.error('[SEARCH] Search error:', error);
+      showSearchError();
+      handleIntegrationError(error, {
+        onConfig: () => showToast('Configure TMDB credentials to search content.', 'warning'),
+        fallbackMessage: 'Unable to search right now. Try again shortly.',
+      });
+    });
+}
+
+async function searchMovies(query) {
+  try {
+    const results = await tmdbClient.searchMulti(query);
+    return results.filter(item => item.media_type === 'movie');
+  } catch (error) {
+    console.error('[SEARCH] Movie search failed:', error);
+    return [];
+  }
+}
+
+async function searchTVShows(query) {
+  try {
+    const results = await tmdbClient.searchMulti(query);
+    return results.filter(item => item.media_type === 'tv');
+  } catch (error) {
+    console.error('[SEARCH] TV search failed:', error);
+    return [];
+  }
+}
+
+async function searchPeople(query) {
+  try {
+    const results = await tmdbClient.searchMulti(query);
+    return results.filter(item => item.media_type === 'person');
+  } catch (error) {
+    console.error('[SEARCH] Person search failed:', error);
+    return [];
+  }
+}
+
+function toggleSearchFilter(filterButton) {
+  const filter = filterButton.dataset.filter;
+  console.log('[SEARCH] Toggling filter:', filter);
+  
+  if (searchState.activeFilters.includes(filter)) {
+    // Remove filter
+    searchState.activeFilters = searchState.activeFilters.filter(f => f !== filter);
+    filterButton.classList.remove('active');
+  } else {
+    // Add filter
+    searchState.activeFilters.push(filter);
+    filterButton.classList.add('active');
+  }
+  
+  console.log('[SEARCH] Updated filters:', searchState.activeFilters);
+  
+  // If there's a current search, re-run it with new filters
+  if (searchState.lastQuery) {
+    performSearch();
+  }
+}
+
+function resetSearchFilters() {
+  searchState.activeFilters = [];
+  const filterButtons = document.querySelectorAll('.sy-search-filter');
+  filterButtons.forEach(button => {
+    button.classList.remove('active');
+  });
+}
+
+function displaySearchResults(results, query) {
+  const resultsContainer = document.querySelector('[data-search-results]');
+  const welcomeElement = document.querySelector('[data-search-welcome]');
+  const contentElement = document.querySelector('[data-search-content]');
+  const noResultsElement = document.querySelector('[data-search-no-results]');
+  const gridElement = document.querySelector('[data-search-grid]');
+  
+  if (!resultsContainer) return;
+  
+  // Hide all states first
+  if (welcomeElement) welcomeElement.hidden = true;
+  if (contentElement) contentElement.hidden = true;
+  if (noResultsElement) noResultsElement.hidden = true;
+  
+  if (results.length === 0) {
+    // Show no results
+    if (noResultsElement) noResultsElement.hidden = false;
+    return;
+  }
+  
+  // Show results
+  if (contentElement) contentElement.hidden = false;
+  
+  // Populate grid
+  if (gridElement) {
+    gridElement.innerHTML = '';
+    
+    results.forEach(item => {
+      const card = createSearchResultCard(item);
+      gridElement.appendChild(card);
+    });
+  }
+}
+
+function createSearchResultCard(item) {
+  const card = document.createElement('div');
+  card.className = `sy-search-result-card ${item.media_type === 'person' ? 'sy-search-result-card--person' : ''}`;
+  card.dataset.tmdbId = item.id;
+  card.dataset.mediaType = item.media_type;
+  
+  const poster = item.media_type === 'person' 
+    ? buildImageUrl(item.profile_path, 'w300') || FALLBACK_POSTER
+    : buildImageUrl(item.poster_path || item.backdrop_path, 'w300') || FALLBACK_POSTER;
+  
+  const title = item.title || item.name || 'Unknown Title';
+  const year = item.release_date 
+    ? new Date(item.release_date).getFullYear()
+    : item.first_air_date 
+      ? new Date(item.first_air_date).getFullYear()
+      : item.media_type === 'person' && item.known_for_department 
+        ? item.known_for_department
+        : 'N/A';
+  
+  const typeLabel = item.media_type === 'movie' 
+    ? 'Movie' 
+    : item.media_type === 'tv' 
+      ? 'TV Show' 
+      : 'Actor';
+  
+  const rating = item.vote_average 
+    ? `★ ${item.vote_average.toFixed(1)}`
+    : '';
+  
+  const overview = item.overview || 
+    (item.media_type === 'person' && item.known_for && item.known_for.length > 0 
+      ? `Known for: ${item.known_for.slice(0, 3).map(work => work.title || work.name).join(', ')}`
+      : '');
+  
+  card.innerHTML = `
+    <div class="sy-search-result-card__poster">
+      <img src="${poster}" alt="${title} poster" loading="lazy">
+    </div>
+    <div class="sy-search-result-card__content">
+      <h4 class="sy-search-result-card__title">${title}</h4>
+      <div class="sy-search-result-card__meta">
+        <span class="sy-search-result-card__year">${year}</span>
+        <span class="sy-search-result-card__type">${typeLabel}</span>
+        ${rating ? `<span class="sy-search-result-card__rating">${rating}</span>` : ''}
+      </div>
+      ${overview ? `<p class="sy-search-result-card__overview">${overview}</p>` : ''}
+    </div>
+  `;
+  
+  // Add click handler for movies and TV shows
+  if (item.media_type !== 'person') {
+    card.addEventListener('click', () => {
+      handleSearchResultClick(item);
+    });
+  }
+  
+  return card;
+}
+
+async function handleSearchResultClick(item) {
+  try {
+    console.log('[SEARCH] Result clicked:', item);
+    const details = await tmdbClient.getDetails(item.media_type, item.id, { appendToResponse: 'credits,content_ratings,release_dates,keywords' });
+    await showDetailsPage(item.media_type, details);
+  } catch (error) {
+    handleIntegrationError(error, {
+      onConfig: () => showToast('Configure TMDB credentials to view details.', 'warning'),
+      fallbackMessage: 'Unable to load details right now. Try again shortly.',
+    });
+  }
+}
+
+function showSearchWelcome() {
+  const welcomeElement = document.querySelector('[data-search-welcome]');
+  const contentElement = document.querySelector('[data-search-content]');
+  const noResultsElement = document.querySelector('[data-search-no-results]');
+  
+  if (welcomeElement) welcomeElement.hidden = false;
+  if (contentElement) contentElement.hidden = true;
+  if (noResultsElement) noResultsElement.hidden = true;
+}
+
+function showSearchLoading() {
+  const contentElement = document.querySelector('[data-search-content]');
+  const gridElement = document.querySelector('[data-search-grid]');
+  const welcomeElement = document.querySelector('[data-search-welcome]');
+  const noResultsElement = document.querySelector('[data-search-no-results]');
+  
+  if (contentElement) {
+    contentElement.hidden = false;
+  }
+  if (welcomeElement) {
+    welcomeElement.hidden = true;
+  }
+  if (noResultsElement) {
+    noResultsElement.hidden = true;
+  }
+  
+  if (gridElement) {
+    gridElement.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">Searching...</div>';
+  }
+}
+
+function showSearchError() {
+  const gridElement = document.querySelector('[data-search-grid]');
+  if (gridElement) {
+    gridElement.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--error-red);">Search failed. Please try again.</div>';
+  }
+}
+
+function clearSearchResults() {
+  searchState.currentResults = [];
+  const gridElement = document.querySelector('[data-search-grid]');
+  if (gridElement) {
+    gridElement.innerHTML = '';
+  }
 }
