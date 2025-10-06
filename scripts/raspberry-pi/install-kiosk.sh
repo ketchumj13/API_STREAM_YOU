@@ -24,36 +24,148 @@ fi
 ACTUAL_USER=${SUDO_USER:-$USER}
 USER_HOME=$(eval echo ~$ACTUAL_USER)
 
+# Function to check and fix DNS issues
+check_dns() {
+  echo "🔍 Checking DNS resolution..."
+  
+  if ! nslookup deb.debian.org &> /dev/null && ! nslookup archive.raspberrypi.org &> /dev/null; then
+    echo "   ⚠️  DNS resolution issues detected"
+    echo "   Attempting to fix DNS configuration..."
+    
+    # Backup existing resolv.conf
+    if [ -f /etc/resolv.conf ]; then
+      cp /etc/resolv.conf /etc/resolv.conf.backup
+    fi
+    
+    # Add Google DNS servers
+    cat > /etc/resolv.conf << EOF
+# Temporary DNS fix for StreamYou installation
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+nameserver 1.1.1.1
+EOF
+    
+    # Test again
+    if nslookup deb.debian.org &> /dev/null; then
+      echo "   ✓ DNS resolution fixed"
+    else
+      echo "   ⚠️  DNS issues persist, continuing anyway..."
+    fi
+  else
+    echo "   ✓ DNS resolution working"
+  fi
+}
+
 echo "📋 Installation Configuration:"
 echo "   User: $ACTUAL_USER"
 echo "   Home: $USER_HOME"
 echo ""
 
+# Check DNS first
+check_dns
+echo ""
+
+# Network connectivity check
+echo "🌐 Checking network connectivity..."
+if ping -c 1 -W 5 8.8.8.8 &> /dev/null; then
+  echo "   ✓ Network connection active"
+elif ping -c 1 -W 5 1.1.1.1 &> /dev/null; then
+  echo "   ✓ Network connection active"
+else
+  echo "   ⚠️  WARNING: No network connectivity detected"
+  echo "   Package installation may fail. Check your WiFi/network connection."
+  echo ""
+  read -p "   Continue anyway? (y/N): " -n 1 -r
+  echo ""
+  if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+    echo "   Installation cancelled. Please configure network and try again."
+    echo "   Tip: Run 'sudo ./scripts/raspberry-pi/configure-wifi.sh' to setup WiFi"
+    exit 1
+  fi
+fi
+echo ""
+
 # Step 1: Update system
 echo "📦 Step 1/7: Updating system packages..."
-apt-get update
-apt-get upgrade -y
+echo "   This may take a few minutes..."
+
+# Update package lists with retry logic
+echo "   Updating package lists..."
+MAX_RETRIES=3
+RETRY_COUNT=0
+
+while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
+  if sudo apt update; then
+    echo "   ✓ Package lists updated successfully"
+    break
+  else
+    RETRY_COUNT=$((RETRY_COUNT + 1))
+    if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
+      echo "   ⚠️  Update failed, retrying ($RETRY_COUNT/$MAX_RETRIES)..."
+      sleep 5
+    else
+      echo "   ⚠️  Update failed after $MAX_RETRIES attempts"
+      echo "   Continuing with cached package lists..."
+    fi
+  fi
+done
+
+# Upgrade existing packages
+echo "   Upgrading installed packages..."
+if sudo apt upgrade -y; then
+  echo "   ✓ System packages upgraded"
+else
+  echo "   ⚠️  Some packages may not have upgraded, continuing..."
+fi
 
 # Step 2: Install required packages
 echo "📦 Step 2/7: Installing required packages..."
-apt-get install -y \
-  chromium-browser \
-  unclutter \
-  xdotool \
-  x11-xserver-utils \
-  matchbox-window-manager \
-  xserver-xorg \
-  xinit \
-  nodejs \
-  npm
+echo "   Installing X server and window manager..."
+
+# Install packages one group at a time for better error handling
+PACKAGES_TO_INSTALL=(
+  "xserver-xorg xinit x11-xserver-utils"
+  "matchbox-window-manager unclutter xdotool"
+  "chromium-browser"
+  "nodejs npm"
+)
+
+for PACKAGE_GROUP in "${PACKAGES_TO_INSTALL[@]}"; do
+  echo "   Installing: $PACKAGE_GROUP"
+  if sudo apt install -y $PACKAGE_GROUP; then
+    echo "   ✓ Installed: $PACKAGE_GROUP"
+  else
+    echo "   ⚠️  Warning: Failed to install $PACKAGE_GROUP"
+    echo "   You may need to install manually: sudo apt install $PACKAGE_GROUP"
+  fi
+done
 
 # Step 3: Install Node.js LTS if needed
 echo "📦 Step 3/7: Checking Node.js version..."
-NODE_VERSION=$(node --version | cut -d'v' -f2 | cut -d'.' -f1)
-if [ "$NODE_VERSION" -lt 18 ]; then
-  echo "   Installing Node.js 18 LTS..."
-  curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
-  apt-get install -y nodejs
+
+# Check if node is installed and get version
+if command -v node &> /dev/null; then
+  NODE_VERSION=$(node --version | cut -d'v' -f2 | cut -d'.' -f1)
+  echo "   Current Node.js version: $(node --version)"
+  
+  if [ "$NODE_VERSION" -lt 18 ]; then
+    echo "   Node.js 18+ required, installing..."
+    
+    # Try to install from NodeSource
+    if curl -fsSL https://deb.nodesource.com/setup_18.x | sudo bash -; then
+      sudo apt install -y nodejs
+      echo "   ✓ Node.js 18 installed"
+    else
+      echo "   ⚠️  Failed to install Node.js 18 from NodeSource"
+      echo "   Continuing with existing Node.js version"
+    fi
+  else
+    echo "   ✓ Node.js version is sufficient"
+  fi
+else
+  echo "   ⚠️  Node.js not found after installation"
+  echo "   Attempting to install from default repositories..."
+  sudo apt install -y nodejs npm || echo "   ⚠️  Manual Node.js installation may be required"
 fi
 
 # Step 4: Install StreamYou application
