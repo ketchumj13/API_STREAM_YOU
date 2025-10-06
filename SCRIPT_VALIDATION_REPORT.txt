@@ -1,0 +1,95 @@
+======================================================================
+StreamYou Raspberry Pi Script Validator
+======================================================================
+
+Checking scripts in: /Users/jakobketchum/API_STREAM_YOU/API_STREAM_YOU/scripts/raspberry-pi
+
+1. Checking shebang lines...
+[0;32m✓[0m configure-wifi.sh has correct shebang
+[0;32m✓[0m create-boot-config.sh has correct shebang
+[0;32m✓[0m desktop-integration.sh has correct shebang
+[0;32m✓[0m install-kiosk.sh has correct shebang
+[0;32m✓[0m retropie-integration.sh has correct shebang
+[0;32m✓[0m setup-controllers.sh has correct shebang
+[0;32m✓[0m validate-scripts.sh has correct shebang
+
+2. Checking executable permissions...
+[0;32m✓[0m configure-wifi.sh is executable
+[0;32m✓[0m create-boot-config.sh is executable
+[0;32m✓[0m desktop-integration.sh is executable
+[0;32m✓[0m install-kiosk.sh is executable
+[0;32m✓[0m retropie-integration.sh is executable
+[0;32m✓[0m setup-controllers.sh is executable
+[0;32m✓[0m validate-scripts.sh is executable
+
+3. Checking line endings (should be Unix/LF, not DOS/CRLF)...
+[0;32m✓[0m configure-wifi.sh has Unix (LF) line endings
+[0;32m✓[0m create-boot-config.sh has Unix (LF) line endings
+[0;32m✓[0m desktop-integration.sh has Unix (LF) line endings
+[0;32m✓[0m install-kiosk.sh has Unix (LF) line endings
+[0;32m✓[0m retropie-integration.sh has Unix (LF) line endings
+[0;32m✓[0m setup-controllers.sh has Unix (LF) line endings
+[0;32m✓[0m validate-scripts.sh has Unix (LF) line endings
+
+4. Checking for macOS-specific commands...
+[0;32m✓[0m configure-wifi.sh has no macOS-specific commands
+[0;32m✓[0m create-boot-config.sh has no macOS-specific commands
+[0;32m✓[0m desktop-integration.sh has no macOS-specific commands
+[0;32m✓[0m install-kiosk.sh has no macOS-specific commands
+[0;32m✓[0m retropie-integration.sh has no macOS-specific commands
+[0;32m✓[0m setup-controllers.sh has no macOS-specific commands
+  validate-scripts.sh (validation script - skipped)
+
+5. Checking for required Linux commands...
+[0;32m✓[0m configure-wifi.sh uses Linux commands
+[1;33m![0m create-boot-config.sh may not use standard Linux commands
+[0;32m✓[0m desktop-integration.sh uses Linux commands
+[0;32m✓[0m install-kiosk.sh uses Linux commands
+[0;32m✓[0m retropie-integration.sh uses Linux commands
+[0;32m✓[0m setup-controllers.sh uses Linux commands
+
+6. Checking for proper sudo usage...
+[0;32m✓[0m install-kiosk.sh uses sudo or checks for root
+[0;32m✓[0m configure-wifi.sh uses sudo or checks for root
+[0;32m✓[0m setup-controllers.sh uses sudo or checks for root
+[0;32m✓[0m create-boot-config.sh uses sudo or checks for root
+[0;32m✓[0m retropie-integration.sh uses sudo or checks for root
+[0;32m✓[0m desktop-integration.sh uses sudo or checks for root
+
+7. Checking file encoding...
+[0;32m✓[0m configure-wifi.sh has valid encoding: utf-8
+[0;32m✓[0m create-boot-config.sh has valid encoding: utf-8
+[0;32m✓[0m desktop-integration.sh has valid encoding: utf-8
+[0;32m✓[0m install-kiosk.sh has valid encoding: utf-8
+[0;32m✓[0m retropie-integration.sh has valid encoding: utf-8
+[0;32m✓[0m setup-controllers.sh has valid encoding: utf-8
+[0;32m✓[0m validate-scripts.sh has valid encoding: utf-8
+
+8. Checking for potential path issues...
+[0;32m✓[0m configure-wifi.sh has no macOS-specific paths
+[0;32m✓[0m create-boot-config.sh has no macOS-specific paths
+[0;32m✓[0m desktop-integration.sh has no macOS-specific paths
+[0;32m✓[0m install-kiosk.sh has no macOS-specific paths
+[0;32m✓[0m retropie-integration.sh has no macOS-specific paths
+[0;32m✓[0m setup-controllers.sh has no macOS-specific paths
+
+9. Checking bash syntax...
+[0;32m✓[0m configure-wifi.sh has valid bash syntax
+[0;32m✓[0m create-boot-config.sh has valid bash syntax
+[0;32m✓[0m desktop-integration.sh has valid bash syntax
+[0;32m✓[0m install-kiosk.sh has valid bash syntax
+[0;32m✓[0m retropie-integration.sh has valid bash syntax
+[0;32m✓[0m setup-controllers.sh has valid bash syntax
+[0;32m✓[0m validate-scripts.sh has valid bash syntax
+
+======================================================================
+Validation Summary
+======================================================================
+
+Total scripts checked: 7
+
+[1;33mWarnings found: 1[0m
+
+Scripts are compatible but have some warnings.
+Review the warnings above for potential improvements.
+
