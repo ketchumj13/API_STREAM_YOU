@@ -1,14 +1,32 @@
 {
-  "name": "builder-app",
+  "name": "streamyou",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "StreamYou - Netflix-style streaming interface for Raspberry Pi",
+  "main": "server.js",
   "scripts": {
     "dev": "vite --port 3000",
     "build": "vite build",
-    "preview": "vite preview --port 3000"
+    "preview": "vite preview --port 3000",
+    "server": "node server.js",
+    "start": "npm run build && npm run server",
+    "prepare-pi": "chmod +x scripts/raspberry-pi/*.sh && bash scripts/raspberry-pi/create-boot-config.sh"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
   },
   "devDependencies": {
     "vite": "^7.1.9"
-  }
+  },
+  "keywords": [
+    "streaming",
+    "raspberry-pi",
+    "kiosk",
+    "media",
+    "netflix",
+    "retropie"
+  ],
+  "author": "StreamYou",
+  "license": "MIT"
 }

@@ -5,6 +5,7 @@ import { tmdbClient, buildImageUrl } from './api/tmdb.js';
 import { allDebridClient } from './api/alldebrid.js';
 import { fetchAllDebridSources } from './utils/alldebrid-instant.js';
 import { ERROR_CODES, IntegrationError } from './api/errors.js';
+import { SystemAPI } from './api/system.js';
 
 const FALLBACK_BACKDROP = 'https://images.unsplash.com/photo-1525185837256-3c54c75de7f4?w=1400&h=800&fit=crop';
 const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=800&h=450&fit=crop';
@@ -784,6 +785,14 @@ function initSettingsModal() {
       setRoute('whos_watching');
     } else if (action === 'open-settings') {
       openSettingsModal();
+    } else if (action === 'launch-retropie') {
+      handleLaunchRetroPie();
+    } else if (action === 'launch-desktop') {
+      handleLaunchDesktop();
+    } else if (action === 'restart-system') {
+      handleRestartSystem();
+    } else if (action === 'shutdown-system') {
+      handleShutdownSystem();
     }
   });
 
@@ -6356,3 +6365,78 @@ function clearSearchResults() {
     gridElement.innerHTML = '';
   }
 }
+
+// ===========================
+// System Control Handlers
+// ===========================
+
+const systemAPI = new SystemAPI();
+
+async function handleLaunchRetroPie() {
+  try {
+    const isPi = await systemAPI.checkPlatform();
+    if (!isPi) {
+      showToast('RetroPie launch is only available on Raspberry Pi', 'warning');
+      return;
+    }
+    
+    const confirmed = confirm('Launch RetroPie? StreamYou will close and you can return from the RetroPie menu.');
+    if (confirmed) {
+      showToast('Launching RetroPie...', 'success');
+      await systemAPI.launchRetroPie();
+    }
+  } catch (error) {
+    console.error('[SYSTEM] Failed to launch RetroPie:', error);
+    showToast('Failed to launch RetroPie', 'error');
+  }
+}
+
+async function handleLaunchDesktop() {
+  try {
+    const isPi = await systemAPI.checkPlatform();
+    if (!isPi) {
+      showToast('Desktop launch is only available on Raspberry Pi', 'warning');
+      return;
+    }
+    
+    const confirmed = confirm('Launch Raspbian Desktop? StreamYou will close and you can return from the desktop launcher.');
+    if (confirmed) {
+      showToast('Launching Desktop...', 'success');
+      await systemAPI.launchDesktop();
+    }
+  } catch (error) {
+    console.error('[SYSTEM] Failed to launch desktop:', error);
+    showToast('Failed to launch desktop', 'error');
+  }
+}
+
+async function handleRestartSystem() {
+  try {
+    const isPi = await systemAPI.checkPlatform();
+    if (!isPi) {
+      showToast('System restart is only available on Raspberry Pi', 'warning');
+      return;
+    }
+    
+    await systemAPI.restart();
+  } catch (error) {
+    console.error('[SYSTEM] Failed to restart:', error);
+    showToast('Failed to restart system', 'error');
+  }
+}
+
+async function handleShutdownSystem() {
+  try {
+    const isPi = await systemAPI.checkPlatform();
+    if (!isPi) {
+      showToast('System shutdown is only available on Raspberry Pi', 'warning');
+      return;
+    }
+    
+    await systemAPI.shutdown();
+  } catch (error) {
+    console.error('[SYSTEM] Failed to shutdown:', error);
+    showToast('Failed to shutdown system', 'error');
+  }
+}
+
