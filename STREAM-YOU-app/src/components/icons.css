@@ -1,0 +1,382 @@
+/**
+ * StreamYou Icon System
+ * Uses actual PNG assets from Stream_You_Images
+ */
+
+.sy-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  vertical-align: middle;
+}
+
+/* General Icons - From Icons folder */
+.sy-icon--search {
+  background-image: url('/icons/Name=Search.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--notification {
+  background-image: url('/icons/Name=Notification.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--account,
+.sy-icon--person {
+  background-image: url('/icons/Name=Person.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--info {
+  background-image: url('/icons/Name=Info.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--cross,
+.sy-icon--close {
+  background-image: url('/icons/Name=Cross.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--question {
+  background-image: url('/icons/Name=Question.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--flag {
+  background-image: url('/icons/Name=Flag.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--error {
+  background-image: url('/icons/Name=CircleError.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--edit,
+.sy-icon--pencil {
+  background-image: url('/icons/Name=Pensil.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--thumb-up {
+  background-image: url('/icons/Name=ThumbUp.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--thumb-down {
+  background-image: url('/icons/Name=ThumbDown.png');
+  width: 20px;
+  height: 20px;
+}
+
+/* Arrow Icons */
+.sy-icon--arrow-up {
+  background-image: url('/icons/Name=ArrowUp.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--arrow-down {
+  background-image: url('/icons/Name=ArrowDown.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--arrow-left {
+  background-image: url('/icons/Name=ArrowLeft.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--arrow-right {
+  background-image: url('/icons/Name=ArrowRight.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--arrow-right-narrow {
+  background-image: url('/icons/Name=ArrowRightNarrow.png');
+  width: 20px;
+  height: 20px;
+}
+
+/* Plus Icons */
+.sy-icon--plus,
+.sy-icon--add {
+  background-image: url('/icons/Name=PlusWide.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--plus-thin {
+  background-image: url('/icons/Name=PlusThin.png');
+  width: 20px;
+  height: 20px;
+}
+
+/* Play Icon (from general icons) */
+.sy-icon--play-simple {
+  background-image: url('/icons/Name=Play.png');
+  width: 20px;
+  height: 20px;
+}
+
+/* Social Media Icons */
+.sy-icon--facebook {
+  background-image: url('/icons/Name=Facebook.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--instagram {
+  background-image: url('/icons/Name=Instagram.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--twitter {
+  background-image: url('/icons/Name=Twitter.png');
+  width: 20px;
+  height: 20px;
+}
+
+.sy-icon--youtube {
+  background-image: url('/icons/Name=YouTube.png');
+  width: 20px;
+  height: 20px;
+}
+
+/* Player Controls */
+.sy-icon--play {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Play, State=Default.png');
+}
+
+.sy-icon--play:hover,
+button:hover .sy-icon--play {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Play, State=Hover.png');
+}
+
+.sy-icon--pause {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Pause, State=Default.png.png');
+}
+
+.sy-icon--pause:hover,
+button:hover .sy-icon--pause {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Pause, State=Hover.png.png');
+}
+
+.sy-icon--skip-back {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=10secBack, State=Default.png');
+}
+
+.sy-icon--skip-back:hover,
+button:hover .sy-icon--skip-back {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=10secBack, State=Hover.png');
+}
+
+.sy-icon--skip-forward {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=10secForward, State=Default.png');
+}
+
+.sy-icon--skip-forward:hover,
+button:hover .sy-icon--skip-forward {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=10secForward, State=Hover.png');
+}
+
+.sy-icon--mute {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Mute, State=Default.png');
+}
+
+.sy-icon--mute:hover,
+button:hover .sy-icon--mute {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Mute, State=Hover.png');
+}
+
+.sy-icon--sound {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Sound, State=Default.png');
+}
+
+.sy-icon--sound:hover,
+button:hover .sy-icon--sound {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Sound, State=Hover.png');
+}
+
+.sy-icon--fullscreen {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=FullScreen, State=Default.png');
+}
+
+.sy-icon--fullscreen:hover,
+button:hover .sy-icon--fullscreen {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=FullScreen, State=Hover.png');
+}
+
+.sy-icon--next-episode {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=NextEpisode, State=Default.png');
+}
+
+.sy-icon--next-episode:hover,
+button:hover .sy-icon--next-episode {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=NextEpisode, State=Hover.png');
+}
+
+.sy-icon--episodes-list {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=ListofEpisodes, State=Default.png');
+}
+
+.sy-icon--episodes-list:hover,
+button:hover .sy-icon--episodes-list {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=ListofEpisodes, State=Hover.png');
+}
+
+.sy-icon--speed {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Speed, State=Default.png');
+}
+
+.sy-icon--speed:hover,
+button:hover .sy-icon--speed {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Speed, State=Hover.png');
+}
+
+.sy-icon--subtitles {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Subtitles, State=Default.png');
+}
+
+.sy-icon--subtitles:hover,
+button:hover .sy-icon--subtitles {
+  background-image: url('/media-buttons/Location=VideoPlayer, Type=Subtitles, State=Hover.png');
+}
+
+/* Movie Preview Controls */
+.sy-icon--preview-play {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Play, State=Default.png');
+}
+
+.sy-icon--preview-play:hover,
+button:hover .sy-icon--preview-play {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Play, State=Hover.png');
+}
+
+.sy-icon--add {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Add, State=Default.png');
+}
+
+.sy-icon--add:hover,
+button:hover .sy-icon--add {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Add, State=Hover.png');
+}
+
+.sy-icon--thumb-up {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=ThumbUp, State=Default.png');
+}
+
+.sy-icon--thumb-up:hover,
+button:hover .sy-icon--thumb-up {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=ThumUp, State=Hover.png');
+}
+
+.sy-icon--thumbs {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Thumbs, State=Default.png');
+}
+
+.sy-icon--preview-mute {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Mute, State=Default.png');
+}
+
+.sy-icon--preview-mute:hover,
+button:hover .sy-icon--preview-mute {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=Mute, State=Hover.png');
+}
+
+.sy-icon--arrow-down {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=ArrowDownd, State=Default.png');
+}
+
+.sy-icon--arrow-down:hover,
+button:hover .sy-icon--arrow-down {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=ArrowDownd, State=Hover.png');
+}
+
+.sy-icon--arrow-down.inactive {
+  background-image: url('/movie-preview-buttons/Location=MoviePreview, Type=ArrowDownd, State=Inactive.png');
+}
+
+/* General Icons */
+.sy-icon--plus {
+  background-image: url('/icons/Name=PlusWide.png');
+}
+
+.sy-icon--arrow-right {
+  background-image: url('/icons/Name=ArrowRight.png');
+}
+
+.sy-icon--arrow-up {
+  background-image: url('/icons/Name=ArrowUp.png');
+}
+
+/* Info icon - using a simple SVG fallback */
+.sy-icon--info {
+  width: 1.2em;
+  height: 1.2em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+}
+
+/* Size variants */
+.sy-icon--sm {
+  width: 0.875em;
+  height: 0.875em;
+}
+
+.sy-icon--md {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.sy-icon--lg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.sy-icon--xl {
+  width: 2em;
+  height: 2em;
+}
+
+/* Button icon integration */
+.sy-btn__icon .sy-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.sy-btn--xl .sy-btn__icon .sy-icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.sy-btn--large .sy-btn__icon .sy-icon {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.sy-btn--small .sy-btn__icon .sy-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.sy-player-control__icon .sy-icon {
+  width: 1.5em;
+  height: 1.5em;
+}

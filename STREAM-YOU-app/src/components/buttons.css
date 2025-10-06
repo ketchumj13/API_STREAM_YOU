@@ -1,0 +1,561 @@
+/* ===================================
+   StreamYou Button Component System
+   Netflix-Style Design Standards
+=================================== */
+
+/* Import Netflix Sans Font */
+@import url('https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@100;300;400;500;700;900&display=swap');
+
+/* CSS Custom Properties for Button System */
+:root {
+  /* Colors */
+  --sy-primary-green: #2ED876;
+  --sy-primary-green-hover: #1F8F4E;
+  --sy-white: #FFFFFF;
+  --sy-black: #000000;
+  --sy-dark-bg: #232323;
+  --sy-darker-bg: #181818;
+  --sy-gray-bg: rgba(109, 109, 110, 0.70);
+  --sy-gray-hover: #262626;
+  --sy-overlay: rgba(255, 255, 255, 0.20);
+  --sy-overlay-hover: #414141;
+  --sy-border-gray: #808080;
+  --sy-text-gray: #BCBCBC;
+  --sy-error-red: #EB3942;
+
+  /* Typography */
+  --sy-font-family: 'Netflix Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Spacing */
+  --sy-spacing-xs: 4px;
+  --sy-spacing-sm: 8px;
+  --sy-spacing-md: 12px;
+  --sy-spacing-lg: 16px;
+  --sy-spacing-xl: 24px;
+  --sy-spacing-2xl: 32px;
+  --sy-spacing-3xl: 40px;
+  --sy-spacing-4xl: 60px;
+  
+  /* Border Radius */
+  --sy-radius-sm: 4px;
+  --sy-radius-md: 8px;
+  --sy-radius-lg: 16px;
+  --sy-radius-full: 50%;
+  
+  /* Transitions */
+  --sy-transition-fast: 0.15s ease;
+  --sy-transition-standard: 0.25s ease;
+}
+
+/* ===================================
+   Base Button Styles
+=================================== */
+
+.sy-btn {
+  /* Reset */
+  all: unset;
+  box-sizing: border-box;
+  
+  /* Base styling */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sy-spacing-md);
+  
+  font-family: var(--sy-font-family);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  
+  border-radius: var(--sy-radius-sm);
+  cursor: pointer;
+  transition: all var(--sy-transition-standard);
+  
+  /* Focus styles */
+  &:focus-visible {
+    outline: 2px solid var(--sy-primary-green);
+    outline-offset: 2px;
+  }
+  
+  /* Disabled state */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+/* ===================================
+   Button Sizes
+=================================== */
+
+/* Small Size */
+.sy-btn--small {
+  padding: var(--sy-spacing-xs) var(--sy-spacing-lg);
+  font-size: 14px;
+  line-height: 20px;
+  height: 32px;
+  min-width: 77px;
+}
+
+/* Medium Size */
+.sy-btn--medium {
+  padding: var(--sy-spacing-sm) 26px;
+  font-size: 16px;
+  line-height: 24px;
+  height: 42px;
+  min-width: 119px;
+}
+
+/* Large Size */
+.sy-btn--large {
+  padding: var(--sy-spacing-md) var(--sy-spacing-xl);
+  font-size: 16px;
+  line-height: 24px;
+  height: 40px;
+  min-width: 314px;
+}
+
+/* Extra Large Size */
+.sy-btn--xl {
+  padding: var(--sy-spacing-md) var(--sy-spacing-xl);
+  font-size: 24px;
+  line-height: 32px;
+  height: 56px;
+  min-width: 208px;
+}
+
+/* ===================================
+   Button Variants - Primary Actions
+=================================== */
+
+/* Primary Button (Green) */
+.sy-btn--primary {
+  background: var(--sy-primary-green);
+  color: var(--sy-dark-bg);
+  border: none;
+  
+  &:hover {
+    background: var(--sy-primary-green-hover);
+  }
+  
+  &:active {
+    background: var(--sy-primary-green-hover);
+    transform: scale(0.98);
+  }
+}
+
+/* Primary White Button (Play button) */
+.sy-btn--primary-white {
+  background: var(--sy-white);
+  color: var(--sy-black);
+  border: none;
+  
+  &:hover {
+    background: #E5E5E5;
+  }
+  
+  &:active {
+    background: #979797;
+    transform: scale(0.98);
+  }
+}
+
+/* Secondary Button (Gray overlay) */
+.sy-btn--secondary {
+  background: var(--sy-gray-bg);
+  color: var(--sy-white);
+  border: none;
+  
+  &:hover {
+    background: var(--sy-gray-hover);
+  }
+  
+  &:active {
+    background: var(--sy-gray-hover);
+    transform: scale(0.98);
+  }
+}
+
+/* Ghost/Outline Button */
+.sy-btn--ghost {
+  background: var(--sy-overlay);
+  color: var(--sy-white);
+  border: none;
+  
+  &:hover {
+    background: var(--sy-overlay-hover);
+  }
+  
+  &:active {
+    background: var(--sy-overlay-hover);
+    transform: scale(0.98);
+  }
+}
+
+/* Outline Button with Border */
+.sy-btn--outline {
+  background: transparent;
+  color: var(--sy-text-gray);
+  border: 1px solid var(--sy-border-gray);
+  
+  &:hover {
+    color: var(--sy-white);
+    border-color: var(--sy-white);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ===================================
+   Icon Buttons (Circular)
+=================================== */
+
+.sy-btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--sy-radius-full);
+  background: var(--sy-dark-bg);
+  color: var(--sy-white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  
+  &:hover {
+    background: var(--sy-overlay-hover);
+    border-color: var(--sy-white);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Large icon buttons */
+.sy-btn--icon-lg {
+  width: 52px;
+  height: 52px;
+}
+
+/* Video player icon buttons */
+.sy-btn--icon-video {
+  width: 52px;
+  height: 52px;
+  background: transparent;
+  border: none;
+  color: var(--sy-white);
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--sy-radius-sm);
+  }
+}
+
+/* Play button (special white circular) */
+.sy-btn--play-circle {
+  width: 36px;
+  height: 36px;
+  background: var(--sy-white);
+  color: var(--sy-dark-bg);
+  border: none;
+  border-radius: var(--sy-radius-full);
+  
+  &:hover {
+    background: #E5E5E5;
+  }
+  
+  &:active {
+    background: #979797;
+    transform: scale(0.95);
+  }
+}
+
+/* ===================================
+   Checkbox Buttons
+=================================== */
+
+.sy-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sy-spacing-md);
+  cursor: pointer;
+  color: var(--sy-white);
+  font-family: var(--sy-font-family);
+  font-size: 16px;
+  font-weight: 300;
+  
+  input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+    
+    &:hover {
+      border-color: var(--sy-white);
+    }
+    
+    &:checked {
+      background: var(--sy-white);
+      border-color: var(--sy-white);
+      
+      &::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 0px;
+        width: 6px;
+        height: 10px;
+        border: solid var(--sy-black);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+}
+
+/* ===================================
+   Button Groups & Patterns
+=================================== */
+
+/* Video Player Button Group */
+.sy-btn-group--video {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Movie Preview Button Group */
+.sy-btn-group--preview {
+  display: flex;
+  align-items: center;
+  gap: var(--sy-spacing-sm);
+}
+
+/* Action Button Group (Play + More Info) */
+.sy-btn-group--actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Thumbs Rating Group */
+.sy-btn-group--rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sy-spacing-sm) 10px;
+  background: var(--sy-dark-bg);
+  border-radius: 32px;
+}
+
+/* ===================================
+   Special Button Types
+=================================== */
+
+/* Input Field Button (for forms) */
+.sy-input-field {
+  width: 100%;
+  height: 56px;
+  padding: var(--sy-spacing-sm) var(--sy-spacing-lg);
+  background: rgba(0, 0, 0, 0.50);
+  border: 1px solid var(--sy-border-gray);
+  border-radius: var(--sy-radius-sm);
+  color: var(--sy-white);
+  font-family: var(--sy-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  
+  &::placeholder {
+    color: #BDBCBB;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: var(--sy-white);
+  }
+}
+
+/* Maturity Rating Badge */
+.sy-badge--rating {
+  padding: 10px 6.5px;
+  border: 1px solid var(--sy-text-gray);
+  color: var(--sy-text-gray);
+  font-family: var(--sy-font-family);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1;
+  background: transparent;
+  cursor: default;
+}
+
+/* Video Quality Badge */
+.sy-badge--quality {
+  padding: 10px 6.5px;
+  border: 1px solid var(--sy-border-gray);
+  border-radius: var(--sy-radius-sm);
+  color: #E5E5E5;
+  font-family: var(--sy-font-family);
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1;
+  background: transparent;
+  cursor: default;
+}
+
+/* ===================================
+   Button States & Animations
+=================================== */
+
+/* Loading state */
+.sy-btn--loading {
+  position: relative;
+  color: transparent;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sy-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes sy-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse animation for important buttons */
+.sy-btn--pulse {
+  animation: sy-pulse 2s infinite;
+}
+
+@keyframes sy-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 216, 118, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(46, 216, 118, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 216, 118, 0); }
+}
+
+/* ===================================
+   Icon Styles for Buttons
+=================================== */
+
+.sy-btn__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+}
+
+.sy-btn__icon--lg {
+  width: 21px;
+  height: 21px;
+}
+
+.sy-btn__icon--xl {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===================================
+   Responsive Design
+=================================== */
+
+@media (max-width: 768px) {
+  .sy-btn--large {
+    min-width: 280px;
+    font-size: 14px;
+  }
+  
+  .sy-btn--xl {
+    min-width: 200px;
+    font-size: 20px;
+    height: 48px;
+  }
+  
+  .sy-btn-group--actions {
+    flex-direction: column;
+    gap: var(--sy-spacing-md);
+    align-items: stretch;
+  }
+  
+  .sy-btn-group--video {
+    gap: var(--sy-spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .sy-btn--large {
+    min-width: 100%;
+  }
+  
+  .sy-btn-group--preview {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+/* ===================================
+   Utility Classes
+=================================== */
+
+.sy-btn--full-width {
+  width: 100%;
+}
+
+.sy-btn--no-min-width {
+  min-width: auto;
+}
+
+.sy-btn--rounded {
+  border-radius: var(--sy-radius-lg);
+}
+
+.sy-btn--square {
+  border-radius: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .sy-btn {
+    border: 2px solid;
+  }
+  
+  .sy-btn--primary {
+    border-color: var(--sy-primary-green);
+  }
+  
+  .sy-btn--secondary {
+    border-color: var(--sy-white);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .sy-btn {
+    transition: none;
+  }
+  
+  .sy-btn--loading::after,
+  .sy-btn--pulse {
+    animation: none;
+  }
+}

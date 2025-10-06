@@ -1,0 +1,140 @@
+# Raspberry Pi CM5 (16GB RAM) Optimized Configuration for StreamYou
+# Place this file at /boot/firmware/config.txt
+
+[all]
+
+# ============================================
+# GPU and Video Configuration
+# ============================================
+
+# GPU Memory - CM5 with 16GB can allocate more for video
+gpu_mem=512
+
+# Enable hardware video acceleration (VC4 KMS driver)
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+
+# Video decoding acceleration (rpivid-v4l2 is deprecated, using vc4-kms-v3d-pi5 instead)
+# Hardware decode is handled by vc4-kms-v3d-pi5 overlay below
+
+# 4K/HDR Support
+hdmi_enable_4kp60=1
+
+# ============================================
+# Audio Configuration
+# ============================================
+
+# Enable HDMI audio
+hdmi_drive=2
+dtparam=audio=on
+
+# ============================================
+# Performance Tuning
+# ============================================
+
+# ARM frequency (CM5 supports up to 2.4GHz)
+arm_freq=2400
+
+# Over-voltage for stability at higher frequencies (optional)
+# over_voltage=2
+
+# GPU frequency
+gpu_freq=750
+
+# H.264/H.265 hardware decode
+dtoverlay=vc4-kms-v3d-pi5
+
+# ============================================
+# Boot Configuration
+# ============================================
+
+# Disable rainbow splash
+disable_splash=1
+
+# Disable firmware warnings
+avoid_warnings=1
+
+# Boot delay (ms) - set to 0 for faster boot
+boot_delay=0
+
+# Suppress RPIVID deprecation warning
+quiet
+
+# ============================================
+# USB and Input Devices
+# ============================================
+
+# USB power management
+max_usb_current=1
+
+# Enable USB 3.0
+dtoverlay=dwc2
+
+# ============================================
+# Network Configuration
+# ============================================
+
+# WiFi region (set to your country code)
+# Example: US, GB, DE, FR, JP, etc.
+country=US
+
+# WiFi power management (disable for better stability)
+dtparam=ant2
+
+# ============================================
+# Memory and Swap
+# ============================================
+
+# Disable low memory warnings (16GB RAM)
+avoid_warnings=1
+
+# Total memory available to GPU and CPU
+# With 16GB, we can be generous
+total_mem=16384
+
+# ============================================
+# Display Settings
+# ============================================
+
+# HDMI settings
+hdmi_group=1
+hdmi_mode=16  # 1080p 60Hz (adjust if using 4K TV)
+
+# For 4K displays, use:
+# hdmi_group=2
+# hdmi_mode=87
+# hdmi_cvt=3840 2160 60 6 0 0 0
+
+# Disable overscan
+disable_overscan=1
+
+# ============================================
+# Chromium Kiosk Optimizations
+# ============================================
+
+# Enable V3D (GPU acceleration for Chromium)
+dtoverlay=vc4-kms-v3d
+
+# ============================================
+# Remote Control / Game Controller Support
+# ============================================
+
+# Enable Bluetooth for wireless controllers
+dtparam=krnbt=on
+
+# USB HID support
+dtoverlay=dwc2
+
+# ============================================
+# Cooling (if using active cooling)
+# ============================================
+
+# Fan control (if applicable)
+# dtoverlay=gpio-fan,gpiopin=14,temp=65000
+
+# ============================================
+# Custom Settings
+# ============================================
+
+# Add any custom overlays or settings below
+

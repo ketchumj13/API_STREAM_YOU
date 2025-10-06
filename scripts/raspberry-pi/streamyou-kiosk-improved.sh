@@ -67,7 +67,7 @@ sleep 3
 
 # Detect Chromium command (different systems use different names)
 CHROMIUM_CMD=""
-for cmd in chromium-browser chromium google-chrome chrome; do
+for cmd in chromium chromium-browser google-chrome chrome; do
     if command -v "$cmd" &> /dev/null; then
         CHROMIUM_CMD="$cmd"
         echo "Found Chromium: $CHROMIUM_CMD"

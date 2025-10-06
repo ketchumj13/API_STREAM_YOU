@@ -89,13 +89,18 @@ sudo apt update
 
 ## Package Installation Failures
 
-### Problem: "Unable to locate package chromium-browser"
+### Problem: "Unable to locate package chromium" or "chromium-browser"
+
+**Note:** Newer Raspberry Pi OS versions use `chromium` instead of `chromium-browser`.
 
 **Solution:**
 
 ```bash
-# Try alternative package name
+# Modern Raspberry Pi OS (Bookworm and later)
 sudo apt install chromium -y
+
+# Older systems may still use
+sudo apt install chromium-browser -y
 
 # Or install from snap
 sudo apt install snapd

@@ -126,7 +126,7 @@ echo "   Installing X server and window manager..."
 PACKAGES_TO_INSTALL=(
   "xserver-xorg xinit x11-xserver-utils"
   "matchbox-window-manager unclutter xdotool"
-  "chromium-browser"
+  "chromium"
   "nodejs npm"
 )
 

@@ -9,7 +9,7 @@ echo "Checking for Chromium installation..."
 echo ""
 
 # Check all possible Chromium command names
-CHROMIUM_COMMANDS=("chromium-browser" "chromium" "google-chrome" "chrome")
+CHROMIUM_COMMANDS=("chromium" "chromium-browser" "google-chrome" "chrome")
 
 FOUND_CHROMIUM=""
 for cmd in "${CHROMIUM_COMMANDS[@]}"; do

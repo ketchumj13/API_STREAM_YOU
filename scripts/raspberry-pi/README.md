@@ -2,18 +2,54 @@
 
 This directory contains installation and configuration scripts for deploying StreamYou in kiosk mode on Raspberry Pi (tested on CM5 with 16GB RAM).
 
-## 📋 Script Overview
+## 📋 Consolidated Scripts (Use These!)
 
-### Main Installation Script
+### Master Installation Script
 
-- **`install-kiosk.sh`** - Primary installation script that sets up the entire kiosk environment
-  - Checks DNS resolution and network connectivity
-  - Installs X server, Chromium, Node.js, and dependencies
+- **`streamyou-install.sh`** - **⭐ Comprehensive all-in-one installation script**
+  - Checks and fixes DNS resolution and network connectivity
+  - Updates system packages with retry logic
+  - Installs X server, Chromium, Node.js, and all dependencies
+  - Verifies Node.js 18+ and upgrades if needed
+  - Builds and installs StreamYou application
   - Configures systemd service for auto-start
-  - Sets up kiosk mode with Matchbox window manager
-  - **Usage:** `sudo ./install-kiosk.sh`
+  - Creates kiosk launcher with Chromium auto-detection
+  - Sets up auto-boot (auto-login + X auto-start)
+  - Optionally installs controller support and WiFi tools
+  - **Usage:** `sudo ./streamyou-install.sh`
+  - **Installation time:** ~10-15 minutes
 
-### Configuration Scripts
+### Master Debug Script
+
+- **`streamyou-debug.sh`** - **⭐ Comprehensive diagnostic and troubleshooting tool**
+  - System information (hostname, OS, kernel, temperature, GPU memory)
+  - Network and DNS status validation
+  - StreamYou service status and responsiveness check
+  - Installation verification (all files, dist, node_modules, dependencies)
+  - Node.js and npm version checks
+  - Chromium detection and version
+  - X Server and window manager package validation
+  - Auto-boot configuration check
+  - Port availability and process monitoring
+  - Log aggregation (service, kiosk, X server)
+  - Issue summary with actionable fix commands
+  - **Usage:** `sudo ./streamyou-debug.sh`
+  - **No installation required** - Just run for diagnostics
+
+### Improved Kiosk Launcher
+
+- **`streamyou-kiosk-improved.sh`** - **Enhanced kiosk launcher with better reliability**
+  - Auto-detects Chromium command (chromium, chromium-browser, google-chrome, chrome)
+  - Waits up to 30 seconds for X server with active checking
+  - Waits up to 60 seconds for StreamYou service with curl retry
+  - Comprehensive logging to /tmp/streamyou-kiosk.log
+  - Auto-recovery: monitors and restarts Chromium if it crashes
+  - **Usage:** Automatically installed by streamyou-install.sh
+  - **Manual installation:** `sudo cp streamyou-kiosk-improved.sh /usr/local/bin/streamyou-kiosk && sudo chmod +x /usr/local/bin/streamyou-kiosk`
+
+## 📋 Individual Helper Scripts (Optional)
+
+These scripts are still available for specific tasks but are also included in the master installation script:
 
 - **`configure-wifi.sh`** - Interactive WiFi configuration helper
   - Scans available networks
@@ -21,20 +57,12 @@ This directory contains installation and configuration scripts for deploying Str
   - Allows static IP configuration
   - **Usage:** `sudo ./configure-wifi.sh`
 
-- **`create-boot-config.sh`** - Generates boot configuration files
-  - Creates silent boot configuration
-  - Optimizes GPU memory and performance
-  - Configures splash screen
-  - **Usage:** `sudo ./create-boot-config.sh`
-
 - **`setup-controllers.sh`** - Input device configuration
   - Installs Bluetooth controller support
   - Configures USB controllers
   - Sets up IR remote and HDMI CEC
   - Installs AntiMicroX for key mapping
   - **Usage:** `sudo ./setup-controllers.sh`
-
-### Integration Scripts
 
 - **`retropie-integration.sh`** - RetroPie menu integration
   - Adds "Return to StreamYou" menu entry
@@ -46,32 +74,22 @@ This directory contains installation and configuration scripts for deploying Str
   - Adds application menu entry
   - **Usage:** `sudo ./desktop-integration.sh`
 
-### Debugging Tools
+- **`find-chromium.sh`** - Chromium package detection
+  - Detects available Chromium command (chromium, chromium-browser, chrome)
+  - Shows version information
+  - **Usage:** `./find-chromium.sh`
 
-- **`debug-service.sh`** - Service debugging and diagnostics
-  - Checks service status and logs
-  - Verifies installation directory and files
-  - Tests Node.js configuration
-  - Checks port availability
-  - Validates file permissions
-  - Attempts manual server start
-  - Provides troubleshooting recommendations
-  - **Usage:** `sudo ./debug-service.sh`
+## 📋 Legacy Scripts (Consolidated into streamyou-install.sh)
 
-- **`validate-scripts.sh`** - Script compatibility validator
-  - Verifies shebang lines
-  - Checks executable permissions
-  - Validates line endings
-  - Detects macOS-specific commands
-  - Tests bash syntax
-  - **Usage:** `./validate-scripts.sh`
+These scripts are still available for specific use cases, but **streamyou-install.sh** now includes all their functionality:
 
-- **`fix-rpivid-warning.sh`** - Fix RPIVID deprecation warning
-  - Removes deprecated rpivid-v4l2 overlay
-  - Adds kernel parameters to suppress firmware warnings
-  - Creates automatic backups
-  - Fixes "RPIVID is deprecated" message on boot
-  - **Usage:** `sudo ./fix-rpivid-warning.sh`
+- **`install-kiosk.sh`** - Original installation script (use streamyou-install.sh instead)
+- **`setup-autoboot.sh`** - Auto-boot configuration (included in streamyou-install.sh)
+- **`check-autoboot.sh`** - Auto-boot diagnostics (use streamyou-debug.sh instead)
+- **`debug-service.sh`** - Service debugging (use streamyou-debug.sh instead)
+- **`validate-scripts.sh`** - Script validator (still useful for development)
+- **`fix-rpivid-warning.sh`** - RPIVID warning fix (manual, not typically needed)
+- **`create-boot-config.sh`** - Boot config generator (manual, not typically needed)
 
 ### Configuration Files
 
@@ -102,7 +120,7 @@ All scripts are designed for **Linux (Raspberry Pi OS/Debian)** and include:
 - Minimum 2GB free disk space
 - Root/sudo access
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Recommended)
 
 ### 1. Clone Repository on Raspberry Pi
 
@@ -112,40 +130,67 @@ git clone https://github.com/ketchumj13/API_STREAM_YOU.git
 cd API_STREAM_YOU
 ```
 
-### 2. Make Scripts Executable (if needed)
+### 2. Run One-Command Installation
 
 ```bash
-chmod +x scripts/raspberry-pi/*.sh
+sudo ./scripts/raspberry-pi/streamyou-install.sh
 ```
 
-### 3. Configure WiFi (if using WiFi)
+**That's it!** The master installation script will:
+1. ✅ Check and configure DNS/network settings
+2. ✅ Update system packages with retry logic
+3. ✅ Install X server, Chromium, matchbox window manager
+4. ✅ Install/upgrade Node.js to version 18+
+5. ✅ Build and install StreamYou application
+6. ✅ Create systemd service for auto-start
+7. ✅ Configure kiosk launcher with Chromium auto-detection
+8. ✅ Setup auto-boot (auto-login + X auto-start)
+9. ✅ Optionally install controller support and WiFi tools
+
+### 3. Reboot
+
+```bash
+sudo reboot
+```
+
+Your Raspberry Pi will now boot directly into StreamYou kiosk mode!
+
+## 🔍 Troubleshooting
+
+If you encounter any issues:
+
+```bash
+# Run the master debug script
+sudo ./scripts/raspberry-pi/streamyou-debug.sh
+```
+
+This will diagnose all issues and provide actionable fix commands.
+
+For comprehensive troubleshooting, see **[DEBUG.md](../../DEBUG.md)** in the project root.
+
+## 🔧 Advanced Installation (Step-by-Step)
+
+For manual control over the installation process, you can run individual scripts:
+
+### Step 1: Configure WiFi (if needed)
 
 ```bash
 sudo ./scripts/raspberry-pi/configure-wifi.sh
 ```
 
-### 4. Run Installation
+### Step 2: Run Master Installation
 
 ```bash
-sudo ./scripts/raspberry-pi/install-kiosk.sh
+sudo ./scripts/raspberry-pi/streamyou-install.sh
 ```
 
-The installer will:
-1. Check DNS and network connectivity
-2. Update system packages
-3. Install required dependencies
-4. Build the application
-5. Configure kiosk mode
-6. Set up auto-start
-7. Create systemd service
+The installer will prompt you for:
+- Whether to continue
+- Whether to switch boot target
+- Whether to install optional components (controllers, WiFi tools)
+- Whether to reboot
 
-### 5. Optional: Configure Controllers
-
-```bash
-sudo ./scripts/raspberry-pi/setup-controllers.sh
-```
-
-### 6. Optional: Integrate with RetroPie/Desktop
+### Step 3: Optional Integrations
 
 ```bash
 # For RetroPie integration
@@ -155,49 +200,45 @@ sudo ./scripts/raspberry-pi/retropie-integration.sh
 sudo ./scripts/raspberry-pi/desktop-integration.sh
 ```
 
-### 7. Reboot
+### Step 4: Reboot
 
 ```bash
 sudo reboot
 ```
 
-## 🔧 Script Execution Order
+## 📝 What Gets Installed
 
-Recommended installation sequence:
+### streamyou-install.sh
 
-1. `configure-wifi.sh` (if needed)
-2. `install-kiosk.sh` (main installation)
-3. `create-boot-config.sh` (optional: silent boot)
-4. `setup-controllers.sh` (optional: controller support)
-5. `retropie-integration.sh` (optional: RetroPie menu)
-6. `desktop-integration.sh` (optional: desktop shortcuts)
-
-## 📝 Script Details
-
-### install-kiosk.sh
-
-**Features:**
-- DNS resolution check with automatic fixing
-- Network connectivity validation
-- Retry logic for apt updates (3 attempts)
-- Package installation in groups for better error handling
-- Node.js version checking and upgrade
-- Systemd service creation and enablement
-- Kiosk launcher script generation
-- Auto-login configuration
-
-**What it installs:**
+**Packages installed:**
 - xserver-xorg, xinit, x11-xserver-utils
 - matchbox-window-manager
-- chromium-browser
+- chromium (or chromium-browser on older systems)
 - unclutter, xdotool
 - nodejs, npm (v18+)
 
-**What it configures:**
-- `/opt/streamyou` - Application directory
+**Files created:**
+- `/opt/streamyou/` - Application directory
 - `/etc/systemd/system/streamyou.service` - Auto-start service
-- `/usr/local/bin/streamyou-kiosk` - Kiosk launcher
-- `~/.bash_profile` - Auto-start on login
+- `/usr/local/bin/streamyou-kiosk` - Kiosk launcher (improved version)
+- `~/.bash_profile` - Auto-start on login configuration
+- `/etc/systemd/system/getty@tty1.service.d/autologin.conf` - Auto-login config
+
+### streamyou-debug.sh
+
+**Diagnostic checks:**
+- System info (hostname, OS version, kernel, temp, GPU memory)
+- Network connectivity and DNS resolution
+- StreamYou service status and port 3000 responsiveness
+- Installation verification (dist/, server.js, node_modules/, express)
+- Node.js/npm versions (18+ required)
+- Chromium detection (chromium, chromium-browser, chrome)
+- X Server packages (xserver-xorg, xinit, matchbox, unclutter)
+- Auto-boot configuration (auto-login, .bash_profile, kiosk launcher)
+- Port availability check (lsof -i :3000)
+- Running processes (X, Chromium, matchbox)
+- Recent logs (service, kiosk, X server errors)
+- Issue summary with fix commands
 
 ### configure-wifi.sh
 
@@ -235,41 +276,41 @@ Recommended installation sequence:
 - Key mapping configuration
 - Auto-start with X session
 
-## 🛠️ Troubleshooting
+## 🛠️ Common Issues
 
-### Scripts won't run
+For comprehensive troubleshooting, see **[DEBUG.md](../../DEBUG.md)**.
 
+### Quick Fixes
+
+**Service won't start:**
 ```bash
-# Make executable
-chmod +x scripts/raspberry-pi/*.sh
-
-# Check line endings (should be Unix/LF)
-file scripts/raspberry-pi/*.sh
-
-# Convert if needed (DOS to Unix)
-dos2unix scripts/raspberry-pi/*.sh
+sudo systemctl status streamyou
+sudo ./scripts/raspberry-pi/streamyou-debug.sh
 ```
 
-### Permission errors
-
+**Black screen after boot:**
 ```bash
-# All installation scripts require sudo
-sudo ./scripts/raspberry-pi/install-kiosk.sh
+# Press Ctrl+Alt+F2 to access tty2
+sudo ./scripts/raspberry-pi/streamyou-debug.sh
 ```
 
-### Network issues during installation
-
+**Network issues:**
 ```bash
-# Run WiFi configuration first
-sudo ./scripts/raspberry-pi/configure-wifi.sh
-
-# Or check network manually
 ping -c 4 8.8.8.8
+sudo ./scripts/raspberry-pi/configure-wifi.sh
 ```
 
-### Installation fails
+**Controller not working:**
+```bash
+jstest /dev/input/js0
+sudo ./scripts/raspberry-pi/setup-controllers.sh
+```
 
-See **INSTALLATION_TROUBLESHOOTING.md** in the project root for detailed troubleshooting steps.
+**Chromium not found:**
+```bash
+./scripts/raspberry-pi/find-chromium.sh
+# Modern systems use 'chromium', older use 'chromium-browser'
+```
 
 ## 📂 Generated Files
 
@@ -360,20 +401,21 @@ sudo systemctl daemon-reload
 
 ## 📖 Documentation
 
-- **CM5_QUICK_START.md** - Quick start guide for CM5 deployment
-- **DEPLOYMENT_CHECKLIST.md** - Deployment verification checklist
-- **INSTALLATION_TROUBLESHOOTING.md** - Detailed troubleshooting guide
-- **RASPBERRY_PI_SETUP.md** - Complete setup documentation
+- **[README.md](../../README.md)** - Main project documentation and installation guide
+- **[DEBUG.md](../../DEBUG.md)** - Comprehensive troubleshooting guide
+- **[BUTTON_SYSTEM_DOCS.md](../../BUTTON_SYSTEM_DOCS.md)** - Button component documentation
+- **[HEADER_SYSTEM_DOCS.md](../../HEADER_SYSTEM_DOCS.md)** - Header component documentation
 
 ## 🤝 Support
 
 If you encounter issues:
 
-1. Check the troubleshooting guide: `INSTALLATION_TROUBLESHOOTING.md`
-2. Review logs: `sudo journalctl -u streamyou -n 100`
-3. Verify network: `ping 8.8.8.8`
-4. Check DNS: `nslookup deb.debian.org`
-5. Create GitHub issue with error details
+1. **Run the debug script:** `sudo ./scripts/raspberry-pi/streamyou-debug.sh`
+2. **Check the troubleshooting guide:** [DEBUG.md](../../DEBUG.md)
+3. **Review logs:** `sudo journalctl -u streamyou -n 100`
+4. **Verify network:** `ping 8.8.8.8`
+5. **Check DNS:** `nslookup deb.debian.org`
+6. **Create GitHub issue** with error details from debug script
 
 ## ⚡ Performance Tips
 

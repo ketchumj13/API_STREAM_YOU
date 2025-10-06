@@ -1,0 +1,126 @@
+================================================================================
+                     STREAMYOU v1.0.0 - INSTALLATION
+================================================================================
+
+CHOOSE YOUR INSTALLATION:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        WEB APPLICATION (5 MINUTES)                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+1. Install dependencies:
+   npm install
+
+2. Configure API keys:
+   cp .env.example .env
+   (Edit .env with your TMDB and AllDebrid API keys)
+
+3. Start server:
+   npm run dev
+
+4. Open browser:
+   http://localhost:5173
+
+DONE! 🎉
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    RASPBERRY PI KIOSK (15 MINUTES)                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+1. Copy to Raspberry Pi:
+   scp -r STREAM-YOU-app pi@raspberrypi.local:/home/pi/
+
+2. SSH into Pi:
+   ssh pi@raspberrypi.local
+   cd STREAM-YOU-app
+
+3. Run installation:
+   sudo ./scripts/raspberry-pi/streamyou-install.sh
+
+4. Reboot:
+   sudo reboot
+
+DONE! 🎉 Your Pi will boot directly into StreamYou!
+
+
+================================================================================
+                              NEED HELP?
+================================================================================
+
+📖 Quick Start:     See QUICK_START.md
+📖 Full Docs:       See README.md
+🔧 Troubleshooting: See DEBUG.md
+🐛 Issues:          Check DEBUG.md first, then report on GitHub
+
+
+================================================================================
+                              API KEYS
+================================================================================
+
+You need two API keys:
+
+1. TMDB (free):
+   → Sign up: https://www.themoviedb.org/signup
+   → Get key:  https://www.themoviedb.org/settings/api
+
+2. AllDebrid (paid subscription):
+   → Sign up: https://alldebrid.com
+   → Get key:  https://alldebrid.com/apikeys
+
+Add these to:
+- Web: .env file
+- Raspberry Pi: Settings → API Configuration
+
+
+================================================================================
+                         WHAT YOU GET
+================================================================================
+
+✅ Netflix-style streaming interface
+✅ Multi-profile support with watch history
+✅ Personalized recommendations
+✅ Advanced search with virtual keyboard
+✅ Continue watching from where you left off
+✅ My List for favorite content
+✅ 4K/HDR support (Raspberry Pi CM5)
+✅ Remote/controller navigation
+✅ System control (RetroPie/Desktop switching)
+✅ Hardware video acceleration
+
+
+================================================================================
+                    TROUBLESHOOTING QUICK FIXES
+================================================================================
+
+WEB:
+  npm install failed?
+    → Delete node_modules and package-lock.json, run npm install again
+
+  Port 5173 in use?
+    → lsof -ti:5173 | xargs kill
+
+RASPBERRY PI:
+  Service won't start?
+    → sudo ./scripts/raspberry-pi/streamyou-debug.sh
+
+  Black screen?
+    → Press Ctrl+Alt+F2, run debug script above
+
+  Network issues?
+    → sudo ./scripts/raspberry-pi/configure-wifi.sh
+
+
+================================================================================
+                            SUPPORT
+================================================================================
+
+1. Read QUICK_START.md (fastest answers)
+2. Check DEBUG.md (comprehensive troubleshooting)
+3. Review README.md (complete documentation)
+4. Report issues on GitHub with debug output
+
+
+================================================================================
+Happy Streaming! 🎬🍿
+================================================================================

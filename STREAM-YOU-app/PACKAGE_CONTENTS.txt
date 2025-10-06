@@ -1,0 +1,163 @@
+# StreamYou Distribution Package Contents
+
+## 📦 Package Overview
+
+This distribution package contains everything needed to run StreamYou as:
+1. A web application (development or production)
+2. A Raspberry Pi kiosk system
+
+## 📂 Directory Structure
+
+```
+STREAM-YOU-app/
+├── README.md                    # Main documentation
+├── QUICK_START.md              # Quick installation guide
+├── DEBUG.md                    # Troubleshooting guide
+├── INSTALL.txt                 # Simple installation instructions
+├── CHANGELOG.md                # Version history
+├── LICENSE                     # MIT License
+├── START_HERE.md              # First-time user guide
+├── DISTRIBUTION.md            # Package information
+├── PACKAGE_CONTENTS.txt       # This file
+│
+├── Configuration Files
+│   ├── .env.example            # Environment variables template
+│   ├── .gitignore             # Git ignore rules
+│   ├── package.json           # Node.js dependencies
+│   └── vite.config.mjs        # Vite build configuration
+│
+├── Application Files
+│   ├── index.html             # Main web page
+│   ├── splash.html            # Matrix rain splash screen
+│   ├── style.css              # Global styles
+│   ├── server.js              # Express server (for Raspberry Pi)
+│   └── src/                   # Source code
+│       ├── main.js            # Application entry point
+│       ├── app.js             # Main app logic
+│       ├── api/               # API clients (TMDB, AllDebrid)
+│       ├── components/        # UI components
+│       └── utils/             # Utility functions
+│
+├── public/                    # Static assets
+│   ├── avatars/              # 16 user avatars (01.png - 16.png)
+│   ├── icons/                # 24 UI icons
+│   ├── logos/                # Logo assets
+│   └── media-buttons/        # Video player controls
+│
+├── scripts/raspberry-pi/     # Raspberry Pi deployment
+│   ├── README.md             # Scripts documentation
+│   ├── streamyou-install.sh  # Master installation script
+│   ├── streamyou-debug.sh    # Master diagnostic script
+│   ├── streamyou-kiosk-improved.sh  # Kiosk launcher
+│   ├── configure-wifi.sh     # WiFi configuration
+│   ├── setup-controllers.sh  # Controller setup
+│   ├── retropie-integration.sh    # RetroPie integration
+│   ├── desktop-integration.sh     # Desktop integration
+│   ├── find-chromium.sh      # Chromium detection
+│   └── config-cm5-optimized.txt   # Raspberry Pi CM5 config
+│
+└── Component Documentation
+    ├── BUTTON_SYSTEM_DOCS.md  # Button component reference
+    └── HEADER_SYSTEM_DOCS.md  # Header component reference
+```
+
+## 📊 File Counts
+
+- **Documentation**: 9 files (README, guides, docs)
+- **Source Code**: 15+ JavaScript files
+- **Avatars**: 16 avatar images
+- **Icons**: 24 UI icons (duplicates removed)
+- **Media Buttons**: Video player control images
+- **Raspberry Pi Scripts**: 10 shell scripts
+- **Configuration**: 4 config files
+
+## 🎯 What's Included
+
+### Web Application
+✅ Complete Vite-based build system
+✅ Netflix-style UI components
+✅ TMDB and AllDebrid API integration
+✅ Profile system with watch history
+✅ Search functionality
+✅ Video player with controls
+✅ Responsive design
+
+### Raspberry Pi Kiosk
+✅ One-command installation script
+✅ Auto-boot configuration
+✅ Chromium kiosk mode launcher
+✅ Controller support (Bluetooth, USB, IR, CEC)
+✅ WiFi configuration tools
+✅ RetroPie integration
+✅ Desktop integration
+✅ Comprehensive diagnostics
+
+### Documentation
+✅ Quick start guide
+✅ Installation instructions
+✅ Troubleshooting guide
+✅ Component documentation
+✅ Changelog
+✅ License
+
+## 🚀 Quick Start
+
+### Web Application
+```bash
+npm install
+npm run dev
+```
+
+### Raspberry Pi Kiosk
+```bash
+sudo ./scripts/raspberry-pi/streamyou-install.sh
+sudo reboot
+```
+
+## 📏 Package Size
+
+- **Total Size**: ~2-3 MB (excluding node_modules)
+- **With node_modules**: ~50-100 MB
+- **Production Build**: ~500 KB - 1 MB (dist/)
+
+## ✨ Features
+
+- Netflix-style interface
+- Multi-profile support
+- Watch history tracking
+- TMDB metadata integration
+- AllDebrid streaming sources
+- Raspberry Pi kiosk mode
+- Remote/controller support
+- Auto-boot capability
+- System control integration
+- 4K/HDR support (on compatible hardware)
+
+## 🔧 Requirements
+
+### Web Application
+- Node.js 18+
+- Modern web browser
+- TMDB API key
+- AllDebrid API key (optional)
+
+### Raspberry Pi
+- Raspberry Pi CM5/5/4 (4GB+ RAM recommended)
+- Raspberry Pi OS (Bookworm or later)
+- WiFi or Ethernet connection
+- HDMI display
+- Remote control or game controller
+
+## 📝 License
+
+MIT License - See LICENSE file for details
+
+## 🆘 Support
+
+- Documentation: README.md
+- Troubleshooting: DEBUG.md
+- GitHub Issues: https://github.com/ketchumj13/API_STREAM_YOU/issues
+
+---
+
+**Ready to zip and distribute!** 🎉

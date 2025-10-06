@@ -118,7 +118,7 @@ fi
 # Check 5: X Server Packages
 print_header "5. X Server and Window Manager"
 
-PACKAGES=("xserver-xorg" "xinit" "matchbox-window-manager" "chromium-browser" "unclutter")
+PACKAGES=("xserver-xorg" "xinit" "matchbox-window-manager" "chromium" "unclutter")
 
 for pkg in "${PACKAGES[@]}"; do
     if dpkg -l | grep -q "^ii  $pkg"; then
