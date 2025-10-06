@@ -9,6 +9,7 @@ This guide helps resolve common issues during the Raspberry Pi installation proc
 3. [Node.js Installation Problems](#nodejs-installation-problems)
 4. [Permission Errors](#permission-errors)
 5. [Service Startup Issues](#service-startup-issues)
+6. [Service Fails with Exit Code 1](#service-fails-with-exit-code-1)
 
 ---
 
@@ -266,6 +267,146 @@ npm run build
 # Restart service
 sudo systemctl restart streamyou
 ```
+
+---
+
+## Service Fails with Exit Code 1
+
+### Problem: `ExecStart=/usr/bin/node /opt/streamyou/server.js (code=exited, status=1/FAILURE)`
+
+This error means the Node.js server is crashing on startup. Common causes:
+
+#### Cause 1: Missing `dist` folder (Application not built)
+
+**Symptoms:**
+```
+Error: Cannot find module '/opt/streamyou/dist/index.html'
+ENOENT: no such file or directory
+```
+
+**Solution:**
+```bash
+cd /opt/streamyou
+
+# Install dependencies (including dev dependencies for build)
+npm install
+
+# Build the application
+npm run build
+
+# Verify dist folder was created
+ls -la dist/
+
+# Restart service
+sudo systemctl restart streamyou
+sudo systemctl status streamyou
+```
+
+#### Cause 2: Missing dependencies
+
+**Symptoms:**
+```
+Error: Cannot find module 'express'
+Module not found
+```
+
+**Solution:**
+```bash
+cd /opt/streamyou
+
+# Reinstall all dependencies
+rm -rf node_modules package-lock.json
+npm install
+
+# Verify Express is installed
+ls node_modules/ | grep express
+
+# Restart service
+sudo systemctl restart streamyou
+```
+
+#### Cause 3: Wrong Node.js version
+
+**Symptoms:**
+```
+SyntaxError: Cannot use import statement outside a module
+Unexpected token 'import'
+```
+
+**Solution:**
+```bash
+# Check Node.js version
+node --version  # Should be v18+ for ES modules
+
+# If version is too old, upgrade:
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo bash -
+sudo apt install -y nodejs
+
+# Verify new version
+node --version
+
+# Restart service
+sudo systemctl restart streamyou
+```
+
+#### Cause 4: Port already in use
+
+**Symptoms:**
+```
+Error: listen EADDRINUSE: address already in use :::3000
+```
+
+**Solution:**
+```bash
+# Find what's using port 3000
+sudo lsof -i :3000
+
+# Kill the process (replace PID with actual process ID)
+sudo kill <PID>
+
+# Or change the port in the service file
+sudo nano /etc/systemd/system/streamyou.service
+# Change: Environment="PORT=3001"
+
+sudo systemctl daemon-reload
+sudo systemctl restart streamyou
+```
+
+#### Cause 5: Permission errors
+
+**Symptoms:**
+```
+EACCES: permission denied
+Cannot write to /opt/streamyou
+```
+
+**Solution:**
+```bash
+# Fix ownership
+sudo chown -R pi:pi /opt/streamyou
+
+# Fix permissions
+chmod -R 755 /opt/streamyou
+
+# Restart service
+sudo systemctl restart streamyou
+```
+
+### Use the Debug Script
+
+Run the automated debug tool:
+
+```bash
+sudo ./scripts/raspberry-pi/debug-service.sh
+```
+
+This will check:
+- Service status and logs
+- Installation directory and files
+- Node.js version
+- Port availability
+- File permissions
+- And attempt a manual server start to show detailed errors
 
 ---
 

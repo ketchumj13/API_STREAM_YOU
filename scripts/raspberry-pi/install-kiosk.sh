@@ -179,27 +179,67 @@ if [ -f "package.json" ]; then
   cp -r ./* "$INSTALL_DIR/"
   cd "$INSTALL_DIR"
   
-  # Install dependencies
-  echo "   Installing Node dependencies..."
-  npm install --production
+  # Install ALL dependencies (including devDependencies for build)
+  echo "   Installing Node dependencies (including dev dependencies for build)..."
+  if npm install; then
+    echo "   ✓ Dependencies installed"
+  else
+    echo "   ✗ Failed to install dependencies"
+    echo "   Please check your internet connection and try again"
+    exit 1
+  fi
   
   # Build the application
   echo "   Building application..."
-  npm run build
+  if npm run build; then
+    echo "   ✓ Application built successfully"
+  else
+    echo "   ✗ Build failed"
+    echo "   Check the error messages above"
+    exit 1
+  fi
+  
+  # Verify dist directory was created
+  if [ ! -d "$INSTALL_DIR/dist" ]; then
+    echo "   ✗ Build did not create dist directory"
+    exit 1
+  fi
+  
+  # Verify server.js exists
+  if [ ! -f "$INSTALL_DIR/server.js" ]; then
+    echo "   ✗ server.js not found"
+    exit 1
+  fi
+  
+  # Verify splash.html exists
+  if [ ! -f "$INSTALL_DIR/splash.html" ]; then
+    echo "   ⚠️  Warning: splash.html not found"
+  fi
+  
+  echo "   ✓ All required files verified"
+  
+  # Remove devDependencies to save space (optional)
+  echo "   Cleaning up development dependencies..."
+  npm prune --production
+  
 else
-  echo "   ⚠️  Please run this script from the StreamYou project directory"
-  echo "   Or manually copy files to $INSTALL_DIR"
+  echo "   ✗ Error: Please run this script from the StreamYou project directory"
+  echo "   The current directory should contain package.json"
+  exit 1
 fi
 
 # Set correct permissions
+echo "   Setting permissions..."
 chown -R $ACTUAL_USER:$ACTUAL_USER "$INSTALL_DIR"
+chmod +x "$INSTALL_DIR/server.js" 2>/dev/null || true
 
 # Step 5: Create systemd service
 echo "📝 Step 5/7: Creating systemd service..."
 cat > /etc/systemd/system/streamyou.service << EOF
 [Unit]
 Description=StreamYou Kiosk Mode
-After=network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
@@ -210,10 +250,15 @@ Environment="PORT=3000"
 ExecStart=/usr/bin/node $INSTALL_DIR/server.js
 Restart=always
 RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=streamyou
 
 [Install]
 WantedBy=multi-user.target
 EOF
+
+echo "   ✓ Systemd service created"
 
 # Step 6: Create kiosk start script
 echo "📝 Step 6/7: Creating kiosk startup script..."

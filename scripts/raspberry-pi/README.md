@@ -46,6 +46,26 @@ This directory contains installation and configuration scripts for deploying Str
   - Adds application menu entry
   - **Usage:** `sudo ./desktop-integration.sh`
 
+### Debugging Tools
+
+- **`debug-service.sh`** - Service debugging and diagnostics
+  - Checks service status and logs
+  - Verifies installation directory and files
+  - Tests Node.js configuration
+  - Checks port availability
+  - Validates file permissions
+  - Attempts manual server start
+  - Provides troubleshooting recommendations
+  - **Usage:** `sudo ./debug-service.sh`
+
+- **`validate-scripts.sh`** - Script compatibility validator
+  - Verifies shebang lines
+  - Checks executable permissions
+  - Validates line endings
+  - Detects macOS-specific commands
+  - Tests bash syntax
+  - **Usage:** `./validate-scripts.sh`
+
 ### Configuration Files
 
 - **`config-cm5-optimized.txt`** - Hardware-specific config.txt for CM5
