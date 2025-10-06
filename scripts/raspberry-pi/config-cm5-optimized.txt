@@ -14,8 +14,8 @@ gpu_mem=512
 dtoverlay=vc4-kms-v3d
 max_framebuffers=2
 
-# Video decoding acceleration
-dtoverlay=rpivid-v4l2
+# Video decoding acceleration (rpivid-v4l2 is deprecated, using vc4-kms-v3d-pi5 instead)
+# Hardware decode is handled by vc4-kms-v3d-pi5 overlay below
 
 # 4K/HDR Support
 hdmi_enable_4kp60=1
@@ -56,6 +56,9 @@ avoid_warnings=1
 
 # Boot delay (ms) - set to 0 for faster boot
 boot_delay=0
+
+# Suppress RPIVID deprecation warning
+quiet
 
 # ============================================
 # USB and Input Devices

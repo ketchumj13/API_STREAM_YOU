@@ -17,7 +17,7 @@ mkdir -p "$OUTPUT_DIR"
 # Create cmdline.txt for silent boot
 echo "📝 Creating cmdline.txt..."
 cat > "$OUTPUT_DIR/cmdline.txt" << 'EOF'
-console=serial0,115200 console=tty3 root=PARTUUID=XXXXXXXX-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles logo.nologo vt.global_cursor_default=0 loglevel=3 rd.systemd.show_status=auto rd.udev.log_level=3
+console=serial0,115200 console=tty3 root=PARTUUID=XXXXXXXX-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles logo.nologo vt.global_cursor_default=0 loglevel=3 rd.systemd.show_status=auto rd.udev.log_level=3 firmware.dyndbg="-p" printk.devkmsg=off
 EOF
 
 # Create config.txt optimized for StreamYou

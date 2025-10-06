@@ -66,6 +66,13 @@ This directory contains installation and configuration scripts for deploying Str
   - Tests bash syntax
   - **Usage:** `./validate-scripts.sh`
 
+- **`fix-rpivid-warning.sh`** - Fix RPIVID deprecation warning
+  - Removes deprecated rpivid-v4l2 overlay
+  - Adds kernel parameters to suppress firmware warnings
+  - Creates automatic backups
+  - Fixes "RPIVID is deprecated" message on boot
+  - **Usage:** `sudo ./fix-rpivid-warning.sh`
+
 ### Configuration Files
 
 - **`config-cm5-optimized.txt`** - Hardware-specific config.txt for CM5
@@ -74,6 +81,7 @@ This directory contains installation and configuration scripts for deploying Str
   - 750MHz GPU frequency
   - 4K/HDR support
   - Hardware video decode (H.264/H.265)
+  - Fixed: RPIVID deprecation warning removed
 
 ## 🐧 Linux Compatibility
 
